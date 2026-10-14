@@ -11,6 +11,8 @@ public class SitemapModel : PageModel
     {
         var baseUrl = $"{Request.Scheme}://{Request.Host}";
         var urls = _db.GetSitemapUrls();
+        urls.Add("/devotions");
+        urls.AddRange(_db.GetDevotionSitemapUrls());
 
         var sb = new StringBuilder();
         sb.Append("<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n");

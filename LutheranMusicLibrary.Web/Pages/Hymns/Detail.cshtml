@@ -104,6 +104,23 @@
         <p><em>The narrative or theological arc traced by this tune's stanzas:</em> @Model.StanzaArc</p>
     }
 
+    @if (Model.HymnDevotions.Count > 0)
+    {
+        <h2>Devotions</h2>
+        <ul class="plain-list">
+            @foreach (var dev in Model.HymnDevotions)
+            {
+                <li>
+                    <a href="/devotions/@dev.Slug" class="xref">@dev.Title</a>
+                    @if (!string.IsNullOrEmpty(dev.Scripture))
+                    {
+                        <span class="entry-original"> — @dev.Scripture</span>
+                    }
+                </li>
+            }
+        </ul>
+    }
+
     @if (h.Themes.Count > 0)
     {
         <h2>Themes</h2>

@@ -18,6 +18,7 @@ public class IndexModel : PageModel
             ("Add hymn text", "texts"),
             ("Add hymn tune", "tunes"),
             ("Add person", "people"),
+            ("Add devotion", "devotions"),
         };
         foreach (var (label, table) in wanted)
             if (names.Contains(table)) QuickAdds.Add((label, table));

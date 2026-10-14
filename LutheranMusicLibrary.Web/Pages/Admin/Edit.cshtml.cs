@@ -54,6 +54,11 @@ public class EditModel : PageModel
             Add("Seasons", "seasons", $"f_entity_type=text&f_entity_id={id}");
             Add("Themes", "themes", $"f_entity_type=text&f_entity_id={id}");
             Add("Reference notes", "reference_notes", $"f_entity_type=text&f_entity_id={id}");
+            Add("Devotions", "text_devotions", $"f_text_id={id}");
+        }
+        else if (TableName == "devotions")
+        {
+            Add("Linked hymns", "text_devotions", $"f_devotion_id={id}");
         }
         else if (TableName == "tunes")
         {

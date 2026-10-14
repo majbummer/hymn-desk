@@ -4,7 +4,7 @@
     var isNew = Model.RowId == null;
     ViewData["Title"] = (isNew ? "Add row — " : "Edit row — ") + Model.TableName;
     var tableUrl = "/admin/" + Uri.EscapeDataString(Model.TableName);
-    var textareaHints = new[] { "history", "analysis", "note", "content", "hook", "description", "summary", "bio", "comment" };
+    var textareaHints = new[] { "history", "analysis", "note", "content", "hook", "description", "summary", "bio", "comment", "body" };
     bool IsLong(string name) => textareaHints.Any(h => name.Contains(h, StringComparison.OrdinalIgnoreCase));
 }
 
@@ -85,6 +85,14 @@
             else if (c.Name == "text_id")
             {
                 <div class="hint">Need the ID? <a href="/admin/texts" target="_blank">look up hymn texts</a></div>
+            }
+            else if (c.Name == "devotion_id")
+            {
+                <div class="hint">Need the ID? <a href="/admin/devotions" target="_blank">look up devotions</a></div>
+            }
+            else if (c.Name == "published" && Model.TableName == "devotions")
+            {
+                <div class="hint">1 = visible on the site, 0 = draft (hidden)</div>
             }
         </div>
     }
