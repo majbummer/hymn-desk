@@ -1,9 +1,9 @@
 using Microsoft.Data.Sqlite;
 
-// Hymn devotions: short original devotions, linked to hymn texts through the
-// text_devotions table (the same pattern as text_tunes and text_hymnal_numbers).
-// The tables are created automatically at startup, so no manual SQL is needed.
-// A devotion only appears on the site when its "published" column is 1.
+// Hymn devotions: short original devotions, each optionally linked to one hymn
+// text through devotions.text_id (a hymn's id in the texts table). The table is
+// created automatically at startup, so no manual SQL is needed. A devotion only
+// appears on the site when its "published" column is 1.
 
 public class DevotionHymn
 {
@@ -42,24 +42,48 @@ public partial class DatabaseService
             check.CommandText = "SELECT COUNT(*) FROM sqlite_master WHERE type='table' AND name='texts'";
             if (Convert.ToInt32(check.ExecuteScalar()) == 0) return;
 
-            var cmd = conn.CreateCommand();
-            cmd.CommandText = @"
+            var create = conn.CreateCommand();
+            create.CommandText = @"
                 CREATE TABLE IF NOT EXISTS devotions (
                     id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    text_id INTEGER,
                     title TEXT NOT NULL,
                     scripture TEXT,
                     season TEXT,
                     body TEXT NOT NULL DEFAULT '',
                     published INTEGER NOT NULL DEFAULT 0,
                     created_at TEXT DEFAULT CURRENT_TIMESTAMP
-                );
-                CREATE TABLE IF NOT EXISTS text_devotions (
-                    id INTEGER PRIMARY KEY AUTOINCREMENT,
-                    text_id INTEGER NOT NULL,
-                    devotion_id INTEGER NOT NULL,
-                    UNIQUE (text_id, devotion_id)
                 );";
-            cmd.ExecuteNonQuery();
+            create.ExecuteNonQuery();
+
+            // An earlier version of the table had no text_id column. Add it.
+            bool hasTextId = false;
+            var info = conn.CreateCommand();
+            info.CommandText = "PRAGMA table_info(devotions)";
+            using (var r = info.ExecuteReader())
+                while (r.Read()) if (r.GetString(1) == "text_id") hasTextId = true;
+            if (!hasTextId)
+            {
+                var alter = conn.CreateCommand();
+                alter.CommandText = "ALTER TABLE devotions ADD COLUMN text_id INTEGER";
+                alter.ExecuteNonQuery();
+            }
+
+            // The earlier version also had a separate link table. Remove it, but
+            // only if nothing was ever entered in it.
+            var linkExists = conn.CreateCommand();
+            linkExists.CommandText = "SELECT COUNT(*) FROM sqlite_master WHERE type='table' AND name='text_devotions'";
+            if (Convert.ToInt32(linkExists.ExecuteScalar()) > 0)
+            {
+                var linkCount = conn.CreateCommand();
+                linkCount.CommandText = "SELECT COUNT(*) FROM text_devotions";
+                if (Convert.ToInt32(linkCount.ExecuteScalar()) == 0)
+                {
+                    var drop = conn.CreateCommand();
+                    drop.CommandText = "DROP TABLE text_devotions";
+                    drop.ExecuteNonQuery();
+                }
+            }
         }
         catch
         {
@@ -76,29 +100,17 @@ public partial class DatabaseService
         return (space > 120 ? cut.Substring(0, space) : cut) + "…";
     }
 
-    private static Dictionary<int, List<DevotionHymn>> LoadDevotionHymns(SqliteConnection conn)
-    {
-        var map = new Dictionary<int, List<DevotionHymn>>();
-        var cmd = conn.CreateCommand();
-        cmd.CommandText = @"SELECT td.devotion_id, t.id, t.title
-                            FROM text_devotions td JOIN texts t ON t.id = td.text_id
-                            ORDER BY t.title";
-        using var r = cmd.ExecuteReader();
-        while (r.Read())
-        {
-            var devotionId = r.GetInt32(0);
-            if (!map.TryGetValue(devotionId, out var list)) map[devotionId] = list = new List<DevotionHymn>();
-            var title = r.IsDBNull(2) ? "" : r.GetString(2);
-            list.Add(new DevotionHymn { TextId = r.GetInt32(1), Title = title, Slug = Slugify(title) });
-        }
-        return map;
-    }
+    private const string DevotionSelect = @"
+        SELECT d.id AS id, d.title AS title, d.scripture AS scripture, d.season AS season, d.body AS body,
+               t.id AS hymn_id, t.title AS hymn_title
+        FROM devotions d
+        LEFT JOIN texts t ON t.id = d.text_id";
 
     private static DevotionDetail ReadDevotion(SqliteDataReader r)
     {
         var title = Safe(r, "title");
         var body = Safe(r, "body");
-        return new DevotionDetail
+        var d = new DevotionDetail
         {
             Id = SafeInt(r, "id"),
             Title = title,
@@ -108,6 +120,10 @@ public partial class DatabaseService
             Body = body,
             Excerpt = MakeExcerpt(body),
         };
+        var hymnTitle = Safe(r, "hymn_title");
+        if (hymnTitle != "")
+            d.Hymns.Add(new DevotionHymn { TextId = SafeInt(r, "hymn_id"), Title = hymnTitle, Slug = Slugify(hymnTitle) });
+        return d;
     }
 
     public List<DevotionSummary> GetDevotions()
@@ -116,16 +132,10 @@ public partial class DatabaseService
         try
         {
             using var conn = GetConnection();
-            var hymns = LoadDevotionHymns(conn);
             var cmd = conn.CreateCommand();
-            cmd.CommandText = "SELECT id, title, scripture, season, body FROM devotions WHERE published = 1 ORDER BY title";
+            cmd.CommandText = DevotionSelect + " WHERE d.published = 1 ORDER BY d.title";
             using var r = cmd.ExecuteReader();
-            while (r.Read())
-            {
-                var d = ReadDevotion(r);
-                if (hymns.TryGetValue(d.Id, out var h)) d.Hymns = h;
-                list.Add(d);
-            }
+            while (r.Read()) list.Add(ReadDevotion(r));
         }
         catch (SqliteException) { }
         return list;
@@ -136,16 +146,13 @@ public partial class DatabaseService
         try
         {
             using var conn = GetConnection();
-            var hymns = LoadDevotionHymns(conn);
             var cmd = conn.CreateCommand();
-            cmd.CommandText = "SELECT id, title, scripture, season, body FROM devotions WHERE published = 1 ORDER BY id";
+            cmd.CommandText = DevotionSelect + " WHERE d.published = 1 ORDER BY d.id";
             using var r = cmd.ExecuteReader();
             while (r.Read())
             {
                 var d = ReadDevotion(r);
-                if (d.Slug != slug) continue;
-                if (hymns.TryGetValue(d.Id, out var h)) d.Hymns = h;
-                return d;
+                if (d.Slug == slug) return d;
             }
         }
         catch (SqliteException) { }
@@ -159,10 +166,7 @@ public partial class DatabaseService
         {
             using var conn = GetConnection();
             var cmd = conn.CreateCommand();
-            cmd.CommandText = @"SELECT d.id, d.title, d.scripture, d.season, d.body
-                                FROM devotions d JOIN text_devotions td ON td.devotion_id = d.id
-                                WHERE td.text_id = $id AND d.published = 1
-                                ORDER BY d.title";
+            cmd.CommandText = DevotionSelect + " WHERE d.text_id = $id AND d.published = 1 ORDER BY d.title";
             cmd.Parameters.AddWithValue("$id", textId);
             using var r = cmd.ExecuteReader();
             while (r.Read()) list.Add(ReadDevotion(r));

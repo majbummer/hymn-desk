@@ -69,6 +69,16 @@
                     }
                 </select>
             }
+            else if (c.Name == "text_id" && Model.TextOptions.Count > 0)
+            {
+                <select id="@inputId" name="@inputId" required="@required">
+                    <option value="">@(required ? "— choose hymn text —" : "— none —")</option>
+                    @foreach (var o in Model.TextOptions)
+                    {
+                        <option value="@o.Value" selected="@(o.Value == val)">@o.Label</option>
+                    }
+                </select>
+            }
             else if (IsLong(c.Name))
             {
                 <textarea id="@inputId" name="@inputId" required="@required">@val</textarea>
@@ -82,13 +92,9 @@
             {
                 <div class="hint">Need the ID? <a href="/admin/tunes" target="_blank">look up tunes</a></div>
             }
-            else if (c.Name == "text_id")
+            else if (c.Name == "text_id" && Model.TextOptions.Count == 0)
             {
                 <div class="hint">Need the ID? <a href="/admin/texts" target="_blank">look up hymn texts</a></div>
-            }
-            else if (c.Name == "devotion_id")
-            {
-                <div class="hint">Need the ID? <a href="/admin/devotions" target="_blank">look up devotions</a></div>
             }
             else if (c.Name == "published" && Model.TableName == "devotions")
             {

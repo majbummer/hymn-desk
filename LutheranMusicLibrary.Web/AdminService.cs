@@ -220,6 +220,27 @@ public class AdminService
         return list;
     }
 
+    public List<(string Value, string Label)> GetTextOptions()
+    {
+        var list = new List<(string, string)>();
+        try
+        {
+            using var conn = Open();
+            using var cmd = conn.CreateCommand();
+            cmd.CommandText = "SELECT id, title, author FROM texts ORDER BY title";
+            using var r = cmd.ExecuteReader();
+            while (r.Read())
+            {
+                var title = r.IsDBNull(1) ? "" : r.GetString(1);
+                var author = r.IsDBNull(2) ? "" : r.GetString(2);
+                list.Add((r.GetInt64(0).ToString(CultureInfo.InvariantCulture),
+                          author == "" ? title : $"{title} — {author}"));
+            }
+        }
+        catch { /* texts table missing or shaped differently: fall back to a plain box */ }
+        return list;
+    }
+
     // ── Writes ────────────────────────────────────────────────────────────────
 
     // Takes a safety copy of the whole database the first time anything is

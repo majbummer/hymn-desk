@@ -21,6 +21,7 @@ public class EditModel : PageModel
     public Dictionary<string, string?> Values { get; set; } = new();
     public Dictionary<string, string> Filters { get; set; } = new();
     public List<(string Value, string Label)> HymnalOptions { get; set; } = new();
+    public List<(string Value, string Label)> TextOptions { get; set; } = new();
     public List<RelatedLink> Related { get; set; } = new();
     public string? Error { get; set; }
     public bool Saved { get; set; }
@@ -34,6 +35,7 @@ public class EditModel : PageModel
         try { Cols = _admin.GetColumns(table); }
         catch (ArgumentException) { return false; }
         if (Cols.Any(c => c.Name == "hymnal_id")) HymnalOptions = _admin.GetHymnalOptions();
+        if (Cols.Any(c => c.Name == "text_id")) TextOptions = _admin.GetTextOptions();
         return true;
     }
 
@@ -54,11 +56,7 @@ public class EditModel : PageModel
             Add("Seasons", "seasons", $"f_entity_type=text&f_entity_id={id}");
             Add("Themes", "themes", $"f_entity_type=text&f_entity_id={id}");
             Add("Reference notes", "reference_notes", $"f_entity_type=text&f_entity_id={id}");
-            Add("Devotions", "text_devotions", $"f_text_id={id}");
-        }
-        else if (TableName == "devotions")
-        {
-            Add("Linked hymns", "text_devotions", $"f_devotion_id={id}");
+            Add("Devotions", "devotions", $"f_text_id={id}");
         }
         else if (TableName == "tunes")
         {
