@@ -9,7 +9,7 @@ public class SitemapModel : PageModel
 
     public IActionResult OnGet()
     {
-        var baseUrl = $"{Request.Scheme}://{Request.Host}";
+        var baseUrl = Seo.BaseUrl;
         var urls = _db.GetSitemapUrls();
         urls.Add("/devotions");
         urls.AddRange(_db.GetDevotionSitemapUrls());

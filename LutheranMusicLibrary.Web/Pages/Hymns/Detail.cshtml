@@ -4,6 +4,8 @@
     ViewData["Title"] = Model.Hymn?.Title ?? "Not Found";
     var h = Model.Hymn;
     if (h == null) { <p>Hymn not found.</p> return; }
+    ViewData["FullTitle"] = Seo.HymnTitle(h);
+    ViewData["Description"] = Seo.HymnDescription(h);
 }
 
 <div class="wiki-layout">
@@ -22,6 +24,8 @@
         }
         <button type="button" class="print-btn no-print" onclick="window.print()">🖶 Print this page</button>
     </div>
+
+    <p class="entry-summary">@Seo.HymnSummary(h)</p>
 
     @if (!string.IsNullOrEmpty(h.TheologicalAnalysis))
     {
