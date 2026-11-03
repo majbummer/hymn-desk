@@ -5,7 +5,8 @@
     var okId = Model.Preview.Rows.Count(r => r.Status == "ok");
     var byTlh = Model.Preview.Rows.Where(r => r.Status == "tlh").ToList();
     var byTitle = Model.Preview.Rows.Where(r => r.Status == "title").ToList();
-    var ok = okId + byTlh.Count + byTitle.Count;
+    var byAuthor = Model.Preview.Rows.Where(r => r.Status == "tlhauthor").ToList();
+    var ok = okId + byTlh.Count + byTitle.Count + byAuthor.Count;
     var conflict = Model.Preview.Rows.Where(r => r.Status == "conflict").ToList();
     var check = Model.Preview.Rows.Where(r => r.Status == "check").ToList();
     var ambiguous = Model.Preview.Rows.Where(r => r.Status == "ambiguous").ToList();
@@ -34,7 +35,7 @@ else
 {
     <div class="note">
         In the file: <strong>@Model.Preview.Rows.Count</strong> hymns and <strong>@Model.Preview.StanzaRecords</strong> stanzas.
-        Matched: <strong>@ok</strong> (<strong>@byTlh.Count</strong> by TLH hymnal number, <strong>@okId</strong> by ID and title, <strong>@byTitle.Count</strong> by title alone).
+        Matched: <strong>@ok</strong> (<strong>@byTlh.Count</strong> by TLH hymnal number, <strong>@okId</strong> by ID and title, <strong>@byTitle.Count</strong> by title alone, <strong>@byAuthor.Count</strong> by TLH number and author with a differently worded title).
         TLH number points at a different hymn: <strong>@conflict.Count</strong>. Same ID but a different title: <strong>@check.Count</strong>. Several hymns with that title: <strong>@ambiguous.Count</strong>. Not in your database: <strong>@missing.Count</strong>.
         Already imported earlier: <strong>@Model.Preview.AlreadyImported</strong> (importing again refreshes their text but keeps your "published" and "review_status" choices).
     </div>
@@ -63,16 +64,31 @@ else
         </table></div>
     }
 
+    @if (byAuthor.Count > 0)
+    {
+        <h2>Same TLH number and author, title worded differently (will be imported — please look)</h2>
+        <p class="muted">Usually a later translation or retitling of the same hymn. If one of these is actually a different hymn, fix it afterwards in admin, or don't import yet.</p>
+        <div class="scroll"><table class="grid">
+            <thead><tr><th>ID in file</th><th>Title in the notes file</th><th>Attached to (ID — title in your database)</th><th>Author in the notes</th><th>Author in your database</th></tr></thead>
+            <tbody>
+            @foreach (var r in byAuthor)
+            {
+                <tr><td>@r.FileId</td><td>@r.FileTitle</td><td>@r.TextId — @r.DbTitle</td><td>@r.FileAuthor</td><td>@r.DbAuthor</td></tr>
+            }
+            </tbody>
+        </table></div>
+    }
+
     @if (conflict.Count > 0)
     {
         <h2>TLH number and title disagree (skipped)</h2>
         <p class="muted">For these, the hymn that carries the notes' TLH number in your database has a different title. Either that TLH number is wrong in your database, or there's a hymn missing or titled differently. Nothing is imported for them until you sort it out.</p>
         <div class="scroll"><table class="grid">
-            <thead><tr><th>ID in file</th><th>Title in the notes file</th><th>Hymn at that TLH number in your database</th><th>Hymn(s) with the notes' title</th></tr></thead>
+            <thead><tr><th>ID in file</th><th>Title in the notes file</th><th>Author in the notes</th><th>Hymn at that TLH number in your database</th><th>Its author</th><th>Hymn(s) with the notes' title</th></tr></thead>
             <tbody>
             @foreach (var r in conflict)
             {
-                <tr><td>@r.FileId</td><td>@r.FileTitle</td><td>#@r.TextId @r.DbTitle</td><td>@r.Note</td></tr>
+                <tr><td>@r.FileId</td><td>@r.FileTitle</td><td>@r.FileAuthor</td><td>#@r.TextId @r.DbTitle</td><td>@r.DbAuthor</td><td>@r.Note</td></tr>
             }
             </tbody>
         </table></div>
