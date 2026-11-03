@@ -245,6 +245,8 @@ public class AdminService
 
     // Takes a safety copy of the whole database the first time anything is
     // written in a run of the app, and keeps the newest five copies.
+    public void Backup() => EnsureBackup();
+
     private void EnsureBackup()
     {
         lock (_backupLock)

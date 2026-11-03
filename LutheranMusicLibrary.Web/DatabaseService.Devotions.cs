@@ -84,6 +84,8 @@ public partial class DatabaseService
                     drop.ExecuteNonQuery();
                 }
             }
+
+            EnsureStudyNoteTables();
         }
         catch
         {

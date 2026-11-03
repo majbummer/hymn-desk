@@ -10,6 +10,7 @@ public class DetailModel : PageModel
     public List<ConfessionalSectionStub> ConfessionalConnections { get; set; } = new();
     public string? StanzaArc { get; set; }
     public List<DevotionSummary> HymnDevotions { get; set; } = new();
+    public StudyNotes? StudyNotes { get; set; }
 
     public DetailModel(DatabaseService db) => _db = db;
 
@@ -20,6 +21,7 @@ public class DetailModel : PageModel
         ConfessionalConnections = _db.GetConfessionalSectionsForHymn(Hymn.Id);
         StanzaArc = _db.GetStanzaArcForHymn(Hymn.Id);
         HymnDevotions = _db.GetDevotionsForHymn(Hymn.Id);
+        StudyNotes = _db.GetStudyNotes(Hymn.Id);
         return Page();
     }
 }

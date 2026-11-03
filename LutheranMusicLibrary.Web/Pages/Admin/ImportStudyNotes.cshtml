@@ -1,0 +1,72 @@
+@page "/admin/import-study-notes"
+@model LutheranMusicLibrary.Web.Pages.Admin.ImportStudyNotesModel
+@{
+    ViewData["Title"] = "Import study notes";
+    var ok = Model.Preview.Rows.Count(r => r.Status == "ok");
+    var check = Model.Preview.Rows.Where(r => r.Status == "check").ToList();
+    var missing = Model.Preview.Rows.Where(r => r.Status == "missing").ToList();
+}
+
+<p class="crumbs"><a href="/admin">All tables</a> › import study notes</p>
+<h1>Import hymn study notes</h1>
+<p class="muted">Loads the hymn overviews and stanza-by-stanza notes from <code>import-data/tlh_hymn_analyses_all.jsonl</code> into the tables <code>hymn_study_notes</code> and <code>hymn_study_stanzas</code>. Each hymn is matched to your <code>texts</code> table by ID and the titles are compared, so nothing lands on the wrong page without you seeing it.</p>
+
+@if (Model.Error != null)
+{
+    <div class="err">@Model.Error</div>
+}
+
+@if (Model.Result != null)
+{
+    <div class="ok">Imported @Model.Result.HymnsImported hymns and @Model.Result.StanzasImported stanzas. Skipped @Model.Result.Skipped hymns. The notes show on the local site now; they go live when you upload the database and redeploy.</div>
+}
+
+@if (!Model.Preview.FileFound)
+{
+    <div class="err">Couldn't find the file at <code>@Model.Preview.FilePath</code>.</div>
+}
+else
+{
+    <div class="note">
+        In the file: <strong>@Model.Preview.Rows.Count</strong> hymns and <strong>@Model.Preview.StanzaRecords</strong> stanzas.
+        Title matches: <strong>@ok</strong>. Needs a look: <strong>@check.Count</strong>. No such ID in your database: <strong>@missing.Count</strong>.
+        Already imported earlier: <strong>@Model.Preview.AlreadyImported</strong> (importing again refreshes their text but keeps your "published" and "review_status" choices).
+    </div>
+
+    <form method="post" class="form-card">
+        <p><button type="submit" class="btn">Import the @ok matching hymns</button></p>
+        @if (check.Count > 0)
+        {
+            <p><label><input type="checkbox" name="includeCheck" value="true" /> Also import the @check.Count hymns listed below whose titles differ (only after you've looked them over)</label></p>
+        }
+        <p class="muted">A safety copy of the database is saved first.</p>
+    </form>
+
+    @if (check.Count > 0)
+    {
+        <h2>Titles that differ</h2>
+        <div class="scroll"><table class="grid">
+            <thead><tr><th>ID</th><th>Title in the notes file</th><th>Title in your database</th></tr></thead>
+            <tbody>
+            @foreach (var r in check)
+            {
+                <tr><td>@r.TextId</td><td>@r.FileTitle</td><td>@r.DbTitle</td></tr>
+            }
+            </tbody>
+        </table></div>
+    }
+
+    @if (missing.Count > 0)
+    {
+        <h2>No hymn with this ID in your database (will be skipped)</h2>
+        <div class="scroll"><table class="grid">
+            <thead><tr><th>ID</th><th>Title in the notes file</th></tr></thead>
+            <tbody>
+            @foreach (var r in missing)
+            {
+                <tr><td>@r.TextId</td><td>@r.FileTitle</td></tr>
+            }
+            </tbody>
+        </table></div>
+    }
+}
