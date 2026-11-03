@@ -42,10 +42,13 @@ public class StudyNotes
 
 public class StudyImportRow
 {
-    public int TextId { get; set; }
+    public int FileId { get; set; }      // id used in the notes file
+    public int TextId { get; set; }      // matching id in your texts table (0 if none)
     public string FileTitle { get; set; } = "";
     public string DbTitle { get; set; } = "";
-    public string Status { get; set; } = ""; // ok | check | missing
+    // ok = same id and title | title = found by title under a different id |
+    // check = same id but different title | ambiguous = several hymns share the title | missing = no match
+    public string Status { get; set; } = "";
 }
 
 public class StudyImportPreview
@@ -228,11 +231,33 @@ public partial class DatabaseService
         if (!p.FileFound) return p;
 
         var titles = new Dictionary<int, string>();
+        var byNorm = new Dictionary<string, List<int>>();
+        void AddNorm(string? t, int id)
+        {
+            var n = NormTitle(t);
+            if (n.Length == 0) return;
+            if (!byNorm.TryGetValue(n, out var l)) byNorm[n] = l = new List<int>();
+            if (!l.Contains(id)) l.Add(id);
+        }
         using var conn = GetConnection();
         var tc = conn.CreateCommand();
         tc.CommandText = "SELECT id, title FROM texts";
         using (var r = tc.ExecuteReader())
-            while (r.Read()) titles[r.GetInt32(0)] = r.IsDBNull(1) ? "" : r.GetString(1);
+            while (r.Read())
+            {
+                var id = r.GetInt32(0);
+                var t = r.IsDBNull(1) ? "" : r.GetString(1);
+                titles[id] = t;
+                AddNorm(t, id);
+            }
+        try
+        {
+            var oc = conn.CreateCommand();
+            oc.CommandText = "SELECT id, title_original FROM texts WHERE title_original IS NOT NULL AND title_original <> ''";
+            using var orr = oc.ExecuteReader();
+            while (orr.Read()) AddNorm(orr.GetString(1), orr.GetInt32(0));
+        }
+        catch { /* column missing: titles alone are enough */ }
 
         var existing = new HashSet<int>();
         try
@@ -255,16 +280,28 @@ public partial class DatabaseService
 
             var id = JInt(e, "text_row_id");
             var fileTitle = J(e, "title");
-            var row = new StudyImportRow { TextId = id, FileTitle = fileTitle };
-            if (!titles.TryGetValue(id, out var dbTitle)) row.Status = "missing";
-            else
+            var row = new StudyImportRow { FileId = id, FileTitle = fileTitle };
+            var a = NormTitle(fileTitle);
+            titles.TryGetValue(id, out var idTitle);
+            var b = NormTitle(idTitle);
+            if (idTitle != null && (a == b || (a.Length >= 8 && b.Length >= 8 && (a.Contains(b) || b.Contains(a)))))
             {
-                row.DbTitle = dbTitle;
-                var a = NormTitle(fileTitle); var b = NormTitle(dbTitle);
-                bool same = a == b || (a.Length >= 8 && b.Length >= 8 && (a.Contains(b) || b.Contains(a)));
-                row.Status = same ? "ok" : "check";
+                row.TextId = id; row.DbTitle = idTitle; row.Status = "ok";
             }
-            if (existing.Contains(id)) p.AlreadyImported++;
+            else if (byNorm.TryGetValue(a, out var hits) && hits.Count == 1)
+            {
+                row.TextId = hits[0]; row.DbTitle = titles[hits[0]]; row.Status = "title";
+            }
+            else if (hits != null && hits.Count > 1)
+            {
+                row.DbTitle = string.Join(" | ", hits.Select(h => $"#{h} {titles[h]}")); row.Status = "ambiguous";
+            }
+            else if (idTitle != null)
+            {
+                row.TextId = id; row.DbTitle = idTitle; row.Status = "check";
+            }
+            else row.Status = "missing";
+            if (row.TextId > 0 && existing.Contains(row.TextId)) p.AlreadyImported++;
             p.Rows.Add(row);
         }
         return p;
@@ -273,11 +310,12 @@ public partial class DatabaseService
     public StudyImportResult RunStudyImport(string path, bool includeCheck)
     {
         var preview = PreviewStudyImport(path);
-        var allowed = preview.Rows
-            .Where(r => r.Status == "ok" || (includeCheck && r.Status == "check"))
-            .Select(r => r.TextId).ToHashSet();
+        var map = new Dictionary<int, int>();   // id in the notes file -> id in your texts table
+        foreach (var r in preview.Rows)
+            if (r.Status == "ok" || r.Status == "title" || (includeCheck && r.Status == "check"))
+                map[r.FileId] = r.TextId;
 
-        var result = new StudyImportResult { Skipped = preview.Rows.Count - allowed.Count };
+        var result = new StudyImportResult { Skipped = preview.Rows.Count - map.Count };
         using var conn = GetConnection();
         using var tx = conn.BeginTransaction();
 
@@ -318,8 +356,8 @@ public partial class DatabaseService
             using var doc = JsonDocument.Parse(line);
             var e = doc.RootElement;
             var type = J(e, "record_type");
-            var id = JInt(e, "text_row_id");
-            if (!allowed.Contains(id)) continue;
+            var fileId = JInt(e, "text_row_id");
+            if (!map.TryGetValue(fileId, out var id)) continue;
 
             if (type == "hymn_overview")
             {

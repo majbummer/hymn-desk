@@ -2,8 +2,11 @@
 @model LutheranMusicLibrary.Web.Pages.Admin.ImportStudyNotesModel
 @{
     ViewData["Title"] = "Import study notes";
-    var ok = Model.Preview.Rows.Count(r => r.Status == "ok");
+    var okId = Model.Preview.Rows.Count(r => r.Status == "ok");
+    var byTitle = Model.Preview.Rows.Where(r => r.Status == "title").ToList();
+    var ok = okId + byTitle.Count;
     var check = Model.Preview.Rows.Where(r => r.Status == "check").ToList();
+    var ambiguous = Model.Preview.Rows.Where(r => r.Status == "ambiguous").ToList();
     var missing = Model.Preview.Rows.Where(r => r.Status == "missing").ToList();
 }
 
@@ -29,28 +32,57 @@ else
 {
     <div class="note">
         In the file: <strong>@Model.Preview.Rows.Count</strong> hymns and <strong>@Model.Preview.StanzaRecords</strong> stanzas.
-        Title matches: <strong>@ok</strong>. Needs a look: <strong>@check.Count</strong>. No such ID in your database: <strong>@missing.Count</strong>.
+        Matched: <strong>@ok</strong> (<strong>@okId</strong> by ID and title, <strong>@byTitle.Count</strong> by title alone, because the ID differs).
+        Same ID but a different title: <strong>@check.Count</strong>. Several hymns with that title: <strong>@ambiguous.Count</strong>. Not in your database: <strong>@missing.Count</strong>.
         Already imported earlier: <strong>@Model.Preview.AlreadyImported</strong> (importing again refreshes their text but keeps your "published" and "review_status" choices).
     </div>
 
     <form method="post" class="form-card">
-        <p><button type="submit" class="btn">Import the @ok matching hymns</button></p>
+        <p><button type="submit" class="btn">Import the @ok matched hymns</button></p>
         @if (check.Count > 0)
         {
-            <p><label><input type="checkbox" name="includeCheck" value="true" /> Also import the @check.Count hymns listed below whose titles differ (only after you've looked them over)</label></p>
+            <p><label><input type="checkbox" name="includeCheck" value="true" /> Also import the @check.Count same-ID hymns listed below whose titles differ (only after you've looked them over)</label></p>
         }
         <p class="muted">A safety copy of the database is saved first.</p>
     </form>
 
+    @if (byTitle.Count > 0)
+    {
+        <h2>Matched by title (different ID) — first 25</h2>
+        <div class="scroll"><table class="grid">
+            <thead><tr><th>ID in file</th><th>ID in your database</th><th>Title</th></tr></thead>
+            <tbody>
+            @foreach (var r in byTitle.Take(25))
+            {
+                <tr><td>@r.FileId</td><td>@r.TextId</td><td>@r.DbTitle</td></tr>
+            }
+            </tbody>
+        </table></div>
+    }
+
     @if (check.Count > 0)
     {
-        <h2>Titles that differ</h2>
+        <h2>Same ID, but a different title (skipped unless ticked above)</h2>
         <div class="scroll"><table class="grid">
             <thead><tr><th>ID</th><th>Title in the notes file</th><th>Title in your database</th></tr></thead>
             <tbody>
             @foreach (var r in check)
             {
-                <tr><td>@r.TextId</td><td>@r.FileTitle</td><td>@r.DbTitle</td></tr>
+                <tr><td>@r.FileId</td><td>@r.FileTitle</td><td>@r.DbTitle</td></tr>
+            }
+            </tbody>
+        </table></div>
+    }
+
+    @if (ambiguous.Count > 0)
+    {
+        <h2>Several hymns share this title (skipped)</h2>
+        <div class="scroll"><table class="grid">
+            <thead><tr><th>ID in file</th><th>Title in the notes file</th><th>Candidates in your database</th></tr></thead>
+            <tbody>
+            @foreach (var r in ambiguous)
+            {
+                <tr><td>@r.FileId</td><td>@r.FileTitle</td><td>@r.DbTitle</td></tr>
             }
             </tbody>
         </table></div>
@@ -58,13 +90,14 @@ else
 
     @if (missing.Count > 0)
     {
-        <h2>No hymn with this ID in your database (will be skipped)</h2>
+        <h2>Not found in your database (skipped)</h2>
+        <p class="muted">These hymns aren't on Hymn Desk under that title. If one should be, add it under Hymn Texts and import again.</p>
         <div class="scroll"><table class="grid">
-            <thead><tr><th>ID</th><th>Title in the notes file</th></tr></thead>
+            <thead><tr><th>ID in file</th><th>Title in the notes file</th></tr></thead>
             <tbody>
             @foreach (var r in missing)
             {
-                <tr><td>@r.TextId</td><td>@r.FileTitle</td></tr>
+                <tr><td>@r.FileId</td><td>@r.FileTitle</td></tr>
             }
             </tbody>
         </table></div>
