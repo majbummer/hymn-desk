@@ -3,8 +3,9 @@
 @{
     ViewData["Title"] = "Import study notes";
     var okId = Model.Preview.Rows.Count(r => r.Status == "ok");
+    var byTlh = Model.Preview.Rows.Where(r => r.Status == "tlh").ToList();
     var byTitle = Model.Preview.Rows.Where(r => r.Status == "title").ToList();
-    var ok = okId + byTitle.Count;
+    var ok = okId + byTlh.Count + byTitle.Count;
     var check = Model.Preview.Rows.Where(r => r.Status == "check").ToList();
     var ambiguous = Model.Preview.Rows.Where(r => r.Status == "ambiguous").ToList();
     var missing = Model.Preview.Rows.Where(r => r.Status == "missing").ToList();
@@ -32,7 +33,7 @@ else
 {
     <div class="note">
         In the file: <strong>@Model.Preview.Rows.Count</strong> hymns and <strong>@Model.Preview.StanzaRecords</strong> stanzas.
-        Matched: <strong>@ok</strong> (<strong>@okId</strong> by ID and title, <strong>@byTitle.Count</strong> by title alone, because the ID differs).
+        Matched: <strong>@ok</strong> (<strong>@byTlh.Count</strong> by TLH hymnal number, <strong>@okId</strong> by ID and title, <strong>@byTitle.Count</strong> by title alone).
         Same ID but a different title: <strong>@check.Count</strong>. Several hymns with that title: <strong>@ambiguous.Count</strong>. Not in your database: <strong>@missing.Count</strong>.
         Already imported earlier: <strong>@Model.Preview.AlreadyImported</strong> (importing again refreshes their text but keeps your "published" and "review_status" choices).
     </div>
@@ -45,6 +46,21 @@ else
         }
         <p class="muted">A safety copy of the database is saved first.</p>
     </form>
+
+    @if (byTlh.Count > 0)
+    {
+        <h2>Matched by TLH hymnal number — first 25</h2>
+        <p class="muted">The notes were written from the TLH text, so each one is attached to the hymn that carries that TLH number in your database.</p>
+        <div class="scroll"><table class="grid">
+            <thead><tr><th>ID in file</th><th>Title in the notes file</th><th>Attached to (ID — title in your database)</th></tr></thead>
+            <tbody>
+            @foreach (var r in byTlh.Take(25))
+            {
+                <tr><td>@r.FileId</td><td>@r.FileTitle</td><td>@r.TextId — @r.DbTitle</td></tr>
+            }
+            </tbody>
+        </table></div>
+    }
 
     @if (byTitle.Count > 0)
     {

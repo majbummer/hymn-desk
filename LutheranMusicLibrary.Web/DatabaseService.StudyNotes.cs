@@ -46,7 +46,8 @@ public class StudyImportRow
     public int TextId { get; set; }      // matching id in your texts table (0 if none)
     public string FileTitle { get; set; } = "";
     public string DbTitle { get; set; } = "";
-    // ok = same id and title | title = found by title under a different id |
+    // tlh = matched through its TLH hymnal number | ok = same id and title |
+    // title = found by title under a different id |
     // check = same id but different title | ambiguous = several hymns share the title | missing = no match
     public string Status { get; set; } = "";
 }
@@ -240,6 +241,25 @@ public partial class DatabaseService
             if (!l.Contains(id)) l.Add(id);
         }
         using var conn = GetConnection();
+
+        // Hymnal number lookup: which hymn texts carry TLH number N in your database?
+        var byTlh = new Dictionary<string, List<int>>();
+        try
+        {
+            var hc = conn.CreateCommand();
+            hc.CommandText = @"SELECT thn.text_id, thn.number FROM text_hymnal_numbers thn
+                               JOIN hymnals h ON thn.hymnal_id = h.id WHERE UPPER(h.code) = 'TLH'";
+            using var hr = hc.ExecuteReader();
+            while (hr.Read())
+            {
+                var key = (hr.IsDBNull(1) ? "" : Convert.ToString(hr.GetValue(1)) ?? "").Trim().TrimStart('0').ToLowerInvariant();
+                if (key.Length == 0) continue;
+                if (!byTlh.TryGetValue(key, out var l)) byTlh[key] = l = new List<int>();
+                l.Add(hr.GetInt32(0));
+            }
+        }
+        catch { /* no hymnal tables: fall back to id/title matching */ }
+
         var tc = conn.CreateCommand();
         tc.CommandText = "SELECT id, title FROM texts";
         using (var r = tc.ExecuteReader())
@@ -284,7 +304,22 @@ public partial class DatabaseService
             var a = NormTitle(fileTitle);
             titles.TryGetValue(id, out var idTitle);
             var b = NormTitle(idTitle);
-            if (idTitle != null && (a == b || (a.Length >= 8 && b.Length >= 8 && (a.Contains(b) || b.Contains(a)))))
+
+            // "TLH 421 (…)" in the notes file -> the text that has TLH number 421 in your database
+            List<int>? tlhHits = null;
+            var vm = System.Text.RegularExpressions.Regex.Match(J(e, "text_version"), @"^\s*TLH\s+(\d+[A-Za-z]?)", System.Text.RegularExpressions.RegexOptions.IgnoreCase);
+            if (vm.Success) byTlh.TryGetValue(vm.Groups[1].Value.TrimStart('0').ToLowerInvariant(), out tlhHits);
+
+            if (tlhHits != null && tlhHits.Count == 1)
+            {
+                row.TextId = tlhHits[0]; row.DbTitle = titles.GetValueOrDefault(tlhHits[0], ""); row.Status = "tlh";
+            }
+            else if (tlhHits != null && tlhHits.Count > 1 && tlhHits.Where(x => NormTitle(titles.GetValueOrDefault(x, "")) == a).Take(2).Count() == 1)
+            {
+                var pick = tlhHits.First(x => NormTitle(titles.GetValueOrDefault(x, "")) == a);
+                row.TextId = pick; row.DbTitle = titles[pick]; row.Status = "tlh";
+            }
+            else if (idTitle != null && (a == b || (a.Length >= 8 && b.Length >= 8 && (a.Contains(b) || b.Contains(a)))))
             {
                 row.TextId = id; row.DbTitle = idTitle; row.Status = "ok";
             }
@@ -312,7 +347,7 @@ public partial class DatabaseService
         var preview = PreviewStudyImport(path);
         var map = new Dictionary<int, int>();   // id in the notes file -> id in your texts table
         foreach (var r in preview.Rows)
-            if (r.Status == "ok" || r.Status == "title" || (includeCheck && r.Status == "check"))
+            if (r.Status == "ok" || r.Status == "title" || r.Status == "tlh" || (includeCheck && r.Status == "check"))
                 map[r.FileId] = r.TextId;
 
         var result = new StudyImportResult { Skipped = preview.Rows.Count - map.Count };
