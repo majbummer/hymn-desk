@@ -48,7 +48,9 @@ public class StudyImportRow
     public string DbTitle { get; set; } = "";
     // tlh = matched through its TLH hymnal number | ok = same id and title |
     // title = found by title under a different id |
+    // conflict = its TLH number belongs to a hymn with a different title (not imported) |
     // check = same id but different title | ambiguous = several hymns share the title | missing = no match
+    public string Note { get; set; } = "";
     public string Status { get; set; } = "";
 }
 
@@ -305,31 +307,56 @@ public partial class DatabaseService
             titles.TryGetValue(id, out var idTitle);
             var b = NormTitle(idTitle);
 
-            // "TLH 421 (…)" in the notes file -> the text that has TLH number 421 in your database
-            List<int>? tlhHits = null;
-            var vm = System.Text.RegularExpressions.Regex.Match(J(e, "text_version"), @"^\s*TLH\s+(\d+[A-Za-z]?)", System.Text.RegularExpressions.RegexOptions.IgnoreCase);
-            if (vm.Success) byTlh.TryGetValue(vm.Groups[1].Value.TrimStart('0').ToLowerInvariant(), out tlhHits);
+            bool Agree(string? dbTitle)
+            {
+                var d = NormTitle(dbTitle);
+                return a.Length > 0 && (a == d || (a.Length >= 8 && d.Length >= 8 && (a.Contains(d) || d.Contains(a))));
+            }
+            string Name(int tid) => $"#{tid} {titles.GetValueOrDefault(tid, "")}";
 
-            if (tlhHits != null && tlhHits.Count == 1)
+            // Hymns in your database with this title, and hymns that carry the file's TLH number.
+            byNorm.TryGetValue(a, out var sameTitle);
+            sameTitle ??= new List<int>();
+            List<int> tlhHits = new();
+            var vm = System.Text.RegularExpressions.Regex.Match(J(e, "text_version"), @"^\s*TLH\s+(\d+[A-Za-z]?)", System.Text.RegularExpressions.RegexOptions.IgnoreCase);
+            if (vm.Success && byTlh.TryGetValue(vm.Groups[1].Value.TrimStart('0').ToLowerInvariant(), out var th)) tlhHits = th;
+            var tlhAgree = tlhHits.Where(x => Agree(titles.GetValueOrDefault(x))).Distinct().ToList();
+
+            if (tlhAgree.Count == 1)
             {
-                row.TextId = tlhHits[0]; row.DbTitle = titles.GetValueOrDefault(tlhHits[0], ""); row.Status = "tlh";
+                // TLH number and title point at the same hymn: the safest match there is.
+                row.TextId = tlhAgree[0]; row.DbTitle = titles[tlhAgree[0]]; row.Status = "tlh";
             }
-            else if (tlhHits != null && tlhHits.Count > 1 && tlhHits.Where(x => NormTitle(titles.GetValueOrDefault(x, "")) == a).Take(2).Count() == 1)
+            else if (tlhAgree.Count > 1)
             {
-                var pick = tlhHits.First(x => NormTitle(titles.GetValueOrDefault(x, "")) == a);
-                row.TextId = pick; row.DbTitle = titles[pick]; row.Status = "tlh";
+                row.DbTitle = string.Join(" | ", tlhAgree.Select(Name)); row.Status = "ambiguous";
             }
-            else if (idTitle != null && (a == b || (a.Length >= 8 && b.Length >= 8 && (a.Contains(b) || b.Contains(a)))))
+            else if (tlhHits.Count > 0)
+            {
+                // The TLH number belongs to a hymn with a different title. One of the two records is off,
+                // so don't guess: unless exactly one hymn has the notes' title, list it for review.
+                if (sameTitle.Count == 1)
+                {
+                    row.TextId = sameTitle[0]; row.DbTitle = titles[sameTitle[0]]; row.Status = "title";
+                }
+                else
+                {
+                    row.TextId = tlhHits[0]; row.DbTitle = titles.GetValueOrDefault(tlhHits[0], "");
+                    row.Note = sameTitle.Count == 0 ? "No hymn with the notes' title" : string.Join(" | ", sameTitle.Select(Name));
+                    row.Status = "conflict";
+                }
+            }
+            else if (idTitle != null && Agree(idTitle))
             {
                 row.TextId = id; row.DbTitle = idTitle; row.Status = "ok";
             }
-            else if (byNorm.TryGetValue(a, out var hits) && hits.Count == 1)
+            else if (sameTitle.Count == 1)
             {
-                row.TextId = hits[0]; row.DbTitle = titles[hits[0]]; row.Status = "title";
+                row.TextId = sameTitle[0]; row.DbTitle = titles[sameTitle[0]]; row.Status = "title";
             }
-            else if (hits != null && hits.Count > 1)
+            else if (sameTitle.Count > 1)
             {
-                row.DbTitle = string.Join(" | ", hits.Select(h => $"#{h} {titles[h]}")); row.Status = "ambiguous";
+                row.DbTitle = string.Join(" | ", sameTitle.Select(Name)); row.Status = "ambiguous";
             }
             else if (idTitle != null)
             {
