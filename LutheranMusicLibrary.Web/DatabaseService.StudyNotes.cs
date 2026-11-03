@@ -234,7 +234,8 @@ public partial class DatabaseService
         if (!p.FileFound) return p;
 
         var titles = new Dictionary<int, string>();
-        var byNorm = new Dictionary<string, List<int>>();
+        var byNorm = new Dictionary<string, List<int>>();       // titles and original-language titles
+        var byTitleOnly = new Dictionary<string, List<int>>();  // titles only
         void AddNorm(string? t, int id)
         {
             var n = NormTitle(t);
@@ -271,6 +272,12 @@ public partial class DatabaseService
                 var t = r.IsDBNull(1) ? "" : r.GetString(1);
                 titles[id] = t;
                 AddNorm(t, id);
+                var tn = NormTitle(t);
+                if (tn.Length > 0)
+                {
+                    if (!byTitleOnly.TryGetValue(tn, out var tl)) byTitleOnly[tn] = tl = new List<int>();
+                    tl.Add(id);
+                }
             }
         try
         {
@@ -315,12 +322,16 @@ public partial class DatabaseService
             string Name(int tid) => $"#{tid} {titles.GetValueOrDefault(tid, "")}";
 
             // Hymns in your database with this title, and hymns that carry the file's TLH number.
-            byNorm.TryGetValue(a, out var sameTitle);
+            // Exact title wins; original-language titles are only a fallback.
+            List<int>? sameTitle;
+            if (!byTitleOnly.TryGetValue(a, out sameTitle)) byNorm.TryGetValue(a, out sameTitle);
             sameTitle ??= new List<int>();
             List<int> tlhHits = new();
             var vm = System.Text.RegularExpressions.Regex.Match(J(e, "text_version"), @"^\s*TLH\s+(\d+[A-Za-z]?)", System.Text.RegularExpressions.RegexOptions.IgnoreCase);
             if (vm.Success && byTlh.TryGetValue(vm.Groups[1].Value.TrimStart('0').ToLowerInvariant(), out var th)) tlhHits = th;
-            var tlhAgree = tlhHits.Where(x => Agree(titles.GetValueOrDefault(x))).Distinct().ToList();
+            var tlhAgree = tlhHits.Where(x => NormTitle(titles.GetValueOrDefault(x)) == a).Distinct().ToList();   // exact title first
+            if (tlhAgree.Count == 0)
+                tlhAgree = tlhHits.Where(x => Agree(titles.GetValueOrDefault(x))).Distinct().ToList();        // then close titles
 
             if (tlhAgree.Count == 1)
             {
