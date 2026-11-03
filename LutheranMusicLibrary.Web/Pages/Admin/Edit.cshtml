@@ -4,7 +4,7 @@
     var isNew = Model.RowId == null;
     ViewData["Title"] = (isNew ? "Add row — " : "Edit row — ") + Model.TableName;
     var tableUrl = "/admin/" + Uri.EscapeDataString(Model.TableName);
-    var textareaHints = new[] { "history", "analysis", "note", "content", "hook", "description", "summary", "bio", "comment", "body" };
+    var textareaHints = new[] { "history", "analysis", "note", "content", "hook", "description", "summary", "bio", "comment", "body", "overview", "shape", "liturgical", "confessional", "imagery", "connection", "law_gospel", "incipit" };
     bool IsLong(string name) => textareaHints.Any(h => name.Contains(h, StringComparison.OrdinalIgnoreCase));
 }
 
@@ -96,9 +96,13 @@
             {
                 <div class="hint">Need the ID? <a href="/admin/texts" target="_blank">look up hymn texts</a></div>
             }
-            else if (c.Name == "published" && Model.TableName == "devotions")
+            else if (c.Name == "published" && (Model.TableName == "devotions" || Model.TableName == "hymn_study_notes"))
             {
                 <div class="hint">1 = visible on the site, 0 = draft (hidden)</div>
+            }
+            else if (c.Name == "review_status" && Model.TableName == "hymn_study_notes")
+            {
+                <div class="hint">"ai_draft" shows the "AI-assisted draft" label on the page. Change it to "reviewed" once you've checked the notes and the label goes away.</div>
             }
         </div>
     }

@@ -57,6 +57,8 @@ public class EditModel : PageModel
             Add("Themes", "themes", $"f_entity_type=text&f_entity_id={id}");
             Add("Reference notes", "reference_notes", $"f_entity_type=text&f_entity_id={id}");
             Add("Devotions", "devotions", $"f_text_id={id}");
+            Add("Study notes", "hymn_study_notes", $"f_text_id={id}");
+            Add("Study notes by stanza", "hymn_study_stanzas", $"f_text_id={id}");
         }
         else if (TableName == "tunes")
         {

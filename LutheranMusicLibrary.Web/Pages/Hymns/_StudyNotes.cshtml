@@ -1,0 +1,88 @@
+@model StudyNotes
+<style>
+    .study-notice { display:flex; gap:12px; align-items:flex-start; border:1px solid var(--rule); background:var(--parchment-panel); padding:12px 14px; margin:18px 0 6px; font-size:14px; color:var(--ink-soft); line-height:1.5; }
+    .study-notice .badge { margin-left:0; flex:none; }
+    .study-stanza { border-top:1px solid var(--rule-light); padding:12px 0 6px; }
+    .study-stanza:last-of-type { border-bottom:1px solid var(--rule-light); }
+    .study-stanza-head { display:flex; gap:14px; align-items:baseline; margin-bottom:6px; }
+    .study-stanza-no { font-family:'Cormorant Garamond', serif; font-weight:700; font-size:22px; color:var(--oxblood); min-width:24px; text-align:right; }
+    .study-stanza-inc { font-style:italic; color:var(--ink-soft); }
+    .study-stanza-body { padding-left:38px; }
+    .study-stanza-body p { margin-bottom:10px; }
+    .study-sum { font-weight:500; }
+    .study-stanza-body dl { margin:6px 0 10px; font-size:14.5px; }
+    .study-stanza-body dt { font-size:12px; letter-spacing:.06em; text-transform:uppercase; color:var(--ink-muted); margin-top:8px; }
+    .study-stanza-body dd { margin:0; color:var(--ink-soft); }
+    @@media (max-width: 600px) { .study-stanza-body { padding-left:0; } }
+</style>
+
+<div class="study-notice">
+    @if (Model.IsDraft)
+    {
+        <span class="badge badge-review">AI-assisted draft</span>
+        <span>These study notes were drafted with AI from the hymn text and have not yet been reviewed line by line. Treat them as a starting point and check them against the sources.</span>
+    }
+    else
+    {
+        <span>Study notes for this hymn.</span>
+    }
+</div>
+
+@if (!string.IsNullOrWhiteSpace(Model.Overview))
+{
+    <h2>Overview</h2>
+    <p class="entry-lede">@Model.Overview</p>
+    @if (!string.IsNullOrWhiteSpace(Model.CentralTheme))
+    {
+        <p><strong>Central theme:</strong> @Model.CentralTheme</p>
+    }
+}
+@if (!string.IsNullOrWhiteSpace(Model.Structure)) { <h2>Structure</h2><p>@Model.Structure</p> }
+@if (!string.IsNullOrWhiteSpace(Model.LawGospelShape)) { <h2>Law &amp; Gospel Shape</h2><p>@Model.LawGospelShape</p> }
+@if (!string.IsNullOrWhiteSpace(Model.ConfessionalNotes)) { <h2>Confessional Connections</h2><p>@Model.ConfessionalNotes</p> }
+@if (!string.IsNullOrWhiteSpace(Model.LiturgicalUse)) { <h2>Liturgical Use (Study Notes)</h2><p>@Model.LiturgicalUse</p> }
+@if (!string.IsNullOrWhiteSpace(Model.HistoricalNotes)) { <h2>Historical Notes</h2><p>@Model.HistoricalNotes</p> }
+@if (!string.IsNullOrWhiteSpace(Model.TuneNotes)) { <h2>About the Tune</h2><p>@Model.TuneNotes</p> }
+@if (Model.ScriptureRefs.Count > 0)
+{
+    <h2>Scripture References</h2>
+    <p>
+        @foreach (var s in Model.ScriptureRefs)
+        {
+            <span class="badge" style="margin:0 4px 4px 0; display:inline-block;">@s</span>
+        }
+    </p>
+}
+
+@if (Model.Stanzas.Count > 0)
+{
+    <h2>Stanza by Stanza</h2>
+    @foreach (var st in Model.Stanzas)
+    {
+        <section class="study-stanza">
+            <div class="study-stanza-head">
+                <span class="study-stanza-no">@st.StanzaNo</span>
+                <span class="study-stanza-inc">@st.Incipit@(string.IsNullOrWhiteSpace(st.Incipit) ? "" : "…")</span>
+            </div>
+            <div class="study-stanza-body">
+                @if (!string.IsNullOrWhiteSpace(st.Summary)) { <p class="study-sum">@st.Summary</p> }
+                @if (!string.IsNullOrWhiteSpace(st.TheologicalAnalysis)) { <p>@st.TheologicalAnalysis</p> }
+                <dl>
+                    @if (st.ScriptureAllusions.Count > 0) { <dt>Scripture</dt><dd>@string.Join(", ", st.ScriptureAllusions)</dd> }
+                    @if (!string.IsNullOrWhiteSpace(st.Imagery)) { <dt>Imagery &amp; language</dt><dd>@st.Imagery</dd> }
+                    @if (!string.IsNullOrWhiteSpace(st.LawGospel)) { <dt>Law / Gospel</dt><dd>@st.LawGospel</dd> }
+                    @if (!string.IsNullOrWhiteSpace(st.ConnectionToPrevious)) { <dt>Connection to previous</dt><dd>@st.ConnectionToPrevious</dd> }
+                </dl>
+                @if (st.DoctrinalThemes.Count > 0)
+                {
+                    <div>
+                        @foreach (var t in st.DoctrinalThemes)
+                        {
+                            <span class="badge" style="margin:0 4px 4px 0; display:inline-block;">@t</span>
+                        }
+                    </div>
+                }
+            </div>
+        </section>
+    }
+}
