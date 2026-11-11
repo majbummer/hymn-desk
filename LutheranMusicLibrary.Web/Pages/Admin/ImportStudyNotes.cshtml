@@ -22,7 +22,7 @@
         <a class="btn @(f.File == Model.FileName ? "" : "secondary")" href="/admin/import-study-notes?file=@f.File">@f.Label</a>
     }
 </p>
-<p class="muted">Loads the hymn overviews and stanza-by-stanza notes from <code>import-data/tlh_hymn_analyses_all.jsonl</code> into the tables <code>hymn_study_notes</code> and <code>hymn_study_stanzas</code>. Each hymn is matched to your <code>texts</code> table by ID and the titles are compared, so nothing lands on the wrong page without you seeing it.</p>
+<p class="muted">Loads the hymn overviews and stanza-by-stanza notes from <code>import-data/@Model.FileName</code> into the tables <code>hymn_study_notes</code> and <code>hymn_study_stanzas</code>. Each hymn is matched to your <code>texts</code> table by ID and the titles are compared, so nothing lands on the wrong page without you seeing it.</p>
 
 @if (Model.Error != null)
 {

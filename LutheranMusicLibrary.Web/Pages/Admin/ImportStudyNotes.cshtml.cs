@@ -14,11 +14,12 @@ public class ImportStudyNotesModel : PageModel
     public StudyImportResult? Result { get; set; }
     public string? Error { get; set; }
 
-    // Which notes file to import. Only these two names are accepted.
+    // Which notes file to import. Only these names are accepted.
     public static readonly (string File, string Label)[] Files =
     {
         ("tlh_hymn_analyses_all.jsonl", "TLH hymns (617)"),
         ("lsb_hymn_analyses_phase2.jsonl", "LSB hymns, phase 2 (18)"),
+        ("lsb_hotd_analyses_opus.jsonl", "LSB Hymns of the Day (17)"),
     };
 
     [BindProperty(Name = "file", SupportsGet = true)]

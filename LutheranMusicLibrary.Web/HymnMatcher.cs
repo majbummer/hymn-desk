@@ -111,6 +111,14 @@ public class HymnMatcher
         {
             row.TextId = numAgree[0]; row.DbTitle = TitleOf(numAgree[0]); row.Status = "tlh";   // number and title agree: safest match
         }
+        else if (numAgree.Count > 1 && numAgree.All(x => DatabaseService.NormTitle(TitleOf(x)) == DatabaseService.NormTitle(TitleOf(numAgree[0]))))
+        {
+            // Duplicate rows of one hymn (same number, same title): use the file's own row if it is one of them,
+            // otherwise the lowest ID, the same rule the church-year import uses.
+            var pick = numAgree.Contains(fileId) ? fileId : numAgree.Min();
+            row.TextId = pick; row.DbTitle = TitleOf(pick); row.Status = "tlh";
+            row.Note = "Duplicate rows: " + string.Join(" | ", numAgree.Select(Name)) + $"; attached to #{pick}";
+        }
         else if (numAgree.Count > 1)
         {
             row.DbTitle = string.Join(" | ", numAgree.Select(Name)); row.Status = "ambiguous";
