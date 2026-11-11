@@ -11,6 +11,7 @@ public class DetailModel : PageModel
     public string? StanzaArc { get; set; }
     public List<DevotionSummary> HymnDevotions { get; set; } = new();
     public StudyNotes? StudyNotes { get; set; }
+    public BackgroundNote? Background { get; set; }
 
     public DetailModel(DatabaseService db) => _db = db;
 
@@ -22,6 +23,7 @@ public class DetailModel : PageModel
         StanzaArc = _db.GetStanzaArcForHymn(Hymn.Id);
         HymnDevotions = _db.GetDevotionsForHymn(Hymn.Id);
         StudyNotes = _db.GetStudyNotes(Hymn.Id);
+        Background = _db.GetBackgroundNote(Hymn.Id);
         return Page();
     }
 }

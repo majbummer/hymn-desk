@@ -1,0 +1,19 @@
+@model BackgroundNote
+<style>
+    .bg-notice { display:flex; gap:12px; align-items:flex-start; border:1px solid var(--rule); background:var(--parchment-panel); padding:10px 14px; margin:0 0 10px; font-size:14px; color:var(--ink-soft); line-height:1.5; }
+    .bg-notice .badge { margin-left:0; flex:none; }
+    .bg-sources { font-size:13.5px; color:var(--ink-muted); }
+</style>
+<h2>Background Research</h2>
+@if (Model.IsDraft)
+{
+    <div class="bg-notice">
+        <span class="badge badge-review">AI-assisted draft</span>
+        <span>This background note was researched with AI from published hymnal sources and has not yet been checked line by line. Please verify details such as dates before relying on them.</span>
+    </div>
+}
+<p>@Model.Body</p>
+@if (!string.IsNullOrWhiteSpace(Model.Sources))
+{
+    <p class="bg-sources"><strong>Sources:</strong> @Model.Sources</p>
+}

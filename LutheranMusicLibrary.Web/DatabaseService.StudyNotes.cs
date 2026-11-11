@@ -53,6 +53,9 @@ public class StudyImportRow
     // check = same id but different title | ambiguous = several hymns share the title | missing = no match
     public string Note { get; set; } = "";
     public string FileAuthor { get; set; } = "";
+    public string ResearchStatus { get; set; } = "";   // background notes only
+    public bool Flagged { get; set; }                  // note carries "(from memory)", "check" or "verify"
+    public bool Publish { get; set; }                  // background notes: will be shown on the site after import
     public string DbAuthor { get; set; } = "";
     public string Status { get; set; } = "";
 }
@@ -121,6 +124,7 @@ public partial class DatabaseService
         {
             // Startup must never fail because of an optional feature.
         }
+        EnsureBackgroundTables();
     }
 
     // A list stored either as a JSON array ["a","b"] or as plain text separated by semicolons.
@@ -209,7 +213,7 @@ public partial class DatabaseService
 
     // ── Import from the analysis .jsonl file ────────────────────────────────
 
-    private static string NormTitle(string? s)
+    internal static string NormTitle(string? s)
     {
         var sb = new System.Text.StringBuilder();
         foreach (var ch in (s ?? "").ToLowerInvariant())
@@ -218,7 +222,7 @@ public partial class DatabaseService
     }
 
     // Do two author strings share a real name word? ("Martin Luther (1523)" ~ "Martin Luther")
-    private static bool AuthorAgree(string? x, string? y)
+    internal static bool AuthorAgree(string? x, string? y)
     {
         static HashSet<string> Words(string? s)
         {
@@ -231,7 +235,7 @@ public partial class DatabaseService
         return a.Count > 0;
     }
 
-    private static string J(JsonElement e, string name)
+    internal static string J(JsonElement e, string name)
     {
         if (!e.TryGetProperty(name, out var v)) return "";
         return v.ValueKind switch
@@ -242,78 +246,49 @@ public partial class DatabaseService
         };
     }
 
-    private static int JInt(JsonElement e, string name)
+    internal static int JInt(JsonElement e, string name)
         => e.TryGetProperty(name, out var v) && v.ValueKind == JsonValueKind.Number ? v.GetInt32() : 0;
+
+    // The hymnal a record refers to: explicit match_hymnal/match_number fields (LSB file) or "TLH 421 (...)" in text_version.
+    private static (string Code, string Number) HymnalOf(JsonElement e)
+    {
+        var code = J(e, "match_hymnal");
+        var num = J(e, "match_number");
+        if (code.Length > 0 && num.Length > 0) return (code, num);
+        var m = System.Text.RegularExpressions.Regex.Match(J(e, "text_version"), @"^\s*([A-Za-z][A-Za-z0-9]*)\s+(\d+[A-Za-z]?)");
+        return m.Success ? (m.Groups[1].Value, m.Groups[2].Value) : ("", "");
+    }
+
+    // Other hymnals listed for the hymn: {"LW": "15", "ELW": "435"}
+    private static List<(string, string)> OtherHymnals(JsonElement e)
+    {
+        var list = new List<(string, string)>();
+        if (e.TryGetProperty("other_hymnals", out var oh) && oh.ValueKind == JsonValueKind.Object)
+            foreach (var pr in oh.EnumerateObject())
+            {
+                var v = pr.Value.ValueKind == JsonValueKind.String ? pr.Value.GetString() ?? "" : pr.Value.GetRawText();
+                if (v.Length > 0) list.Add((pr.Name, v));
+            }
+        return list;
+    }
 
     public StudyImportPreview PreviewStudyImport(string path)
     {
         var p = new StudyImportPreview { FilePath = path, FileFound = File.Exists(path) };
         if (!p.FileFound) return p;
 
-        var titles = new Dictionary<int, string>();
-        var authors = new Dictionary<int, string>();
-        var byNorm = new Dictionary<string, List<int>>();       // titles and original-language titles
-        var byTitleOnly = new Dictionary<string, List<int>>();  // titles only
-        void AddNorm(string? t, int id)
-        {
-            var n = NormTitle(t);
-            if (n.Length == 0) return;
-            if (!byNorm.TryGetValue(n, out var l)) byNorm[n] = l = new List<int>();
-            if (!l.Contains(id)) l.Add(id);
-        }
         using var conn = GetConnection();
+        var matcher = new HymnMatcher(conn);
 
-        // Hymnal number lookup: which hymn texts carry TLH number N in your database?
-        var byTlh = new Dictionary<string, List<int>>();
-        try
-        {
-            var hc = conn.CreateCommand();
-            hc.CommandText = @"SELECT thn.text_id, thn.number FROM text_hymnal_numbers thn
-                               JOIN hymnals h ON thn.hymnal_id = h.id WHERE UPPER(h.code) = 'TLH'";
-            using var hr = hc.ExecuteReader();
-            while (hr.Read())
-            {
-                var key = (hr.IsDBNull(1) ? "" : Convert.ToString(hr.GetValue(1)) ?? "").Trim().TrimStart('0').ToLowerInvariant();
-                if (key.Length == 0) continue;
-                if (!byTlh.TryGetValue(key, out var l)) byTlh[key] = l = new List<int>();
-                l.Add(hr.GetInt32(0));
-            }
-        }
-        catch { /* no hymnal tables: fall back to id/title matching */ }
-
-        var tc = conn.CreateCommand();
-        tc.CommandText = "SELECT id, title, author FROM texts";
-        using (var r = tc.ExecuteReader())
-            while (r.Read())
-            {
-                var id = r.GetInt32(0);
-                var t = r.IsDBNull(1) ? "" : r.GetString(1);
-                titles[id] = t;
-                authors[id] = r.IsDBNull(2) ? "" : Convert.ToString(r.GetValue(2)) ?? "";
-                AddNorm(t, id);
-                var tn = NormTitle(t);
-                if (tn.Length > 0)
-                {
-                    if (!byTitleOnly.TryGetValue(tn, out var tl)) byTitleOnly[tn] = tl = new List<int>();
-                    tl.Add(id);
-                }
-            }
-        try
-        {
-            var oc = conn.CreateCommand();
-            oc.CommandText = "SELECT id, title_original FROM texts WHERE title_original IS NOT NULL AND title_original <> ''";
-            using var orr = oc.ExecuteReader();
-            while (orr.Read()) AddNorm(orr.GetString(1), orr.GetInt32(0));
-        }
-        catch { /* column missing: titles alone are enough */ }
-
-        var existing = new HashSet<int>();
+        // Which hymns already have study notes, and from which hymnal ("TLH 421 (...)" -> "TLH")?
+        var existing = new Dictionary<int, string>();
         try
         {
             var ec = conn.CreateCommand();
-            ec.CommandText = "SELECT text_id FROM hymn_study_notes";
+            ec.CommandText = "SELECT text_id, text_version FROM hymn_study_notes";
             using var er = ec.ExecuteReader();
-            while (er.Read()) existing.Add(er.GetInt32(0));
+            while (er.Read())
+                existing[er.GetInt32(0)] = (er.IsDBNull(1) ? "" : er.GetString(1)).Trim().Split(' ')[0].ToUpperInvariant();
         }
         catch { }
 
@@ -326,82 +301,19 @@ public partial class DatabaseService
             if (type == "stanza_analysis") { p.StanzaRecords++; continue; }
             if (type != "hymn_overview") continue;
 
-            var id = JInt(e, "text_row_id");
-            var fileTitle = J(e, "title");
-            var row = new StudyImportRow { FileId = id, FileTitle = fileTitle };
-            var a = NormTitle(fileTitle);
-            titles.TryGetValue(id, out var idTitle);
-            var b = NormTitle(idTitle);
+            var (code, number) = HymnalOf(e);
+            var row = matcher.Match(JInt(e, "text_row_id"), J(e, "title"), J(e, "author"), code, number, OtherHymnals(e));
 
-            bool Agree(string? dbTitle)
+            if (row.TextId > 0 && existing.TryGetValue(row.TextId, out var haveCode))
             {
-                var d = NormTitle(dbTitle);
-                return a.Length > 0 && (a == d || (a.Length >= 8 && d.Length >= 8 && (a.Contains(d) || d.Contains(a))));
-            }
-            string Name(int tid) => $"#{tid} {titles.GetValueOrDefault(tid, "")}";
-
-            // Hymns in your database with this title, and hymns that carry the file's TLH number.
-            // Exact title wins; original-language titles are only a fallback.
-            List<int>? sameTitle;
-            if (!byTitleOnly.TryGetValue(a, out sameTitle)) byNorm.TryGetValue(a, out sameTitle);
-            sameTitle ??= new List<int>();
-            List<int> tlhHits = new();
-            var vm = System.Text.RegularExpressions.Regex.Match(J(e, "text_version"), @"^\s*TLH\s+(\d+[A-Za-z]?)", System.Text.RegularExpressions.RegexOptions.IgnoreCase);
-            if (vm.Success && byTlh.TryGetValue(vm.Groups[1].Value.TrimStart('0').ToLowerInvariant(), out var th)) tlhHits = th;
-            var tlhAgree = tlhHits.Where(x => NormTitle(titles.GetValueOrDefault(x)) == a).Distinct().ToList();   // exact title first
-            if (tlhAgree.Count == 0)
-                tlhAgree = tlhHits.Where(x => Agree(titles.GetValueOrDefault(x))).Distinct().ToList();        // then close titles
-
-            if (tlhAgree.Count == 1)
-            {
-                // TLH number and title point at the same hymn: the safest match there is.
-                row.TextId = tlhAgree[0]; row.DbTitle = titles[tlhAgree[0]]; row.Status = "tlh";
-            }
-            else if (tlhAgree.Count > 1)
-            {
-                row.DbTitle = string.Join(" | ", tlhAgree.Select(Name)); row.Status = "ambiguous";
-            }
-            else if (tlhHits.Count > 0)
-            {
-                // The TLH number belongs to a hymn with a different title. One of the two records is off,
-                // so don't guess: unless exactly one hymn has the notes' title, list it for review.
-                var fileAuthor = J(e, "author");
-                row.FileAuthor = fileAuthor;
-                if (sameTitle.Count == 1)
+                if (haveCode == code.ToUpperInvariant() || haveCode.Length == 0) p.AlreadyImported++;
+                else if (row.Status != "conflict" && row.Status != "check")
                 {
-                    row.TextId = sameTitle[0]; row.DbTitle = titles[sameTitle[0]]; row.Status = "title";
-                }
-                else if (tlhHits.Count == 1 && AuthorAgree(fileAuthor, authors.GetValueOrDefault(tlhHits[0])))
-                {
-                    row.TextId = tlhHits[0]; row.DbTitle = titles.GetValueOrDefault(tlhHits[0], "");
-                    row.DbAuthor = authors.GetValueOrDefault(tlhHits[0], ""); row.Status = "tlhauthor";
-                }
-                else
-                {
-                    row.TextId = tlhHits[0]; row.DbTitle = titles.GetValueOrDefault(tlhHits[0], "");
-                    row.DbAuthor = authors.GetValueOrDefault(tlhHits[0], "");
-                    row.Note = sameTitle.Count == 0 ? "No hymn with the notes' title" : string.Join(" | ", sameTitle.Select(Name));
-                    row.Status = "conflict";
+                    // Another hymnal's notes already sit on this hymn text: don't overwrite them.
+                    row.Note = $"already has {haveCode} study notes";
+                    row.Status = "taken";
                 }
             }
-            else if (idTitle != null && Agree(idTitle))
-            {
-                row.TextId = id; row.DbTitle = idTitle; row.Status = "ok";
-            }
-            else if (sameTitle.Count == 1)
-            {
-                row.TextId = sameTitle[0]; row.DbTitle = titles[sameTitle[0]]; row.Status = "title";
-            }
-            else if (sameTitle.Count > 1)
-            {
-                row.DbTitle = string.Join(" | ", sameTitle.Select(Name)); row.Status = "ambiguous";
-            }
-            else if (idTitle != null)
-            {
-                row.TextId = id; row.DbTitle = idTitle; row.Status = "check";
-            }
-            else row.Status = "missing";
-            if (row.TextId > 0 && existing.Contains(row.TextId)) p.AlreadyImported++;
             p.Rows.Add(row);
         }
         return p;
