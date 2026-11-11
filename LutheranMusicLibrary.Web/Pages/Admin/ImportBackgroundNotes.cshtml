@@ -7,7 +7,7 @@
     var publishNow = matched.Count(r => r.Publish);
     var hidden = matched.Count - publishNow;
     var flagged = matched.Count(r => r.Flagged);
-    var researching = matched.Count(r => r.ResearchStatus != "Story found");
+    var researching = matched.Count(r => r.ResearchStatus != "Story found" && r.ResearchStatus != "Nothing more found");
     var conflict = Model.Preview.Rows.Where(r => r.Status == "conflict").ToList();
     var check = Model.Preview.Rows.Where(r => r.Status == "check").ToList();
     var ambiguous = Model.Preview.Rows.Where(r => r.Status == "ambiguous").ToList();
@@ -16,7 +16,7 @@
 
 <p class="crumbs"><a href="/admin">All tables</a> › import background research</p>
 <h1>Import hymn background research</h1>
-<p class="muted">Loads the background notes (who wrote the hymn, where it was first printed, how it was used) from <code>import-data/hymn_background_research.jsonl</code> into the table <code>hymn_background_notes</code>. Hymns are matched to your <code>texts</code> table by TLH number and title.</p>
+<p class="muted">Loads the background notes (who wrote the hymn, where it was first printed, how it was used) from <code>import-data/hymn_background_research.jsonl</code> into the table <code>hymn_background_notes</code>. Hymns are matched to your <code>texts</code> table by TLH number and title (or, for hymns not in TLH, by LSB number and title).</p>
 
 @if (Model.Error != null)
 {
@@ -37,7 +37,7 @@ else
     <div class="note">
         In the file: <strong>@Model.Preview.Rows.Count</strong> notes. Matched to a hymn in your database: <strong>@matched.Count</strong>.
         Of those, <strong>@publishNow</strong> will be published right away (research finished, no flags) and <strong>@hidden</strong> will be saved hidden
-        (<strong>@researching</strong> still marked "Researching", <strong>@flagged</strong> containing "(from memory)", "check" or "verify").
+        (<strong>@researching</strong> still marked "Researching", <strong>@flagged</strong> containing "from memory", "check", "verify" or "FLAG").
         Not matched: <strong>@(conflict.Count + check.Count + ambiguous.Count + missing.Count)</strong>.
         Already imported earlier: <strong>@Model.Preview.AlreadyImported</strong> (importing again refreshes their text but keeps your "published" and "review_status" choices).
     </div>

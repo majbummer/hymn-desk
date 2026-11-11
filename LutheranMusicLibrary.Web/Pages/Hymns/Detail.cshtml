@@ -113,6 +113,11 @@
         <partial name="_BackgroundNote" model="Model.Background" />
     }
 
+    @if (Model.ChurchYear.Count > 0)
+    {
+        <partial name="_ChurchYear" model="Model.ChurchYear" />
+    }
+
     @if (Model.StudyNotes != null)
     {
         <partial name="_StudyNotes" model="Model.StudyNotes" />

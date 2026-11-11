@@ -1,0 +1,38 @@
+@model List<ChurchYearDay>
+<style>
+    .cy-list { list-style:none; padding:0; margin:0 0 8px; display:flex; flex-wrap:wrap; gap:6px 14px; }
+    .cy-list li { font-size:14.5px; }
+    .cy-count { color:var(--ink-muted); font-size:13px; }
+    .cy-note { font-size:13.5px; color:var(--ink-muted); }
+</style>
+@{
+    var official = Model.Where(d => d.Official).ToList();
+    var oneYear = Model.Where(d => d.Series == "one-year").ToList();
+    var threeYear = Model.Where(d => d.Series == "three-year").ToList();
+}
+<h2>In the Church Year</h2>
+@if (official.Count > 0)
+{
+    <p><strong>Hymn of the Day</strong> (Lutheran Service Book) for: @string.Join("; ", official.Select(d => d.DayKey).Distinct())</p>
+}
+@if (oneYear.Count > 0)
+{
+    <h3>Suggested in the one-year series</h3>
+    <ul class="cy-list">
+        @foreach (var d in oneYear.Take(12))
+        {
+            <li>@d.DayKey <span class="cy-count">(@d.Times×)</span></li>
+        }
+    </ul>
+}
+@if (threeYear.Count > 0)
+{
+    <h3>Suggested in the three-year series</h3>
+    <ul class="cy-list">
+        @foreach (var d in threeYear.Take(12))
+        {
+            <li>@d.DayKey <span class="cy-count">(@d.Times×)</span></li>
+        }
+    </ul>
+}
+<p class="cy-note">From LCMS Worship's published hymn suggestions, 2014–2026. The count is how many of those yearly lists suggested this hymn for that day.</p>

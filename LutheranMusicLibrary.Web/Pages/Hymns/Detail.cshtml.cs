@@ -12,6 +12,7 @@ public class DetailModel : PageModel
     public List<DevotionSummary> HymnDevotions { get; set; } = new();
     public StudyNotes? StudyNotes { get; set; }
     public BackgroundNote? Background { get; set; }
+    public List<ChurchYearDay> ChurchYear { get; set; } = new();
 
     public DetailModel(DatabaseService db) => _db = db;
 
@@ -24,6 +25,7 @@ public class DetailModel : PageModel
         HymnDevotions = _db.GetDevotionsForHymn(Hymn.Id);
         StudyNotes = _db.GetStudyNotes(Hymn.Id);
         Background = _db.GetBackgroundNote(Hymn.Id);
+        ChurchYear = _db.GetChurchYearForHymn(Hymn.Id);
         return Page();
     }
 }

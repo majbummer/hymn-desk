@@ -1,0 +1,55 @@
+@page "/admin/import-church-year"
+@model LutheranMusicLibrary.Web.Pages.Admin.ImportChurchYearModel
+@{
+    ViewData["Title"] = "Import church-year data";
+    var p = Model.Preview;
+}
+
+<p class="crumbs"><a href="/admin">All tables</a> › import church-year data</p>
+<h1>Import church-year data</h1>
+<p class="muted">Loads which hymns LCMS Worship's hymn-suggestion lists (one-year and three-year series, 2014–2026) put on which Sundays,
+    from <code>import-data/lectionary_placements.jsonl</code>, plus the official LSB Hymn of the Day list from
+    <code>import-data/hymn_of_the_day_official.csv</code>, into the table <code>hymn_church_year</code>.
+    Hymns are matched to your <code>texts</code> table by hymnal number and title. Importing again replaces the whole table.</p>
+<p class="muted">After import, hymn pages get an "In the Church Year" section, and lectionary Sunday pages (Years A, B, C) get a "Suggested by LCMS Worship" section.</p>
+
+@if (Model.Error != null)
+{
+    <div class="err">@Model.Error</div>
+}
+@if (Model.Imported != null)
+{
+    <div class="ok">Imported @Model.Imported rows into <code>hymn_church_year</code>. They go live when you upload the database and redeploy.</div>
+}
+
+@if (!p.FileFound)
+{
+    <div class="err">Couldn't find the file at <code>@p.FilePath</code>.</div>
+}
+else
+{
+    <div class="note">
+        Suggestion-list placements in the file: <strong>@p.Placements</strong>, matched to a hymn in your database: <strong>@p.Matched</strong>.
+        Official Hymn of the Day entries: <strong>@p.OfficialRows</strong>, matched: <strong>@p.OfficialMatched</strong>.
+        Rows in <code>hymn_church_year</code> now: <strong>@p.AlreadyImported</strong>.
+    </div>
+    <form method="post" class="form-card">
+        <p><button type="submit" class="btn">Import the matched rows</button></p>
+        <p class="muted">A safety copy of the database is saved first.</p>
+    </form>
+
+    @if (p.Unmatched.Count > 0)
+    {
+        <h2>Not matched (skipped)</h2>
+        <p class="muted">Usually a hymn whose number is missing from <code>text_hymnal_numbers</code> — the hymnal cross-reference import adds many of these. Import that first, then this page again.</p>
+        <div class="scroll"><table class="grid">
+            <thead><tr><th>Hymnal</th><th>Number</th><th>Title in the list</th><th>Rows</th></tr></thead>
+            <tbody>
+            @foreach (var u in p.Unmatched)
+            {
+                <tr><td>@u.Hymnal</td><td>@u.Number</td><td>@u.Title</td><td>@u.Count</td></tr>
+            }
+            </tbody>
+        </table></div>
+    }
+}

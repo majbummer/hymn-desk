@@ -8,6 +8,7 @@ public partial class DatabaseService
     {
         _dbPath = dbPath;
         EnsureDevotionTables();
+        EnsureChurchYearTables();
     }
 
     private SqliteConnection GetConnection()
