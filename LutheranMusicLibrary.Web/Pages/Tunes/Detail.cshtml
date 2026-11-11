@@ -60,6 +60,28 @@
             </div>
         }
     }
+    @if (Model.TlhHymns.Count > 0)
+    {
+        <h2>Set to This Tune in The Lutheran Hymnal (@Model.TlhHymns.Count)</h2>
+        <ul class="hymnal-list">
+            @foreach (var h in Model.TlhHymns)
+            {
+                <li><span class="meta-year">@h.Hymnal @h.Number</span>
+                    @if (!string.IsNullOrEmpty(h.Slug)) { <a href="/hymns/@h.Slug" class="xref">@h.Title</a> } else { <span>@h.Title</span> }</li>
+            }
+        </ul>
+    }
+
+    @if (Model.TuneNotes.Count > 0)
+    {
+        <h2>Notes on the Tune</h2>
+        <p class="muted">From Hymn Desk's analyses of the hymns sung to it.</p>
+        @foreach (var n in Model.TuneNotes)
+        {
+            <p><strong>@n.Hymnal @n.Number,
+                @if (!string.IsNullOrEmpty(n.Slug)) { <a href="/hymns/@n.Slug" class="xref">@n.Title</a> } else { @n.Title }:</strong> @n.Note</p>
+        }
+    }
 </article>
 
 <aside class="wiki-infobox">

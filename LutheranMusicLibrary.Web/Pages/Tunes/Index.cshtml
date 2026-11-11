@@ -14,7 +14,7 @@
 <div class="page-header">
     <h1>Hymn Tunes</h1>
     <p class="page-subtitle">
-        @Model.Result.TotalCount.ToString("N0") tunes in the catalog
+        @Model.Result.TotalCount.ToString("N0") tunes in the catalog · <a href="/tune-index">Tune index of The Lutheran Hymnal</a>
         @if (Model.Result.TotalPages > 1)
         {
             <text> · page @Model.Result.Page of @Model.Result.TotalPages</text>

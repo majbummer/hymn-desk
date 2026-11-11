@@ -1,0 +1,38 @@
+@page "/admin/import-tune-index"
+@model LutheranMusicLibrary.Web.Pages.Admin.ImportTuneIndexModel
+@{
+    ViewData["Title"] = "Import tune index";
+    var p = Model.Preview;
+}
+
+<p class="crumbs"><a href="/admin">All tables</a> › import tune index</p>
+<h1>Import the tune index</h1>
+<p class="muted">Loads <code>import-data/tune_index.jsonl</code> into the table <code>tune_index</code>: the tune The Lutheran Hymnal (1941) prints
+    for each hymn, with its composer or source, plus the tune notes from the Hymn Desk analyses. Tunes are linked to your <code>tunes</code> table by name
+    (umlauts and spellings like "Schoen"/"Schön" compare equal) and hymns by hymnal number and title. Rows that don't match are kept, so the index stays complete.
+    Importing again replaces the whole table. Your <code>tunes</code> and <code>text_tunes</code> tables are not changed.</p>
+<p class="muted">After import, <a href="/tune-index">/tune-index</a> lists every TLH tune A to Z, and each tune page gets "Set to This Tune in The Lutheran Hymnal" and "Notes on the Tune".</p>
+
+@if (Model.Error != null) { <div class="err">@Model.Error</div> }
+@if (Model.Imported != null) { <div class="ok">Imported @Model.Imported rows into <code>tune_index</code>. They go live when you upload the database and redeploy.</div> }
+
+@if (!p.FileFound)
+{
+    <div class="err">Couldn't find the file at <code>@p.FilePath</code>.</div>
+}
+else
+{
+    <div class="note">In the file: <strong>@p.Rows</strong> rows for <strong>@p.Tunes</strong> tunes (<strong>@p.Notes</strong> tune notes).
+        Tunes found in your <code>tunes</code> table: <strong>@p.TunesMatched</strong>. Hymns matched: <strong>@p.HymnsMatched</strong>.
+        Rows in <code>tune_index</code> now: <strong>@p.AlreadyImported</strong>.</div>
+    <form method="post" class="form-card">
+        <p><button type="submit" class="btn">Import the tune index</button></p>
+        <p class="muted">A safety copy of the database is saved first.</p>
+    </form>
+    @if (p.UnmatchedTunes.Count > 0)
+    {
+        <h2>Tunes not found in your tunes table (@p.UnmatchedTunes.Count)</h2>
+        <p class="muted">These still appear in the index, without a link to a tune page. Usually the name is spelled differently in your table.</p>
+        <p>@string.Join(" · ", p.UnmatchedTunes)</p>
+    }
+}
