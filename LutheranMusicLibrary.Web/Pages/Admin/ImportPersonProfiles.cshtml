@@ -1,0 +1,50 @@
+@page "/admin/import-person-profiles"
+@model LutheranMusicLibrary.Web.Pages.Admin.ImportPersonProfilesModel
+@{
+    ViewData["Title"] = "Import author profiles";
+    var p = Model.Preview;
+    var missing = p.Rows.Count(r => r.Status == "missing");
+}
+
+<p class="crumbs"><a href="/admin">All tables</a> › import author profiles</p>
+<h1>Import author and translator profiles</h1>
+<p class="muted">Loads profiles from <code>import-data/person_profiles.jsonl</code> into the table <code>person_profiles</code>:
+    a one-line summary, a life sketch, a paragraph on the person's hymn writing, sources, and the person's hymns in TLH and LSB.
+    Each profile is matched to your <code>people</code> table by name, then by alternative spellings, then by surname and birth year.
+    Profiles show on the person's page in place of the old short biography. Importing again refreshes the text but keeps your "published" choice.</p>
+
+@if (Model.Error != null) { <div class="err">@Model.Error</div> }
+@if (Model.Result is { } res)
+{
+    <div class="ok">Imported @res.Imported profiles@(res.Created > 0 ? $" and added {res.Created} new people" : ""). They show on the local site now and go live when you upload the database and redeploy.</div>
+}
+
+@if (!p.FileFound)
+{
+    <div class="err">Couldn't find the file at <code>@p.FilePath</code>.</div>
+}
+else
+{
+    <div class="note">In the file: <strong>@p.Rows.Count</strong> profiles. Matched to a person: <strong>@p.Matched</strong>.
+        Not in your <code>people</code> table: <strong>@missing</strong>. Several possible matches: <strong>@p.Rows.Count(r => r.Status == "ambiguous")</strong>.
+        Already imported: <strong>@p.Rows.Count(r => r.AlreadyImported)</strong>.</div>
+    <form method="post" class="form-card">
+        @if (missing > 0)
+        {
+            <p><label><input type="checkbox" name="CreateMissing" value="true" /> Also add the @missing missing people to the <code>people</code> table (name and dates only)</label></p>
+        }
+        <p><button type="submit" class="btn">Import the profiles</button></p>
+        <p class="muted">A safety copy of the database is saved first.</p>
+    </form>
+
+    <table class="grid">
+        <tr><th>Profile</th><th>Dates</th><th>Match</th><th>Person in your database</th><th>Note</th></tr>
+        @foreach (var r in p.Rows)
+        {
+            <tr>
+                <td>@r.Name</td><td>@r.Dates</td><td>@r.Status@(r.AlreadyImported ? " (imported)" : "")</td>
+                <td>@(r.PersonId != null ? $"#{r.PersonId} {r.DbName}" : "")</td><td>@r.Note</td>
+            </tr>
+        }
+    </table>
+}

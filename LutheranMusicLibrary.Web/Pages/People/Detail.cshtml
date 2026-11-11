@@ -24,7 +24,37 @@
         </div>
     </div>
 
-    @if (!string.IsNullOrEmpty(p.Biography))
+    @if (Model.Profile != null)
+    {
+        var pr = Model.Profile;
+        <p class="entry-lede">@pr.Summary</p>
+        <h2>Life</h2>
+        <p>@pr.Biography</p>
+        @if (!string.IsNullOrEmpty(pr.AsHymnwriter))
+        {
+            <h2>As a Hymn Writer</h2>
+            <p>@pr.AsHymnwriter</p>
+        }
+        @if (pr.Hymns.Count > 0)
+        {
+            <h2>In The Lutheran Hymnal and Lutheran Service Book (@pr.Hymns.Count)</h2>
+            <ul class="hymnal-list">
+                @foreach (var h in pr.Hymns)
+                {
+                    <li>
+                        <span class="meta-year">@h.Hymnal @h.Number</span>
+                        @if (!string.IsNullOrEmpty(h.Slug)) { <a href="/hymns/@h.Slug" class="xref">@h.Title</a> } else { <span>@h.Title</span> }
+                        @if (h.Roles == "translator") { <span class="meta-meter"> · translation</span> }
+                    </li>
+                }
+            </ul>
+        }
+        @if (pr.Sources.Count > 0)
+        {
+            <p class="muted" style="font-size:13px;">Sources: @string.Join("; ", pr.Sources).</p>
+        }
+    }
+    else if (!string.IsNullOrEmpty(p.Biography))
     {
         <p class="entry-lede">@p.Biography</p>
     }
