@@ -8,6 +8,7 @@
     var byAuthor = Model.Preview.Rows.Where(r => r.Status == "tlhauthor").ToList();
     var ok = okId + byTlh.Count + byTitle.Count + byAuthor.Count;
     var conflict = Model.Preview.Rows.Where(r => r.Status == "conflict").ToList();
+    var taken = Model.Preview.Rows.Where(r => r.Status == "taken").ToList();
     var check = Model.Preview.Rows.Where(r => r.Status == "check").ToList();
     var ambiguous = Model.Preview.Rows.Where(r => r.Status == "ambiguous").ToList();
     var missing = Model.Preview.Rows.Where(r => r.Status == "missing").ToList();
@@ -15,6 +16,12 @@
 
 <p class="crumbs"><a href="/admin">All tables</a> › import study notes</p>
 <h1>Import hymn study notes</h1>
+<p>
+    @foreach (var f in LutheranMusicLibrary.Web.Pages.Admin.ImportStudyNotesModel.Files)
+    {
+        <a class="btn @(f.File == Model.FileName ? "" : "secondary")" href="/admin/import-study-notes?file=@f.File">@f.Label</a>
+    }
+</p>
 <p class="muted">Loads the hymn overviews and stanza-by-stanza notes from <code>import-data/tlh_hymn_analyses_all.jsonl</code> into the tables <code>hymn_study_notes</code> and <code>hymn_study_stanzas</code>. Each hymn is matched to your <code>texts</code> table by ID and the titles are compared, so nothing lands on the wrong page without you seeing it.</p>
 
 @if (Model.Error != null)
@@ -35,12 +42,13 @@ else
 {
     <div class="note">
         In the file: <strong>@Model.Preview.Rows.Count</strong> hymns and <strong>@Model.Preview.StanzaRecords</strong> stanzas.
-        Matched: <strong>@ok</strong> (<strong>@byTlh.Count</strong> by TLH hymnal number, <strong>@okId</strong> by ID and title, <strong>@byTitle.Count</strong> by title alone, <strong>@byAuthor.Count</strong> by TLH number and author with a differently worded title).
-        TLH number points at a different hymn: <strong>@conflict.Count</strong>. Same ID but a different title: <strong>@check.Count</strong>. Several hymns with that title: <strong>@ambiguous.Count</strong>. Not in your database: <strong>@missing.Count</strong>.
+        Matched: <strong>@ok</strong> (<strong>@byTlh.Count</strong> by hymnal number, <strong>@okId</strong> by ID and title, <strong>@byTitle.Count</strong> by title alone, <strong>@byAuthor.Count</strong> by TLH number and author with a differently worded title).
+        TLH number points at a different hymn: <strong>@conflict.Count</strong>. Same ID but a different title: <strong>@check.Count</strong>. Several hymns with that title: <strong>@ambiguous.Count</strong>. Already has notes from another hymnal: <strong>@taken.Count</strong>. Not in your database: <strong>@missing.Count</strong>.
         Already imported earlier: <strong>@Model.Preview.AlreadyImported</strong> (importing again refreshes their text but keeps your "published" and "review_status" choices).
     </div>
 
     <form method="post" class="form-card">
+        <input type="hidden" name="file" value="@Model.FileName" />
         <p><button type="submit" class="btn">Import the @ok matched hymns</button></p>
         @if (check.Count > 0)
         {
@@ -51,8 +59,8 @@ else
 
     @if (byTlh.Count > 0)
     {
-        <h2>Matched by TLH hymnal number — first 25</h2>
-        <p class="muted">The notes were written from the TLH text, so each one is attached to the hymn that carries that TLH number in your database.</p>
+        <h2>Matched by hymnal number — first 25</h2>
+        <p class="muted">Each analysis is attached to the hymn that carries its hymnal number in your database (TLH or LSB), and the titles agree.</p>
         <div class="scroll"><table class="grid">
             <thead><tr><th>ID in file</th><th>Title in the notes file</th><th>Attached to (ID — title in your database)</th></tr></thead>
             <tbody>
@@ -79,12 +87,26 @@ else
         </table></div>
     }
 
+    @if (taken.Count > 0)
+    {
+        <h2>This hymn text already has study notes from another hymnal (skipped)</h2>
+        <div class="scroll"><table class="grid">
+            <thead><tr><th>ID in file</th><th>Title in the notes file</th><th>Hymn in your database</th><th>Why</th></tr></thead>
+            <tbody>
+            @foreach (var r in taken)
+            {
+                <tr><td>@r.FileId</td><td>@r.FileTitle</td><td>#@r.TextId @r.DbTitle</td><td>@r.Note</td></tr>
+            }
+            </tbody>
+        </table></div>
+    }
+
     @if (conflict.Count > 0)
     {
-        <h2>TLH number and title disagree (skipped)</h2>
-        <p class="muted">For these, the hymn that carries the notes' TLH number in your database has a different title. Either that TLH number is wrong in your database, or there's a hymn missing or titled differently. Nothing is imported for them until you sort it out.</p>
+        <h2>Hymnal number and title disagree (skipped)</h2>
+        <p class="muted">For these, the hymn that carries the notes' hymnal number in your database has a different title. Either that TLH number is wrong in your database, or there's a hymn missing or titled differently. Nothing is imported for them until you sort it out.</p>
         <div class="scroll"><table class="grid">
-            <thead><tr><th>ID in file</th><th>Title in the notes file</th><th>Author in the notes</th><th>Hymn at that TLH number in your database</th><th>Its author</th><th>Hymn(s) with the notes' title</th></tr></thead>
+            <thead><tr><th>ID in file</th><th>Title in the notes file</th><th>Author in the notes</th><th>Hymn at that hymnal number in your database</th><th>Its author</th><th>Hymn(s) with the notes' title</th></tr></thead>
             <tbody>
             @foreach (var r in conflict)
             {

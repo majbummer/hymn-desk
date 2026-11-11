@@ -14,8 +14,20 @@ public class ImportStudyNotesModel : PageModel
     public StudyImportResult? Result { get; set; }
     public string? Error { get; set; }
 
+    // Which notes file to import. Only these two names are accepted.
+    public static readonly (string File, string Label)[] Files =
+    {
+        ("tlh_hymn_analyses_all.jsonl", "TLH hymns (617)"),
+        ("lsb_hymn_analyses_phase2.jsonl", "LSB hymns, phase 2 (18)"),
+    };
+
+    [BindProperty(Name = "file", SupportsGet = true)]
+    public string? Src { get; set; }
+
+    public string FileName => Files.Any(f => f.File == Src) ? Src! : Files[0].File;
+
     private string FilePath =>
-        Path.GetFullPath(Path.Combine(_env.ContentRootPath, "..", "import-data", "tlh_hymn_analyses_all.jsonl"));
+        Path.GetFullPath(Path.Combine(_env.ContentRootPath, "..", "import-data", FileName));
 
     public void OnGet() => Load();
 

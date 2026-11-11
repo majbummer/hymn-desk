@@ -96,11 +96,11 @@
             {
                 <div class="hint">Need the ID? <a href="/admin/texts" target="_blank">look up hymn texts</a></div>
             }
-            else if (c.Name == "published" && (Model.TableName == "devotions" || Model.TableName == "hymn_study_notes"))
+            else if (c.Name == "published" && (Model.TableName == "devotions" || Model.TableName == "hymn_study_notes" || Model.TableName == "hymn_background_notes"))
             {
                 <div class="hint">1 = visible on the site, 0 = draft (hidden)</div>
             }
-            else if (c.Name == "review_status" && Model.TableName == "hymn_study_notes")
+            else if (c.Name == "review_status" && (Model.TableName == "hymn_study_notes" || Model.TableName == "hymn_background_notes"))
             {
                 <div class="hint">"ai_draft" shows the "AI-assisted draft" label on the page. Change it to "reviewed" once you've checked the notes and the label goes away.</div>
             }

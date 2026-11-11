@@ -108,6 +108,11 @@
         <p><em>The narrative or theological arc traced by this tune's stanzas:</em> @Model.StanzaArc</p>
     }
 
+    @if (Model.Background != null)
+    {
+        <partial name="_BackgroundNote" model="Model.Background" />
+    }
+
     @if (Model.StudyNotes != null)
     {
         <partial name="_StudyNotes" model="Model.StudyNotes" />
