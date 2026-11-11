@@ -1271,7 +1271,7 @@ public partial class DatabaseService
         var urls = new List<string>
         {
             "/", "/hymns", "/tunes", "/people", "/people/countries", "/first-lines", "/meters",
-            "/law-gospel", "/compare-hymnals", "/bible", "/lectionary", "/hymn-of-the-day",
+            "/law-gospel", "/compare-hymnals", "/bible", "/scripture", "/lectionary", "/hymn-of-the-day",
             "/bach-cantatas", "/glossary", "/confessions", "/service-builder", "/resources", "/about", "/donate",
         };
 

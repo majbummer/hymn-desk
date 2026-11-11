@@ -1,0 +1,33 @@
+@page "/scripture"
+@model LutheranMusicLibrary.Web.Pages.Scripture.IndexModel
+@{
+    ViewData["Title"] = "Scripture Index";
+    ViewData["Description"] = "Which hymns draw on which Bible passages, book by book, with the stanza where each passage is used.";
+}
+
+<div class="page-header">
+    <h1>Scripture Index</h1>
+    <p class="page-subtitle">Hymns listed under the Bible passages they draw on, with the stanza where the passage appears.
+        Built from the Scripture printed in The Lutheran Hymnal (1941), the LCMS Lutheran Hymn Index (2022), and Hymn Desk's own stanza-by-stanza notes.</p>
+</div>
+
+@if (Model.Books.Count == 0)
+{
+    <p class="muted">The Scripture index hasn't been loaded yet.</p>
+}
+else
+{
+    foreach (var (label, books) in new[] { ("Old Testament", Model.Books.Where(b => b.BookNumber <= 39).ToList()), ("New Testament", Model.Books.Where(b => b.BookNumber >= 40).ToList()) })
+    {
+        <h2>@label</h2>
+        <div class="catalog-grid">
+            @foreach (var b in books)
+            {
+                <a href="/scripture/@b.Slug" class="catalog-card">
+                    <div class="card-title">@b.Book</div>
+                    <div class="card-meta"><span>@b.Hymns hymn@(b.Hymns == 1 ? "" : "s")</span></div>
+                </a>
+            }
+        </div>
+    }
+}

@@ -1,0 +1,31 @@
+@page "/scripture/{book}"
+@model LutheranMusicLibrary.Web.Pages.Scripture.BookModel
+@{
+    var d = Model.Detail!;
+    ViewData["Title"] = $"{d.Book} — Scripture Index";
+    ViewData["Description"] = $"Hymns that draw on {d.Book}, chapter by chapter, with the stanza where each passage is used.";
+}
+
+<div class="page-header">
+    <h1>@d.Book</h1>
+    <p class="page-subtitle"><a href="/scripture">← Scripture Index</a> ·
+        @d.Chapters.Sum(c => c.Hymns.Count) entries in @d.Chapters.Count chapter@(d.Chapters.Count == 1 ? "" : "s")</p>
+</div>
+
+<p class="muted">Jump to chapter:
+    @foreach (var c in d.Chapters) { <a href="#ch-@c.Chapter">@c.Chapter</a><text> </text> }
+</p>
+
+@foreach (var c in d.Chapters)
+{
+    <h2 id="ch-@c.Chapter">@d.Book @c.Chapter <a class="muted" style="font-size:14px;font-weight:normal;" href="/bible/@d.Slug/@c.Chapter">read the chapter</a></h2>
+    <ul class="hymnal-list">
+        @foreach (var h in c.Hymns)
+        {
+            <li>
+                <a href="/hymns/@h.Slug" class="xref">@h.Title</a>
+                <span class="meta-meter"> · @string.Join("; ", h.Places)</span>
+            </li>
+        }
+    </ul>
+}

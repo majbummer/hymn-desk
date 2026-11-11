@@ -67,7 +67,20 @@
         }
     </div>
 
-    @if (d.RelatedHymns.Count > 0)
+    @if (Model.ScriptureHymns.Count > 0)
+    {
+        <div class="bible-related-hymns">
+            <h2>Hymns on this chapter</h2>
+            <p class="muted">From the <a href="/scripture/@DatabaseService.Slugify(d.BookName)">Scripture index</a>: each hymn with the verses it draws on and the stanza, where known.</p>
+            <ul class="hymnal-list">
+                @foreach (var h in Model.ScriptureHymns)
+                {
+                    <li><a href="/hymns/@h.Slug" class="xref">@h.Title</a><span class="meta-meter"> · @string.Join("; ", h.Places)</span></li>
+                }
+            </ul>
+        </div>
+    }
+    else if (d.RelatedHymns.Count > 0)
     {
         <div class="bible-related-hymns">
             <h2>Hymns connected to this chapter</h2>

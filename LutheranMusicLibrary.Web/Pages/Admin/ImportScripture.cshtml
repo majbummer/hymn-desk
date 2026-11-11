@@ -1,0 +1,43 @@
+@page "/admin/import-scripture"
+@model LutheranMusicLibrary.Web.Pages.Admin.ImportScriptureModel
+@{
+    ViewData["Title"] = "Import Scripture index";
+    var p = Model.Preview;
+}
+
+<p class="crumbs"><a href="/admin">All tables</a> › import Scripture index</p>
+<h1>Import the Scripture index</h1>
+<p class="muted">Loads <code>import-data/scripture_index.jsonl</code> into the table <code>hymn_scripture</code>: one row per hymn per Bible passage,
+    with the stanza when the passage belongs to one stanza. The references come from the Hymn Desk analyses, the Scripture printed in TLH,
+    and the LCMS Lutheran Hymn Index (2022), already parsed into book, chapter and verse. Hymns are matched by hymnal number and title.
+    Importing again replaces the whole table. Your existing <code>scripture_refs</code> table is not changed.</p>
+<p class="muted">After import, <a href="/scripture">/scripture</a> lists the books, each book page lists its chapters, and every Bible chapter page gets a "Hymns on this chapter" list.</p>
+
+@if (Model.Error != null) { <div class="err">@Model.Error</div> }
+@if (Model.Imported != null) { <div class="ok">Imported @Model.Imported rows into <code>hymn_scripture</code>. They go live when you upload the database and redeploy.</div> }
+
+@if (!p.FileFound)
+{
+    <div class="err">Couldn't find the file at <code>@p.FilePath</code>.</div>
+}
+else
+{
+    <div class="note">In the file: <strong>@p.Rows</strong> references for <strong>@p.Hymns</strong> hymns.
+        Hymns matched: <strong>@p.MatchedHymns</strong> (<strong>@p.MatchedRows</strong> references).
+        Rows in <code>hymn_scripture</code> now: <strong>@p.AlreadyImported</strong>.</div>
+    <form method="post" class="form-card">
+        <p><button type="submit" class="btn">Import the matched references</button></p>
+        <p class="muted">A safety copy of the database is saved first.</p>
+    </form>
+    @if (p.Unmatched.Count > 0)
+    {
+        <h2>Not matched (@p.Unmatched.Count)</h2>
+        <table class="grid">
+            <tr><th>Title in the file</th><th>Status</th><th>Candidates / note</th></tr>
+            @foreach (var r in p.Unmatched.Take(200))
+            {
+                <tr><td>@r.FileTitle</td><td>@r.Status</td><td>@r.DbTitle @r.Note</td></tr>
+            }
+        </table>
+    }
+}
