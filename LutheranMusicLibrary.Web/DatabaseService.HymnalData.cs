@@ -183,13 +183,15 @@ public partial class DatabaseService
                     if (nums.Count == 0) continue;
                     // only fill a hymnal the text has no number in yet (a new hymnal row counts as empty)
                     var tracked = hymnalIds.TryGetValue(h.Col, out var hid);
-                    if (tracked && hasNumber.Contains((m.TextId, hid))) continue;
-                    if (plan.AddNumbers.Any(a => a.Code == h.Col)) continue;
                     var key = tracked ? hid : -Array.FindIndex(IndexHymnals, x => x.Col == h.Col) - 1;   // new hymnals get a placeholder id
-                    var fresh = nums.Where(n => !numberInUse.Contains((key, n))).ToList();
-                    if (fresh.Count == 0) continue;
-                    foreach (var n in fresh) { plan.AddNumbers.Add((h.Col, n)); numberInUse.Add((key, n)); }
-                    if (tracked) hasNumber.Add((m.TextId, hid));
+                    // One number per hymn per hymnal (the table allows only one): skip if the text already has one,
+                    // including one planned earlier in this run from another index line.
+                    if (hasNumber.Contains((m.TextId, key))) continue;
+                    var fresh = nums.FirstOrDefault(n => !numberInUse.Contains((key, n)));
+                    if (fresh == null) continue;
+                    plan.AddNumbers.Add((h.Col, fresh));
+                    numberInUse.Add((key, fresh));
+                    hasNumber.Add((m.TextId, key));
                 }
                 var refText = Csv(row, "scripture").Trim();
                 if (refText.Length > 0 && srMissing.Count == 0 && hasRef.Add((m.TextId, NormRef(refText))))
@@ -240,7 +242,7 @@ public partial class DatabaseService
         int nums = 0, refs = 0;
         var addNum = conn.CreateCommand();
         addNum.Transaction = tx;
-        addNum.CommandText = "INSERT INTO text_hymnal_numbers (text_id, hymnal_id, number) VALUES ($t, $h, $n)";
+        addNum.CommandText = "INSERT OR IGNORE INTO text_hymnal_numbers (text_id, hymnal_id, number) VALUES ($t, $h, $n)";
         var srHasSource = ColumnsOf(conn, "scripture_refs").Any(c => c.Name.Equals("source", StringComparison.OrdinalIgnoreCase));
         var addRef = conn.CreateCommand();
         addRef.Transaction = tx;
@@ -256,8 +258,7 @@ public partial class DatabaseService
                 addNum.Parameters.AddWithValue("$t", row.TextId);
                 addNum.Parameters.AddWithValue("$h", hid);
                 addNum.Parameters.AddWithValue("$n", number);
-                addNum.ExecuteNonQuery();
-                nums++;
+                nums += addNum.ExecuteNonQuery();
             }
             if (row.AddScripture.Length > 0)
             {
