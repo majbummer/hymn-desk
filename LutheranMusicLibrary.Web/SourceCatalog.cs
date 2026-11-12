@@ -25,7 +25,7 @@ public static class SourceCatalog
             "Handbook to the 1964 Methodist hymnal, with histories of each text and tune and biographies of authors and composers. Summarized in our own words."),
         new("lsb-companion-to-the-hymns", "Lutheran Service Book: Companion to the Hymns",
             new[] { "Lutheran Service Book: Companion to the Hymns" },
-            "Lutheran Service Book: Companion to the Hymns (St. Louis: Concordia Publishing House).",
+            "Joseph Herl, Peter C. Reske and Jon D. Vieker, eds., Lutheran Service Book: Companion to the Hymns, 2 vols. (St. Louis: Concordia Publishing House, 2019). ISBN 978-0-7586-1230-4 (vol. 1).",
             "books", "",
             "The official companion to Lutheran Service Book: text background, commentary, tune history and detailed source notes for every hymn. Summarized in our own words."),
         new("hymn-notes-for-church-bulletins", "Hymn Notes for Church Bulletins",
