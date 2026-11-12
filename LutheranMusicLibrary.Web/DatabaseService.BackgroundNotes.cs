@@ -4,8 +4,8 @@ using Microsoft.Data.Sqlite;
 
 // Background research notes: the story behind a hymn (who wrote it, where it was first printed, how it was used).
 // One row per hymn text in hymn_background_notes. Shown on the hymn page only while published = 1.
-// On import, a note is published only if it is marked "Story found" and carries no
-// "(from memory)" / "check" / "verify" flags; everything else is saved hidden (published = 0)
+// On import, a note is published only if it is marked "Story found" or "Nothing more found" and carries no
+// "from memory" / "check" / "verify" / "FLAG" markers; everything else is saved hidden (published = 0)
 // so you can check it in admin and switch it on.
 
 public class BackgroundNote
@@ -20,7 +20,7 @@ public class BackgroundNote
 public partial class DatabaseService
 {
     private static readonly Regex BackgroundFlags =
-        new(@"\(from memory\)|\bcheck\b|\bverify\b", RegexOptions.IgnoreCase | RegexOptions.Compiled);
+        new(@"from memory|\bcheck\b|\bverify\b|\bFLAG\b", RegexOptions.IgnoreCase | RegexOptions.Compiled);
 
     private void EnsureBackgroundTables()
     {
@@ -77,17 +77,26 @@ public partial class DatabaseService
         }
     }
 
-    // Other hymnals from "TLH 2, LW 207" (the primary TLH entry is skipped).
-    private static List<(string, string)> OtherHymnalsFromText(string? hymnals)
+    // Other hymnals from "TLH 2, LW 207" or "LSB 395; LW 73" (the primary hymnal's own entry is skipped).
+    private static List<(string, string)> OtherHymnalsFromText(string? hymnals, string primary = "TLH")
     {
         var list = new List<(string, string)>();
-        foreach (var part in (hymnals ?? "").Split(','))
+        foreach (var part in (hymnals ?? "").Split(',', ';'))
         {
             var m = Regex.Match(part.Trim(), @"^([A-Za-z][A-Za-z0-9]*)\s+(\d+[A-Za-z]?)$");
-            if (m.Success && !m.Groups[1].Value.Equals("TLH", StringComparison.OrdinalIgnoreCase))
+            if (m.Success && !m.Groups[1].Value.Equals(primary, StringComparison.OrdinalIgnoreCase))
                 list.Add((m.Groups[1].Value, m.Groups[2].Value));
         }
         return list;
+    }
+
+    // The hymnal a background note is filed under: its TLH number, or (for hymns not in TLH) its LSB number.
+    private static (string Code, string Number) BackgroundHymnal(JsonElement e)
+    {
+        var tlh = J(e, "tlh_number");
+        if (tlh.Length > 0) return ("TLH", tlh);
+        var lsb = J(e, "lsb_number");
+        return lsb.Length > 0 ? ("LSB", lsb) : ("TLH", "");
     }
 
     public StudyImportPreview PreviewBackgroundImport(string path)
@@ -118,11 +127,13 @@ public partial class DatabaseService
 
             var status = J(e, "research_status");
             var note = J(e, "note");
+            var (code, number) = BackgroundHymnal(e);
             var row = matcher.Match(JInt(e, "text_row_id"), J(e, "title"), J(e, "author"),
-                                    "TLH", J(e, "tlh_number"), OtherHymnalsFromText(J(e, "hymnals")));
+                                    code, number, OtherHymnalsFromText(J(e, "hymnals"), code));
             row.ResearchStatus = status;
             row.Flagged = BackgroundFlags.IsMatch(note);
-            row.Publish = status == "Story found" && !row.Flagged;
+            // "Nothing more found" notes say plainly what is and isn't known, so they can be shown too.
+            row.Publish = (status == "Story found" || status == "Nothing more found") && !row.Flagged;
 
             if (row.TextId > 0 && (row.Status == "ok" || row.Status == "tlh" || row.Status == "title" || row.Status == "tlhauthor"))
             {

@@ -98,6 +98,27 @@
         }
     }
 
+    @if (Model.LcmsWorship.Count > 0)
+    {
+        <h2 class="lectionary-hymns-heading">Suggested by LCMS Worship, @(Model.LcmsWorshipLists > 0 ? $"{Model.LcmsWorshipLists} yearly list" + (Model.LcmsWorshipLists == 1 ? "" : "s") : "official list")</h2>
+        <p class="muted">Hymns from LCMS Worship's published Year @d.YearCycle hymn suggestions (2014–2026), most often suggested first. Hymns marked "Hymn of the Day" are on the official Lutheran Service Book list for this day.</p>
+        <div class="catalog-grid">
+            @foreach (var h in Model.LcmsWorship.Take(30))
+            {
+                <a href="/hymns/@h.Slug" class="catalog-card">
+                    <div class="card-title">
+                        @h.Title
+                        @if (h.Official) { <span class="badge">Hymn of the Day</span> }
+                    </div>
+                    <div class="card-meta">
+                        @if (h.Times > 0) { <span>suggested @h.Times of @h.Lists</span> }
+                        @if (!string.IsNullOrEmpty(h.Slots)) { <span class="meta-sep">·</span><span>@h.Slots.Replace(",", ", ")</span> }
+                    </div>
+                </a>
+            }
+        </div>
+    }
+
     @foreach (var source in new[] { "LCMS", "ELCA" })
     {
         @if (d.SuggestionsBySourceAndSlot.ContainsKey(source))

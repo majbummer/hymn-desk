@@ -7,6 +7,7 @@ public class ChapterModel : PageModel
     public BibleChapterDetail? Detail { get; set; }
     public string Book { get; set; } = "";
     public int Chapter { get; set; }
+    public List<ScriptureHymnRef> ScriptureHymns { get; set; } = new();
 
     public ChapterModel(DatabaseService db) => _db = db;
 
@@ -16,6 +17,7 @@ public class ChapterModel : PageModel
         Chapter = chapter;
         Detail = _db.GetBibleChapter(book, chapter, t ?? "kjv");
         if (Detail == null) return NotFound();
+        ScriptureHymns = _db.GetScriptureForChapter(Detail.BookNumber, Detail.Chapter);
         return Page();
     }
 }

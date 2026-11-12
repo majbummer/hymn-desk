@@ -1,0 +1,228 @@
+﻿section,day_key,day_label,series,lectionary_years,note,lsb_number,lsb_alt_number,title,hymn_id,text_row_ids,tlh_numbers,analysed,has_background_note
+TIME OF CHRISTMAS,Advent 1,First Sunday in Advent,both,,,332,,"Savior of the nations, come",123,1468,95,True,True
+TIME OF CHRISTMAS,Advent 2,Second Sunday in Advent,three-year,,three-year,344,,On Jordan’s bank the Baptist’s cry,93,1327; 1328,63,True,True
+TIME OF CHRISTMAS,Advent 2,Second Sunday in Advent,one-year,,one-year,336,,Lo! He comes with clouds descending,679,894; 895,,True,False
+TIME OF CHRISTMAS,Advent 3,Third Sunday in Advent,both,,,345,,Hark! A thrilling voice is sounding,90,558; 563; 568,60,True,True
+TIME OF CHRISTMAS,Advent 4,Fourth Sunday in Advent,both,,,357,,"O come, O come, Emmanuel",92,1144; 1284; 1285; 1296,62,True,True
+TIME OF CHRISTMAS,Christmas Eve,The Nativity of Our Lord—Christmas Eve,both,,,359,,"Lo, how a rose e’er blooming",654,179; 897; 898,645,True,True
+TIME OF CHRISTMAS,Christmas Midnight,The Nativity of Our Lord—Christmas Midnight,both,,,358,,From heav’n above to earth I come,113,461,85,True,True
+TIME OF CHRISTMAS,Christmas Dawn,The Nativity of Our Lord—Christmas Dawn,both,,,375,,"Come, your hearts and voices raising",118,290; 329,90,True,False
+TIME OF CHRISTMAS,Christmas Day,The Nativity of Our Lord—Christmas Day,both,,,382,,"We praise You, Jesus, at Your birth",1305,1792,,False,True
+TIME OF CHRISTMAS,Christmas 1,First Sunday after Christmas,both,,,389,,Let all together praise our God,133,856; 1380,105,True,True
+TIME OF CHRISTMAS,Christmas 2,Second Sunday after Christmas,three-year,,three-year,410,,Within the Father’s house,160,1895,133,True,True
+TIME OF CHRISTMAS,Christmas 2,Second Sunday after Christmas,one-year,,one-year,385,,From east to west,688,454; 455,,False,True
+TIME OF CHRISTMAS,Epiphany,The Epiphany of Our Lord,both,,,395,,"O Morning Star, how fair and bright",704,1234; 1235,,False,True
+TIME OF CHRISTMAS,Baptism of Our Lord,The Baptism of Our Lord,both,,,406,407,"To Jordan came the Christ, our Lord",739,1715; 1716,,False,True
+TIME OF CHRISTMAS,Epiphany 1,First Sunday after the Epiphany (one-year),both,,,410,,Within the Father’s house,160,1895,133,True,True
+TIME OF CHRISTMAS,Epiphany 2,Second Sunday after the Epiphany,both,,,402,,The only Son from heaven,703,1622,,True,False
+TIME OF CHRISTMAS,Epiphany 3,Third Sunday after the Epiphany,three-year,,three-year,839,,"O Christ, our true and only light",526,1130; 1131; 1132,512,True,False
+TIME OF CHRISTMAS,Epiphany 3,Third Sunday after the Epiphany,one-year,,one-year,401,,"From God the Father, virgin-born",705,459,,False,True
+TIME OF CHRISTMAS,Epiphany 4,Fourth Sunday after the Epiphany,three-year,,three-year,842,,"Son of God, eternal Savior",769,1517,,False,True
+TIME OF CHRISTMAS,Epiphany 4,Fourth Sunday after the Epiphany,one-year,,one-year,557,,Seek where you may to find a way,398,1487; 1488,383,True,True
+TIME OF CHRISTMAS,Epiphany 5,Fifth Sunday after the Epiphany,one-year,A,,578,,Thy strong word did cleave the darkness,757,1706,,False,True
+TIME OF CHRISTMAS,Epiphany 5,Fifth Sunday after the Epiphany,both,BC,,398,,Hail to the Lord’s anointed,89,551,59,True,False
+TIME OF CHRISTMAS,Epiphany 6,Sixth Sunday after the Epiphany,both,,,394,,Songs of thankfulness and praise,161,1523; 1524,134,True,True
+TIME OF CHRISTMAS,Epiphany 7,Seventh Sunday after the Epiphany,both,,,820,,"My soul, now praise your Maker",65,1060; 1061,34,True,False
+TIME OF CHRISTMAS,Epiphany 7,Seventh Sunday after the Epiphany,both,,,834,,"O God, O Lord of heaven and earth",457,1175; 1215,443,True,True
+TIME OF CHRISTMAS,Epiphany 8,Eighth Sunday after the Epiphany,both,,,819,,"Sing praise to God, the highest good",51,61; 1503,19,True,True
+TIME OF CHRISTMAS,Transfiguration,The Transfiguration of Our Lord,both,,,413,,O wondrous type! O vision fair,708,1274; 1319,,True,False
+TIME OF EASTER,Septuagesima,Septuagesima,both,,,555,,Salvation unto us has come,392,1462,377,True,False
+TIME OF EASTER,Sexagesima,Sexagesima,both,,,823,824,May God bestow on us His grace,514,1013; 1014; 1015; 1016,500,True,True
+TIME OF EASTER,Quinquagesima,Quinquagesima,both,,,849,,Praise the One who breaks the darkness,1162,1389,,False,True
+TIME OF EASTER,Ash Wednesday,Ash Wednesday,both,,,607,,From depths of woe I cry to Thee,346,452; 453,329,True,True
+TIME OF EASTER,Lent 1,First Sunday in Lent,both,,,656,657,A mighty fortress is our God,5,17; 18,262,True,False
+TIME OF EASTER,Lent 2,Second Sunday in Lent,three-year,,three-year,708,,"Lord, Thee I love with all my heart",443,956; 982; 996,429,True,True
+TIME OF EASTER,Lent 2,Second Sunday in Lent,one-year,,one-year,615,,When in the hour of deepest need,536,1845; 1846; 1847,522,True,True
+TIME OF EASTER,Lent 3,Third Sunday in Lent,three-year,,three-year,823,824,May God bestow on us His grace,514,1013; 1014; 1015; 1016,500,True,True
+TIME OF EASTER,Lent 3,Third Sunday in Lent,one-year,,one-year,659,,Lord of our life and God of our salvation,277,947; 948,258,True,True
+TIME OF EASTER,Lent 4,Fourth Sunday in Lent,three-year,,three-year,571,,God loved the world so that He gave,264,494; 495,245,True,True
+TIME OF EASTER,Lent 4,Fourth Sunday in Lent,three-year,,three-year,972,,"I trust, O Christ, in You alone",336,672; 732,319,True,True
+TIME OF EASTER,Lent 4,Fourth Sunday in Lent,one-year,,one-year,743,,"Jesus, priceless treasure",363,816,347,True,True
+TIME OF EASTER,Lent 5,Fifth Sunday in Lent,both,,,430,,My song is love unknown,709,1050,,False,True
+TIME OF EASTER,Palm Sunday,Palm Sunday/Sunday of the Passion,both,,Processional,442,,"All glory, laud, and honor",26,50; 51,160,True,False
+TIME OF EASTER,Palm Sunday,Palm Sunday/Sunday of the Passion,both,,,438,,A Lamb goes uncomplaining forth,4,14; 15; 16,142,True,False
+TIME OF EASTER,Holy Monday,Monday in Holy Week,both,,,434,,"Lamb of God, pure and holy",171,848; 849,146,True,True
+TIME OF EASTER,Holy Tuesday,Tuesday in Holy Week,both,,,453,,Upon the cross extended,194,1748; 1749; 1750,171,True,True
+TIME OF EASTER,Holy Wednesday,Wednesday in Holy Week,both,,,425,426,When I survey the wondrous cross,198,1839; 1840; 1841,175,True,True
+TIME OF EASTER,Maundy Thursday,Holy (Maundy) Thursday,both,,,617,,"O Lord, we praise Thee",331,1227; 1228; 1229,313,True,True
+TIME OF EASTER,Good Friday,Good Friday,both,,,454,,"Sing, my tongue, the glorious battle",712,1507; 1510,,False,True
+TIME OF EASTER,Easter Vigil,Holy Saturday,both,,,448,,O darkest woe,190,1145,167,True,False
+TIME OF EASTER,Easter Sunrise,The Resurrection of Our Lord—Easter Sunrise,both,,,467,,"Awake, my heart, with gladness",215,139; 143,192,True,True
+TIME OF EASTER,Easter Day,The Resurrection of Our Lord—Easter Day,both,,,458,,Christ Jesus lay in death’s strong bands,217,241,195,True,True
+TIME OF EASTER,Easter Monday,The Resurrection of Our Lord—Easter Evening/Monday,both,,,463,,Christ the Lord is risen today; Alleluia,214,247; 248,191,True,True
+TIME OF EASTER,Easter Tuesday,The Resurrection of Our Lord—Easter Tuesday,both,,,490,,Jesus lives! The vict’ry’s won,223,776; 777,201,True,True
+TIME OF EASTER,Easter Wednesday,The Resurrection of Our Lord—Easter Wednesday,both,,,485,,Long before the world is waking,1231,901; 902,,False,True
+TIME OF EASTER,Easter 2,Second Sunday of Easter,both,,,470,471,O sons and daughters of the King,230,1259; 1260; 1901,208,True,True
+TIME OF EASTER,Easter 3,Third Sunday of Easter,three-year,,three-year,483,,With high delight let us unite,718,1892,,False,True
+TIME OF EASTER,Easter 3,Third Sunday of Easter,one-year,,one-year,709,,The King of love my shepherd is,445,1597; 1598,431,True,False
+TIME OF EASTER,Easter 4,Fourth Sunday of Easter,three-year,,three-year,709,,The King of love my shepherd is,445,1597; 1598,431,True,False
+TIME OF EASTER,Easter 4,Fourth Sunday of Easter,one-year,,one-year,483,,With high delight let us unite,718,1892,,False,True
+TIME OF EASTER,Easter 5,Fifth Sunday of Easter,three-year,,three-year,633,,At the Lamb’s high feast we sing,714,137,,True,False
+TIME OF EASTER,Easter 5,Fifth Sunday of Easter,one-year,,one-year,556,,"Dear Christians, one and all, rejoice",402,355; 356; 357,387,True,True
+TIME OF EASTER,Easter 6,Sixth Sunday of Easter,three-year,,three-year,556,,"Dear Christians, one and all, rejoice",402,355; 356; 357,387,True,True
+TIME OF EASTER,Easter 6,Sixth Sunday of Easter,one-year,,one-year,766,,"Our Father, who from heav’n above",780,1363,,False,True
+TIME OF EASTER,Ascension,The Ascension of Our Lord,both,,,491,,Up through endless ranks of angels,725,1746; 1747,,False,True
+TIME OF EASTER,Easter 7,Seventh Sunday of Easter,both,,,539,,Christ is the world’s Redeemer,745,240,,False,True
+TIME OF EASTER,Pentecost Vigil,Pentecost—Pentecost Eve,both,,,500,,"Creator Spirit, by whose aid",257,343; 344,236,True,True
+TIME OF EASTER,Pentecost,Pentecost—The Day of Pentecost,both,,,497,,"Come, Holy Ghost, God and Lord",245,272; 300,224,True,True
+TIME OF EASTER,Pentecost Monday,Pentecost—Pentecost Evening/Monday,both,,,650,,"Holy Spirit, ever dwelling",731,601,,False,True
+TIME OF EASTER,Pentecost Tuesday,Pentecost—Pentecost Tuesday,both,,,768,,To God the Holy Spirit let us pray,252,1714; 1787,231,True,True
+TIME OF EASTER,Holy Trinity,The Holy Trinity,both,,,498,499,"Come, Holy Ghost, Creator blest",254,297; 298; 299; 301; 302,233,True,True
+TIME OF THE CHURCH (Three-Year Lectionary),Proper 3,Proper 3 (May 24–28),three-year,A,,732,,All depends on our possessing,23,46,425,True,True
+TIME OF THE CHURCH (Three-Year Lectionary),Proper 3,Proper 3 (May 24–28),three-year,B,,819,,"Sing praise to God, the highest good",51,61; 1503,19,True,True
+TIME OF THE CHURCH (Three-Year Lectionary),Proper 3,Proper 3 (May 24–28),three-year,C,,696,,"O God, my faithful God",410,1173; 1174; 1179,395,True,False
+TIME OF THE CHURCH (Three-Year Lectionary),Proper 4,Proper 4 (May 29—June 4),three-year,A,,768,,To God the Holy Spirit let us pray,252,1714; 1787,231,True,True
+TIME OF THE CHURCH (Three-Year Lectionary),Proper 4,Proper 4 (May 29—June 4),three-year,B,,906,,O day of rest and gladness,41,1148,9,True,True
+TIME OF THE CHURCH (Three-Year Lectionary),Proper 4,Proper 4 (May 29—June 4),three-year,C,,755,,In the very midst of life,601,725; 731,590,True,False
+TIME OF THE CHURCH (Three-Year Lectionary),Proper 5,Proper 5 (June 5–11),three-year,A,,689,,Let me be Thine forever,351,860; 861,334,True,True
+TIME OF THE CHURCH (Three-Year Lectionary),Proper 5,Proper 5 (June 5–11),three-year,B,,668,,Rise! To arms! With prayer employ you,458,1446; 1449,444,True,True
+TIME OF THE CHURCH (Three-Year Lectionary),Proper 5,Proper 5 (June 5–11),three-year,C,,615,,When in the hour of deepest need,536,1845; 1846; 1847,522,True,True
+TIME OF THE CHURCH (Three-Year Lectionary),Proper 6,Proper 6 (June 12–18),three-year,A,,571,,God loved the world so that He gave,264,494; 495,245,True,True
+TIME OF THE CHURCH (Three-Year Lectionary),Proper 6,Proper 6 (June 12–18),three-year,B,,500,,"Creator Spirit, by whose aid",257,343; 344,236,True,True
+TIME OF THE CHURCH (Three-Year Lectionary),Proper 6,Proper 6 (June 12–18),three-year,C,,915,,Today Your mercy calls us,297,1732; 1733,279,True,True
+TIME OF THE CHURCH (Three-Year Lectionary),Proper 6,Proper 6 (June 12–18),three-year,ABC,,834,,"O God, O Lord of heaven and earth",457,1175; 1215,443,True,True
+TIME OF THE CHURCH (Three-Year Lectionary),Proper 7,Proper 7 (June 19–25),three-year,A,,659,,Lord of our life and God of our salvation,277,947; 948,258,True,True
+TIME OF THE CHURCH (Three-Year Lectionary),Proper 7,Proper 7 (June 19–25),three-year,B,,726,,Evening and morning,779,395,,False,True
+TIME OF THE CHURCH (Three-Year Lectionary),Proper 7,Proper 7 (June 19–25),three-year,C,,825,,"Rise, shine, you people",915,1454,,False,True
+TIME OF THE CHURCH (Three-Year Lectionary),Proper 8,Proper 8 (June 26—July 2),three-year,A,,685,,Let us ever walk with Jesus,424,874,409,True,True
+TIME OF THE CHURCH (Three-Year Lectionary),Proper 8,Proper 8 (June 26—July 2),three-year,B,,755,,In the very midst of life,601,725; 731,590,True,False
+TIME OF THE CHURCH (Three-Year Lectionary),Proper 8,Proper 8 (June 26—July 2),three-year,C,,688,,"“Come, follow Me,” the Savior spake",436,3; 4; 294,421,True,True
+TIME OF THE CHURCH (Three-Year Lectionary),Proper 9,Proper 9 (July 3–9),three-year,A,,699,,I heard the voice of Jesus say,295,656; 657; 658,277,True,True
+TIME OF THE CHURCH (Three-Year Lectionary),Proper 9,Proper 9 (July 3–9),three-year,B,,839,,"O Christ, our true and only light",526,1130; 1131; 1132,512,True,False
+TIME OF THE CHURCH (Three-Year Lectionary),Proper 9,Proper 9 (July 3–9),three-year,C,,533,,Jesus has come and brings pleasure eternal,707,769,,False,True
+TIME OF THE CHURCH (Three-Year Lectionary),Proper 10,Proper 10 (July 10–16),three-year,A,,577,,"Almighty God, Your Word is cast",80,95; 96,49,True,True
+TIME OF THE CHURCH (Three-Year Lectionary),Proper 10,Proper 10 (July 10–16),three-year,B,,743,,"Jesus, priceless treasure",363,816,347,True,True
+TIME OF THE CHURCH (Three-Year Lectionary),Proper 10,Proper 10 (July 10–16),three-year,C,,845,,Where charity and love prevail,826,1868; 1869,,False,True
+TIME OF THE CHURCH (Three-Year Lectionary),Proper 11,Proper 11 (July 17–23),three-year,A,,772,,In holy conversation,1362,712,,False,True
+TIME OF THE CHURCH (Three-Year Lectionary),Proper 11,Proper 11 (July 17–23),three-year,B,,644,,The Church’s one foundation,487,1576,473,True,True
+TIME OF THE CHURCH (Three-Year Lectionary),Proper 11,Proper 11 (July 17–23),three-year,C,,536,,"One thing’s needful; Lord, this treasure",382,1343,366,True,True
+TIME OF THE CHURCH (Three-Year Lectionary),Proper 12,Proper 12 (July 24–30),three-year,A,,713,,From God can nothing move me,408,457; 458,393,True,False
+TIME OF THE CHURCH (Three-Year Lectionary),Proper 12,Proper 12 (July 24–30),three-year,B,,754,,Entrust your days and burdens,534,334; 387; 388,520,True,True
+TIME OF THE CHURCH (Three-Year Lectionary),Proper 12,Proper 12 (July 24–30),three-year,C,,766,,"Our Father, who from heav’n above",780,1363,,False,True
+TIME OF THE CHURCH (Three-Year Lectionary),Proper 13,Proper 13 (July 31—August 6),three-year,A,,642,,O living Bread from heaven,334,1210,316,True,True
+TIME OF THE CHURCH (Three-Year Lectionary),Proper 13,Proper 13 (July 31—August 6),three-year,B,,918,,"Guide me, O Thou great Redeemer",84,543; 544; 545,54,True,True
+TIME OF THE CHURCH (Three-Year Lectionary),Proper 13,Proper 13 (July 31—August 6),three-year,C,,782,,"Gracious God, You send great blessings",1365,526,,False,True
+TIME OF THE CHURCH (Three-Year Lectionary),Proper 14,Proper 14 (August 7–13),three-year,A,,717,,"Eternal Father, strong to save",1283,390,,False,True
+TIME OF THE CHURCH (Three-Year Lectionary),Proper 14,Proper 14 (August 7–13),three-year,B,,534,,"Lord, enthroned in heav’nly splendor",748,965,,False,True
+TIME OF THE CHURCH (Three-Year Lectionary),Proper 14,Proper 14 (August 7–13),three-year,C,,666,,"O little flock, fear not the foe",281,367; 1206,263,True,True
+TIME OF THE CHURCH (Three-Year Lectionary),Proper 15,Proper 15 (August 14–20),three-year,A,,653,,In Christ there is no east or west,900,704,,False,True
+TIME OF THE CHURCH (Three-Year Lectionary),Proper 15,Proper 15 (August 14–20),three-year,A,,615,,When in the hour of deepest need,536,1845; 1846; 1847,522,True,True
+TIME OF THE CHURCH (Three-Year Lectionary),Proper 15,Proper 15 (August 14–20),three-year,B,,696,,"O God, my faithful God",410,1173; 1174; 1179,395,True,False
+TIME OF THE CHURCH (Three-Year Lectionary),Proper 15,Proper 15 (August 14–20),three-year,C,,655,,"Lord, keep us steadfast in Your Word",280,971; 972,261,True,True
+TIME OF THE CHURCH (Three-Year Lectionary),Proper 16,Proper 16 (August 21–27),three-year,A,,645,,Built on the Rock the Church shall stand,481,207; 208,467,True,True
+TIME OF THE CHURCH (Three-Year Lectionary),Proper 16,Proper 16 (August 21–27),three-year,B,,865,,"Lord, help us ever to retain",306,914; 966,288,True,True
+TIME OF THE CHURCH (Three-Year Lectionary),Proper 16,Proper 16 (August 21–27),three-year,C,,510,,A multitude comes from the east and the west,6,19; 20; 900,415,True,True
+TIME OF THE CHURCH (Three-Year Lectionary),Proper 17,Proper 17 (August 28—September 3),three-year,A,,531,,"Hail, Thou once despised Jesus",383,552; 554,367,True,True
+TIME OF THE CHURCH (Three-Year Lectionary),Proper 17,Proper 17 (August 28—September 3),three-year,B,,566,,"By grace I’m saved, grace free and boundless",388,212; 213; 214,373,True,True
+TIME OF THE CHURCH (Three-Year Lectionary),Proper 17,Proper 17 (August 28—September 3),three-year,C,,842,,"Son of God, eternal Savior",769,1517,,False,True
+TIME OF THE CHURCH (Three-Year Lectionary),Proper 18,Proper 18 (September 4–10),three-year,A,,820,,"My soul, now praise your Maker",65,1060; 1061,34,True,False
+TIME OF THE CHURCH (Three-Year Lectionary),Proper 18,Proper 18 (September 4–10),three-year,B,,797,,"Praise the Almighty, my soul, adore Him",58,1384; 1385,26,True,True
+TIME OF THE CHURCH (Three-Year Lectionary),Proper 18,Proper 18 (September 4–10),three-year,C,,853,,"How clear is our vocation, Lord",1266,620,,False,True
+TIME OF THE CHURCH (Three-Year Lectionary),Proper 19,Proper 19 (September 11–17),three-year,A,,501,,"Come down, O Love divine",729,270; 271,,False,True
+TIME OF THE CHURCH (Three-Year Lectionary),Proper 19,Proper 19 (September 11–17),three-year,B,,849,,Praise the One who breaks the darkness,1162,1389,,False,True
+TIME OF THE CHURCH (Three-Year Lectionary),Proper 19,Proper 19 (September 11–17),three-year,C,,609,974,Jesus sinners doth receive,341,793; 794,324,True,True
+TIME OF THE CHURCH (Three-Year Lectionary),Proper 20,Proper 20 (September 18–24),three-year,A,,555,,Salvation unto us has come,392,1462,377,True,False
+TIME OF THE CHURCH (Three-Year Lectionary),Proper 20,Proper 20 (September 18–24),three-year,B,,851,,"Lord of glory, You have bought us",456,943; 944,442,True,True
+TIME OF THE CHURCH (Three-Year Lectionary),Proper 20,Proper 20 (September 18–24),three-year,C,,557,,Seek where you may to find a way,398,1487; 1488,383,True,True
+TIME OF THE CHURCH (Three-Year Lectionary),Proper 21,Proper 21 (September 25—October 1),three-year,A,,655,,"Lord, keep us steadfast in Your Word",280,971; 972,261,True,True
+TIME OF THE CHURCH (Three-Year Lectionary),Proper 21,Proper 21 (September 25—October 1),three-year,B,,505,,"Triune God, be Thou our stay",266,508; 1737; 1738,247,True,True
+TIME OF THE CHURCH (Three-Year Lectionary),Proper 21,Proper 21 (September 25—October 1),three-year,C,,708,,"Lord, Thee I love with all my heart",443,956; 982; 996,429,True,True
+TIME OF THE CHURCH (Three-Year Lectionary),Proper 22,Proper 22 (October 2–8),three-year,A,,544,,"O love, how deep, how broad, how high",747,1232; 1305,,True,False
+TIME OF THE CHURCH (Three-Year Lectionary),Proper 22,Proper 22 (October 2–8),three-year,B,,863,,"Our Father, by whose name",791,1359,,False,True
+TIME OF THE CHURCH (Three-Year Lectionary),Proper 22,Proper 22 (October 2–8),three-year,C,,587,,I know my faith is founded,396,659; 660,381,True,True
+TIME OF THE CHURCH (Three-Year Lectionary),Proper 23,Proper 23 (October 9–15),three-year,A,,510,,A multitude comes from the east and the west,6,19; 20; 900,415,True,True
+TIME OF THE CHURCH (Three-Year Lectionary),Proper 23,Proper 23 (October 9–15),three-year,B,,694,,"Thee will I love, my strength, my tower",414,1653; 1920,399,True,True
+TIME OF THE CHURCH (Three-Year Lectionary),Proper 23,Proper 23 (October 9–15),three-year,C,,846,,"Your hand, O Lord, in days of old",773,1921; 1922,,False,True
+TIME OF THE CHURCH (Three-Year Lectionary),Proper 24,Proper 24 (October 16–22),three-year,A,,940,,"Holy God, we praise Thy name",269,596; 597,250,True,True
+TIME OF THE CHURCH (Three-Year Lectionary),Proper 24,Proper 24 (October 16–22),three-year,B,,690,,"Hope of the world, Thou Christ of great compassion",764,608; 609,,False,True
+TIME OF THE CHURCH (Three-Year Lectionary),Proper 24,Proper 24 (October 16–22),three-year,C,,734,,"I trust, O Lord, Your holy name",538,673; 734; 736,524,True,True
+TIME OF THE CHURCH (Three-Year Lectionary),Proper 25,Proper 25 (October 23–29),three-year,A,,411,,I want to walk as a child of the light,1308,676,,False,True
+TIME OF THE CHURCH (Three-Year Lectionary),Proper 25,Proper 25 (October 23–29),three-year,A,,579,,The Law of God is good and wise,313,1603,295,True,True
+TIME OF THE CHURCH (Three-Year Lectionary),Proper 25,Proper 25 (October 23–29),three-year,B,,713,,From God can nothing move me,408,457; 458,393,True,False
+TIME OF THE CHURCH (Three-Year Lectionary),Proper 25,Proper 25 (October 23–29),three-year,C,,745,,"In God, my faithful God",540,706; 707,526,True,True
+TIME OF THE CHURCH (Three-Year Lectionary),Proper 26,Proper 26 (October 30—November 5),three-year,A,,585,,"Lord Jesus Christ, with us abide",310,920; 930,292,True,True
+TIME OF THE CHURCH (Three-Year Lectionary),Proper 26,Proper 26 (October 30—November 5),three-year,B,,852,,"O God of mercy, God of might",453,1169; 1170,439,True,True
+TIME OF THE CHURCH (Three-Year Lectionary),Proper 26,Proper 26 (October 30—November 5),three-year,C,,728,,"How firm a foundation, O saints of the Lord",441,621; 622,427,True,True
+TIME OF THE CHURCH (Three-Year Lectionary),Proper 27,Proper 27 (November 6–12),three-year,A,,516,,"Wake, awake, for night is flying",619,1758; 1759,609,True,True
+TIME OF THE CHURCH (Three-Year Lectionary),Proper 27,Proper 27 (November 6–12),three-year,B,,738,,Lord of all hopefulness,946,940,,False,True
+TIME OF THE CHURCH (Three-Year Lectionary),Proper 27,Proper 27 (November 6–12),three-year,C,,713,,From God can nothing move me,408,457; 458,393,True,False
+TIME OF THE CHURCH (Three-Year Lectionary),Proper 28,Proper 28 (November 13–19),three-year,ABC,,508,,The day is surely drawing near,621,1580,611,True,True
+TIME OF THE CHURCH (Three-Year Lectionary),Proper 29,Proper 29 (November 20–26),three-year,A,,532,,The Head that once was crowned with thorns,240,1594,219,True,True
+TIME OF THE CHURCH (Three-Year Lectionary),Proper 29,Proper 29 (November 20–26),three-year,B,,336,,Lo! He comes with clouds descending,679,894; 895,,True,False
+TIME OF THE CHURCH (Three-Year Lectionary),Proper 29,Proper 29 (November 20–26),three-year,C,,534,,"Lord, enthroned in heav’nly splendor",748,965,,False,True
+TIME OF THE CHURCH (One-Year Lectionary),Trinity 1,First Sunday after Trinity,one-year,,,768,,To God the Holy Spirit let us pray,252,1714; 1787,231,True,True
+TIME OF THE CHURCH (One-Year Lectionary),Trinity 2,Second Sunday after Trinity,one-year,,,510,,A multitude comes from the east and the west,6,19; 20; 900,415,True,True
+TIME OF THE CHURCH (One-Year Lectionary),Trinity 2,Second Sunday after Trinity,one-year,,,622,,"Lord Jesus Christ, You have prepared",324,927; 931,306,True,True
+TIME OF THE CHURCH (One-Year Lectionary),Trinity 3,Third Sunday after Trinity,one-year,,,608,,"Lord, to You I make confession",343,986; 987,326,True,True
+TIME OF THE CHURCH (One-Year Lectionary),Trinity 4,Fourth Sunday after Trinity,one-year,,,696,,"O God, my faithful God",410,1173; 1174; 1179,395,True,False
+TIME OF THE CHURCH (One-Year Lectionary),Trinity 5,Fifth Sunday after Trinity,one-year,,,688,,"“Come, follow Me,” the Savior spake",436,3; 4; 294,421,True,True
+TIME OF THE CHURCH (One-Year Lectionary),Trinity 6,Sixth Sunday after Trinity,one-year,,,562,,All mankind fell in Adam’s fall,29,53; 54,369,True,True
+TIME OF THE CHURCH (One-Year Lectionary),Trinity 7,Seventh Sunday after Trinity,one-year,,,819,,"Sing praise to God, the highest good",51,61; 1503,19,True,True
+TIME OF THE CHURCH (One-Year Lectionary),Trinity 8,Eighth Sunday after Trinity,one-year,,,745,,"In God, my faithful God",540,706; 707,526,True,True
+TIME OF THE CHURCH (One-Year Lectionary),Trinity 9,Ninth Sunday after Trinity,one-year,,,730,,What is the world to me,444,1821; 1822,430,True,True
+TIME OF THE CHURCH (One-Year Lectionary),Trinity 10,Tenth Sunday after Trinity,one-year,,,644,,The Church’s one foundation,487,1576,473,True,True
+TIME OF THE CHURCH (One-Year Lectionary),Trinity 11,Eleventh Sunday after Trinity,one-year,,,559,,"Oh, how great is Your compassion",399,1303; 1304,384,True,True
+TIME OF THE CHURCH (One-Year Lectionary),Trinity 12,Twelfth Sunday after Trinity,one-year,,,545,,"Word of God, come down on earth",1326,1897,,False,True
+TIME OF THE CHURCH (One-Year Lectionary),Trinity 13,Thirteenth Sunday after Trinity,one-year,,,683,,"Jesus, Thy boundless love to me",365,825; 826; 829,349,True,True
+TIME OF THE CHURCH (One-Year Lectionary),Trinity 14,Fourteenth Sunday after Trinity,one-year,,,849,,Praise the One who breaks the darkness,1162,1389,,False,True
+TIME OF THE CHURCH (One-Year Lectionary),Trinity 15,Fifteenth Sunday after Trinity,one-year,,,760,,What God ordains is always good,535,1819,521,True,True
+TIME OF THE CHURCH (One-Year Lectionary),Trinity 16,Sixteenth Sunday after Trinity,one-year,,,758,,The will of God is always best,531,1648; 1649,517,True,True
+TIME OF THE CHURCH (One-Year Lectionary),Trinity 17,Seventeenth Sunday after Trinity,one-year,,,557,,Seek where you may to find a way,398,1487; 1488,383,True,True
+TIME OF THE CHURCH (One-Year Lectionary),Trinity 18,Eighteenth Sunday after Trinity,one-year,,,694,,"Thee will I love, my strength, my tower",414,1653; 1920,399,True,True
+TIME OF THE CHURCH (One-Year Lectionary),Trinity 19,Nineteenth Sunday after Trinity,one-year,,,708,,"Lord, Thee I love with all my heart",443,956; 982; 996,429,True,True
+TIME OF THE CHURCH (One-Year Lectionary),Trinity 20,Twentieth Sunday after Trinity,one-year,,,828,,We are called to stand together,1367,1771,,False,True
+TIME OF THE CHURCH (One-Year Lectionary),Trinity 21,Twenty-first Sunday after Trinity,one-year,,,607,,From depths of woe I cry to Thee,346,452; 453,329,True,True
+TIME OF THE CHURCH (One-Year Lectionary),Trinity 22,Twenty-second Sunday after Trinity,one-year,,,611,,Chief of sinners though I be,358,222,342,True,True
+TIME OF THE CHURCH (One-Year Lectionary),Trinity 23,Twenty-third Sunday after Trinity,one-year,,,714,,Who trusts in God a strong abode,451,1882; 1883,437,True,False
+TIME OF THE CHURCH (One-Year Lectionary),Trinity 24,Twenty-fourth Sunday after Trinity,one-year,,,755,,In the very midst of life,601,725; 731,590,True,False
+TIME OF THE CHURCH (One-Year Lectionary),Trinity 25,Twenty-fifth Sunday after Trinity,one-year,,,658,,"Preserve Your Word, O Savior",282,1409; 1410; 1411,264,False,True
+TIME OF THE CHURCH (One-Year Lectionary),Trinity 26,Twenty-sixth Sunday after Trinity,one-year,,,508,,The day is surely drawing near,621,1580,611,True,True
+TIME OF THE CHURCH (One-Year Lectionary),Last Sunday of the Church Year,Last Sunday of the Church Year,one-year,,,516,,"Wake, awake, for night is flying",619,1758; 1759,609,True,True
+FEASTS AND FESTIVALS,St. Andrew,St. Andrew,both,,,586,,"Preach you the Word, and plant it home",74,1403; 1800,43,True,True
+FEASTS AND FESTIVALS,St. Thomas,St. Thomas,both,,,720,,We walk by faith and not by sight,1354,1806,,False,True
+FEASTS AND FESTIVALS,St. Stephen,St. Stephen,both,,,661,,The Son of God goes forth to war,466,1636,452,True,True
+FEASTS AND FESTIVALS,St. John,St. John,both,,,523,,O Word of God incarnate,312,1275,294,False,True
+FEASTS AND FESTIVALS,Holy Innocents,Holy Innocents,both,,,969,,Sweet flowerets of the martyr band,291,1550; 1551,273,True,True
+FEASTS AND FESTIVALS,Holy Innocents,Holy Innocents,both,,,764,,When aimless violence takes those we love,1272,1830,,False,True
+FEASTS AND FESTIVALS,New Year's Eve,New Year’s Eve,both,,,899,,Across the sky the shades of night,16,30; 31,110,True,True
+FEASTS AND FESTIVALS,Circumcision and Name of Jesus,Circumcision and Name of Jesus,both,,,900,,Jesus! Name of wondrous love,141,783; 797,114,True,True
+FEASTS AND FESTIVALS,Circumcision and Name of Jesus,Circumcision and Name of Jesus,both,,,896,,Now greet the swiftly changing year,1236,1081,,False,True
+FEASTS AND FESTIVALS,Confession of St. Peter,Confession of St. Peter,both,,,512,,At the name of Jesus,733,138,,False,True
+FEASTS AND FESTIVALS,St. Timothy,St. Timothy,both,,,682,,"God of the prophets, bless the prophets’ sons",497,503; 504; 505,483,True,True
+FEASTS AND FESTIVALS,Conversion of St. Paul,Conversion of St. Paul,both,,,611,,Chief of sinners though I be,358,222,342,True,True
+FEASTS AND FESTIVALS,Conversion of St. Paul,Conversion of St. Paul,both,,,834,,"O God, O Lord of heaven and earth",457,1175; 1215,443,True,True
+FEASTS AND FESTIVALS,St. Titus,St. Titus,both,,,586,,"Preach you the Word, and plant it home",74,1403; 1800,43,True,True
+FEASTS AND FESTIVALS,Presentation of Our Lord,Purification of Mary and Presentation of Our Lord,both,,,519,,In His temple now behold Him,166,710; 711,139,True,True
+FEASTS AND FESTIVALS,St. Matthias,St. Matthias,both,,,831,,"“How shall they hear,” who have not heard",1258,7; 8,,False,True
+FEASTS AND FESTIVALS,St. Joseph,St. Joseph,both,,,863,,"Our Father, by whose name",791,1359,,False,True
+FEASTS AND FESTIVALS,Annunciation,The Annunciation of Our Lord,both,,,356,,The angel Gabriel from heaven came,1125,1572; 1573,,True,False
+FEASTS AND FESTIVALS,St. Mark,St. Mark,both,,,836,,"O God of light, Your Word, a lamp unfailing",1259,1165,,False,True
+FEASTS AND FESTIVALS,Sts. Philip and James,St. Philip and St. James,both,,,861,,Christ be my leader by night as by day,761,224,,False,True
+FEASTS AND FESTIVALS,Visitation,The Visitation (three-year),both,,,385,,From east to west,688,454; 455,,False,True
+FEASTS AND FESTIVALS,St. Barnabas,St. Barnabas,both,,,837,,Lift high the cross,751,878; 1631,,False,True
+FEASTS AND FESTIVALS,Nativity of St. John the Baptist,The Nativity of St. John the Baptist,both,,,346,,When all the world was cursed,290,1831; 1832,272,False,True
+FEASTS AND FESTIVALS,Sts. Peter and Paul,St. Peter and St. Paul,both,,,647,,"Lord Jesus Christ, the Church’s head",491,926; 936,477,True,True
+FEASTS AND FESTIVALS,Visitation,The Visitation (one-year),both,,,385,,From east to west,688,454; 455,,False,True
+FEASTS AND FESTIVALS,St. Mary Magdalene,St. Mary Magdalene,both,,,465,,Now all the vault of heav’n resounds,716,1078,,False,True
+FEASTS AND FESTIVALS,St. James The Elder,St. James the Elder,both,,,420,,"Christ, the life of all the living",176,244; 256,151,True,False
+FEASTS AND FESTIVALS,"St. Mary, Mother of Our Lord",St. Mary,both,,,670,,Ye watchers and ye holy ones,489,1903,475,True,False
+FEASTS AND FESTIVALS,St. Bartholomew,St. Bartholomew,both,,,583,,God has spoken by His prophets,759,488,,False,True
+FEASTS AND FESTIVALS,Martyrdom of St. John the Baptist,Martyrdom of St. John the Baptist,both,,,750,,If thou but trust in God to guide thee,532,691; 692; 694,518,True,True
+FEASTS AND FESTIVALS,Holy Cross,Holy Cross Day,both,,,454,,"Sing, my tongue, the glorious battle",712,1507; 1510,,False,True
+FEASTS AND FESTIVALS,Holy Cross,Holy Cross Day,both,,,455,,The royal banners forward go,191,1627; 1628; 1629; 1630,168,True,True
+FEASTS AND FESTIVALS,St. Matthew,St. Matthew,both,,,730,,What is the world to me,444,1821; 1822,430,True,True
+FEASTS AND FESTIVALS,St. Michael and All Angels,St. Michael and All Angels,both,,,522,,"Lord God, to Thee we give all praise",273,910; 911; 912,254,False,True
+FEASTS AND FESTIVALS,St. Luke,St. Luke,both,,,810,,"O God of God, O Light of Light",159,1163,132,True,True
+FEASTS AND FESTIVALS,St. James Of Jerusalem,St. James of Jerusalem,both,,,797,,"Praise the Almighty, my soul, adore Him",58,1384; 1385,26,True,True
+FEASTS AND FESTIVALS,Sts. Simon and Jude,St. Simon and St. Jude,both,,,856,,"O Christ, who called the Twelve",1371,1139,,False,True
+FEASTS AND FESTIVALS,Reformation,Reformation Day,both,,,656,657,A mighty fortress is our God,5,17; 18,262,True,False
+FEASTS AND FESTIVALS,Reformation,Reformation Day,both,,,555,,Salvation unto us has come,392,1462,377,True,False
+FEASTS AND FESTIVALS,All Saints,All Saints’ Day,both,,,677,,For all the saints who from their labors rest,477,426; 427,463,True,True
+OCCASIONS,Anniversary of a Congregation,Anniversary of a Congregation,both,,,912,,Christ is our cornerstone,479,232; 233,465,True,True
+OCCASIONS,Mission Observance,Mission Observance,both,,,823,824,May God bestow on us His grace,514,1013; 1014; 1015; 1016,500,True,True
+OCCASIONS,Christian Education,Christian Education,both,,,861,,Christ be my leader by night as by day,761,224,,False,True
+OCCASIONS,Christian Education,Christian Education,both,,,864,,Shepherd of tender youth,637,1497; 1498,628,True,True
+OCCASIONS,Harvest Observance,Harvest Observance,both,,,894,,For the fruits of His creation,1282,438,,False,True
+OCCASIONS,Thanksgiving,Day of Thanksgiving,both,,,785,,"We praise You, O God, our Redeemer, Creator",580,1790; 1793,568,True,True
+OCCASIONS,Day of Supplication and Prayer,Day of Supplication and Prayer,both,,,766,,"Our Father, who from heav’n above",780,1363,,False,True
+OCCASIONS,Day of National or Local Tragedy,Day of National or Local Tragedy,both,,,733,,"O God, our help in ages past",150,1176; 1365,123,True,False

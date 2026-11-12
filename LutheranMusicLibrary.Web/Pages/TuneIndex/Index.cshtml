@@ -1,0 +1,46 @@
+@page "/tune-index"
+@model LutheranMusicLibrary.Web.Pages.TuneIndex.IndexModel
+@{
+    ViewData["Title"] = "Tune Index";
+    ViewData["Description"] = "Alphabetical index of the tunes in The Lutheran Hymnal (1941), with composer or source, meter, and the hymns set to each.";
+    var groups = Model.Entries.GroupBy(e => { var k = DatabaseService.TuneKey(e.TuneName); return k.Length > 0 && char.IsLetter(k[0]) ? k[0].ToString() : "#"; }).ToList();
+}
+
+<div class="page-header">
+    <h1>Tune Index</h1>
+    <p class="page-subtitle">The tunes of The Lutheran Hymnal (1941), A to Z, with composer or source as TLH gives it, and every hymn set to each tune.
+        @Model.Entries.Count tunes. <a href="/tunes">All tunes in the catalog</a> · <a href="/meters">Metrical index</a></p>
+</div>
+
+@if (Model.Entries.Count == 0)
+{
+    <p class="muted">The tune index hasn't been loaded yet.</p>
+}
+else
+{
+    <p class="muted">@foreach (var g in groups) { <a href="#t-@g.Key">@g.Key</a><text> </text> }</p>
+    foreach (var g in groups)
+    {
+        <h2 id="t-@g.Key">@g.Key</h2>
+        <ul class="hymnal-list">
+            @foreach (var e in g)
+            {
+                <li>
+                    @if (!string.IsNullOrEmpty(e.TuneSlug)) { <a href="/tunes/@e.TuneSlug" class="xref"><strong>@e.TuneName</strong></a> } else { <strong>@e.TuneName</strong> }
+                    @if (!string.IsNullOrEmpty(e.Meter)) { <span class="meta-meter"> · @e.Meter</span> }
+                    @if (!string.IsNullOrEmpty(e.Composer)) { <span class="meta-year"> · @e.Composer</span> }
+                    <br />
+                    <span style="font-size:14px;">
+                        @for (var i = 0; i < e.Hymns.Count; i++)
+                        {
+                            var h = e.Hymns[i];
+                            if (i > 0) { <text>; </text> }
+                            <span>@h.Hymnal @h.Number</span><text> </text>
+                            @if (!string.IsNullOrEmpty(h.Slug)) { <a href="/hymns/@h.Slug">@h.Title</a> } else { @h.Title }
+                        }
+                    </span>
+                </li>
+            }
+        </ul>
+    }
+}
