@@ -62,13 +62,7 @@ public partial class DatabaseService
             if (string.IsNullOrWhiteSpace(note)) return null;
 
             var b = new BackgroundNote { TextId = textId, ReviewStatus = r.IsDBNull(1) ? "ai_draft" : r.GetString(1) };
-            var i = note.LastIndexOf("Sources:", StringComparison.Ordinal);
-            if (i > 0)
-            {
-                b.Body = note.Substring(0, i).Trim();
-                b.Sources = note.Substring(i + "Sources:".Length).Trim();
-            }
-            else b.Body = note.Trim();
+            (b.Body, b.Sources) = SourceCatalog.SplitNote(note);
             return b;
         }
         catch

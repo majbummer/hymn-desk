@@ -1,0 +1,19 @@
+@model IEnumerable<string>
+@* Renders "a; b; c." with each item that matches a work in SourceCatalog linked to its entry on /sources. *@
+@{
+    var items = Model.ToList();
+}
+@for (var i = 0; i < items.Count; i++)
+{
+    var item = items[i];
+    var e = SourceCatalog.Match(item);
+    if (e != null)
+    {
+        <a href="/sources/@e.Key" class="xref" title="@e.Name: about this source">@item</a>
+    }
+    else
+    {
+        @item
+    }
+    @(i < items.Count - 1 ? "; " : ".")
+}

@@ -13,6 +13,8 @@ public class SitemapModel : PageModel
         var urls = _db.GetSitemapUrls();
         urls.Add("/devotions");
         urls.AddRange(_db.GetDevotionSitemapUrls());
+        urls.Add("/sources");
+        urls.AddRange(SourceCatalog.All.Select(e => $"/sources/{e.Key}"));
 
         var sb = new StringBuilder();
         sb.Append("<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n");
