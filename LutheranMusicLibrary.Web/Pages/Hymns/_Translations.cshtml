@@ -1,0 +1,52 @@
+@model HymnTranslations
+@{
+    const int shown = 6;
+    var first = Model.Items.Take(shown).ToList();
+    var rest = Model.Items.Skip(shown).ToList();
+    string Line(HymnTranslation t) => t.Year.HasValue ? $"{t.Year}" : "";
+}
+<style>
+    .tr-original { margin: 0 0 10px; }
+    .tr-list { list-style: none; padding: 0; margin: 0 0 10px; }
+    .tr-list li { padding: 3px 0; border-bottom: 1px dotted var(--rule); line-height: 1.5; }
+    .tr-year { display: inline-block; min-width: 3.2em; color: var(--ink-muted); font-variant-numeric: tabular-nums; }
+    .tr-who { color: var(--ink-soft); }
+    .tr-basis { font-size: 12px; margin-left: 6px; }
+    .tr-more summary { cursor: pointer; color: var(--ink-soft); margin: 4px 0 8px; }
+    .tr-sources { font-size: 13.5px; color: var(--ink-muted); }
+</style>
+<h2>Original &amp; Other Translations</h2>
+@if (!string.IsNullOrWhiteSpace(Model.OriginalFirstLine))
+{
+    <p class="tr-original"><strong>Original@(string.IsNullOrWhiteSpace(Model.OriginalLanguage) ? "" : $" ({Model.OriginalLanguage})"):</strong> <em lang="@(Model.OriginalLanguage == "German" ? "de" : Model.OriginalLanguage == "Latin" ? "la" : Model.OriginalLanguage == "Danish" ? "da" : Model.OriginalLanguage == "Welsh" ? "cy" : "")">@Model.OriginalFirstLine</em></p>
+}
+@if (Model.Items.Count > 0)
+{
+    <p class="muted">English versions recorded by Julian (1907), by first line, oldest first:</p>
+    <ul class="tr-list">
+        @foreach (var t in first)
+        {
+            <li><span class="tr-year">@Line(t)</span> “@t.FirstLine” <span class="tr-who">— @t.Translator</span>@if (t.TlhBasis){<span class="badge tr-basis" title="The Lutheran Hymnal's text is based on this translation">TLH text</span>}</li>
+        }
+    </ul>
+    @if (rest.Count > 0)
+    {
+        <details class="tr-more">
+            <summary>Show @rest.Count more</summary>
+            <ul class="tr-list">
+                @foreach (var t in rest)
+                {
+                    <li><span class="tr-year">@Line(t)</span> “@t.FirstLine” <span class="tr-who">— @t.Translator</span>@if (t.TlhBasis){<span class="badge tr-basis" title="The Lutheran Hymnal's text is based on this translation">TLH text</span>}</li>
+                }
+            </ul>
+        </details>
+    }
+    @if (!Model.Complete)
+    {
+        <p class="muted">Julian lists further translations that are not shown here yet.</p>
+    }
+}
+@if (!string.IsNullOrWhiteSpace(Model.Source))
+{
+    <p class="tr-sources"><strong><a href="/sources" class="xref" title="All the works Hymn Desk cites">Source</a>:</strong> <partial name="_SourceList" model="SourceCatalog.SplitItems(Model.Source)" /></p>
+}

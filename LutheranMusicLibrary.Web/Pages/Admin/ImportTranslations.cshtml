@@ -1,0 +1,61 @@
+@page "/admin/import-translations"
+@model LutheranMusicLibrary.Web.Pages.Admin.ImportTranslationsModel
+@{
+    ViewData["Title"] = "Import originals and translations";
+    bool Matched(StudyImportRow r) => r.Status == "ok" || r.Status == "tlh" || r.Status == "title" || r.Status == "tlhauthor";
+    var matched = Model.Preview.Rows.Where(Matched).ToList();
+    var conflict = Model.Preview.Rows.Where(r => r.Status == "conflict").ToList();
+    var check = Model.Preview.Rows.Where(r => r.Status == "check").ToList();
+    var ambiguous = Model.Preview.Rows.Where(r => r.Status == "ambiguous").ToList();
+    var missing = Model.Preview.Rows.Where(r => r.Status == "missing").ToList();
+}
+
+<p class="crumbs"><a href="/admin">All tables</a> › import originals &amp; translations</p>
+<h1>Import original first lines and translations</h1>
+<p class="muted">Loads each hymn's original-language first line and the English translations Julian lists (first line, translator, year) from <code>import-data/hymn_translations.jsonl</code> into the table <code>hymn_translations</code>. Hymns are matched to your <code>texts</code> table by TLH number and title. They show on the hymn page under "Original &amp; Other Translations"; set <code>published</code> to 0 in admin to hide one.</p>
+
+@if (Model.Error != null)
+{
+    <div class="err">@Model.Error</div>
+}
+
+@if (Model.Result != null)
+{
+    <div class="ok">Imported @Model.Result.HymnsImported hymns. Skipped @Model.Result.Skipped. They show on the local site now and go live when you upload the database and redeploy.</div>
+}
+
+@if (!Model.Preview.FileFound)
+{
+    <div class="err">Couldn't find the file at <code>@Model.Preview.FilePath</code>.</div>
+}
+else
+{
+    <div class="note">
+        In the file: <strong>@Model.Preview.Rows.Count</strong> hymns. Matched to a hymn in your database: <strong>@matched.Count</strong>.
+        Not matched: <strong>@(conflict.Count + check.Count + ambiguous.Count + missing.Count)</strong>.
+        Already imported earlier: <strong>@Model.Preview.AlreadyImported</strong> (importing again refreshes their lists but keeps your "published" choice).
+    </div>
+
+    <form method="post" class="form-card">
+        <p><button type="submit" class="btn">Import the @matched.Count matched hymns</button></p>
+        @if (check.Count > 0)
+        {
+            <p><label><input type="checkbox" name="includeCheck" value="true" /> Also import the @check.Count same-ID hymns listed below whose titles differ (only after you've looked them over)</label></p>
+        }
+        <p class="muted">A safety copy of the database is saved first.</p>
+    </form>
+
+    @if (conflict.Count + ambiguous.Count + check.Count + missing.Count > 0)
+    {
+        <h2>Not imported</h2>
+        <div class="scroll"><table class="grid">
+            <thead><tr><th>ID in file</th><th>Title in the file</th><th>Reason</th><th>In your database</th></tr></thead>
+            <tbody>
+            @foreach (var r in conflict.Concat(ambiguous).Concat(check).Concat(missing))
+            {
+                <tr><td>@r.FileId</td><td>@r.FileTitle</td><td>@r.Status</td><td>@(r.TextId > 0 ? $"#{r.TextId} {r.DbTitle}" : "")@(string.IsNullOrEmpty(r.Note) ? "" : $" ({r.Note})")</td></tr>
+            }
+            </tbody>
+        </table></div>
+    }
+}
