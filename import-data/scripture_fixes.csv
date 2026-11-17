@@ -1,0 +1,96 @@
+﻿ref_id,text_id,title,old_reference,new_reference,action,reason
+230,53,All Ye Who on the Earth do Dwell,Ecclesiastes 50:22-24,Sirach 50:22-24,fix,"Ecclesiasticus (Sirach) 50, not Ecclesiastes, which has 12 chapters"
+11137,53,All Ye Who on the Earth do Dwell,Eccl. 50:22-24,Sirach 50:22-24,fix,"Ecclesiasticus (Sirach) 50, not Ecclesiastes, which has 12 chapters"
+11138,54,All Ye Who on This Earth do Dwell,Eccl. 50:22-24,Sirach 50:22-24,fix,"Ecclesiasticus (Sirach) 50, not Ecclesiastes, which has 12 chapters"
+10745,55,"All You Works of God, Bless the Lord",Exodus 148:,Psalm 148,fix,a psalm number labeled Exodus (Exodus has 40 chapters)
+661,156,Blessed Be the God of Israel,Zechariah's Benedictus,Luke 1:68-79,fix,the Benedictus (Song of Zechariah) is Luke 1:68-79
+11191,178,By All Your Saints in Warfare,per apostle,,remove,not a Scripture reference
+11192,179,By All Your Saints Still Striving,per apostle,,remove,not a Scripture reference
+10735,193,Christ is Made the Sure Foundation,Exodus 118:22,Psalm 118:22,fix,a psalm number labeled Exodus (Exodus has 40 chapters)
+10710,237,Come Now Almighty King,Exodus 98:9,Psalm 98:9,fix,a psalm number labeled Exodus (Exodus has 40 chapters)
+11010,256,"Come, Holy Ghost, Creator Blest",James 9:12–16,,remove,not a Scripture reference that exists
+10715,269,"Come, You Thankful People, Come",Exodus 98:9,Psalm 98:9,fix,a psalm number labeled Exodus (Exodus has 40 chapters)
+11035,279,Create in Me (a Clean Heart),Smd 22:20,,remove,not a Scripture reference that exists
+11270,354,For All the Faithful Women,Various scripture,,remove,not a Scripture reference
+10733,362,For the Beauty of the Earth,Exodus 105:,Psalm 105,fix,a psalm number labeled Exodus (Exodus has 40 chapters)
+10746,362,For the Beauty of the Earth,Exodus 150:,Psalm 150,fix,a psalm number labeled Exodus (Exodus has 40 chapters)
+11283,378,From All Thy Saints in Warfare,per apostle,,remove,not a Scripture reference
+11007,411,God Is Here! As We Your People,James 6:12,,remove,not a Scripture reference that exists
+10712,535,How Firm a Foundation O Saints of the Lord,Exodus 98:9,Psalm 98:9,fix,a psalm number labeled Exodus (Exodus has 40 chapters)
+11377,614,In One True God We All Believe,Apostle's Creed,,remove,not a Scripture reference
+11037,631,In You O Lord I Put My Trust,Smd 22:20,,remove,not a Scripture reference that exists
+11393,645,"Jerusalem, O City Fair and High",Rev.. 21:2-3,Rev. 21:2-3,fix,typo
+11410,703,"Jesus, Name above All Names",Phil.. 2:8-11,Phil. 2:8-11,fix,typo
+10723,714,Joy to the World the Lord is Come,Exodus 98:4–9,Psalm 98:4–9,fix,a psalm number labeled Exodus (Exodus has 40 chapters)
+11420,722,Kyrie,Various,,remove,not a Scripture reference
+10740,736,Let All Things Now Living,Exodus 145:,Psalm 145,fix,a psalm number labeled Exodus (Exodus has 40 chapters)
+10714,790,Lord Jesus Christ My Life My Light,Exodus 98:9,Psalm 98:9,fix,a psalm number labeled Exodus (Exodus has 40 chapters)
+11477,876,"Magnificent, Marvelous, Matchless Love",Various,,remove,not a Scripture reference
+11483,890,"My Course is Run, Praise God, My Course is Run",Tim. 4:7,2 Timothy 4:7,fix,"""I have finished the course"" is 2 Timothy 4:7"
+4095,935,Now Calm Your Heart,2 Thessalonians 4:13-18,1 Thessalonians 4:13-18,fix,2 Thessalonians has 3 chapters; the passage on those who have fallen asleep is 1 Thessalonians 4:13-18
+11038,962,"O Bless the Lord, My Soul",Smd 22:20,,remove,not a Scripture reference that exists
+11514,982,"O Christ, Who Shared Our Mortal Life",Healing scriptures,,remove,not a Scripture reference
+11522,1003,"O God Most High, Your Saints Below","2 Cor.7:14; Psalm 33:12, 144:15",2 Corinthians 7:14 | Psalm 33:12 | Psalm 144:15,fix,"three references in one entry, split"
+11013,1005,O God of Every Nation,James 9:12–16,,remove,not a Scripture reference that exists
+11527,1026,O Happy Home Where Thou art Loved Most Dearly,18:19,,remove,not a Scripture reference
+10726,1074,"O Lord, Hear My Prayer",Exodus 102:2,Psalm 102:2,fix,a psalm number labeled Exodus (Exodus has 40 chapters)
+11544,1090,O Perfect Love All Human Thought Transcending,1:17,,remove,not a Scripture reference
+11561,1151,"Oh, Blest the House",Joshuaua 24:15b,Joshua 24:15b,fix,typo
+11578,1191,"Our Father, By Whose Name",Joshuaua 24:15,Joshua 24:15,fix,typo
+10730,1205,Praise and Thanksgiving,Exodus 104:,Psalm 104,fix,a psalm number labeled Exodus (Exodus has 40 chapters)
+10738,1229,"Precious Lord, Take My Hand",Exodus 139:10,Psalm 139:10,fix,a psalm number labeled Exodus (Exodus has 40 chapters)
+11034,1237,Rejoice Rejoice Ye Christians,Smd 22:20,,remove,not a Scripture reference that exists
+10721,1238,Rejoice the Lord is King,Exodus 98:9,Psalm 98:9,fix,a psalm number labeled Exodus (Exodus has 40 chapters)
+10720,1264,"Saints of God, the Dawn is Brightening",Exodus 98:9,Psalm 98:9,fix,a psalm number labeled Exodus (Exodus has 40 chapters)
+10987,1264,"Saints of God, the Dawn is Brightening",Colossians 5:5,,remove,not a Scripture reference that exists
+10722,1294,Sing a New Song to the Lord,Exodus 98:9,Psalm 98:9,fix,a psalm number labeled Exodus (Exodus has 40 chapters)
+10717,1366,The Church of Christ in Every Age,Exodus 98:9,Psalm 98:9,fix,a psalm number labeled Exodus (Exodus has 40 chapters)
+11040,1395,The Lord is My Light,Smd 22:20,,remove,not a Scripture reference that exists
+11041,1395,The Lord is My Light,Smd 1:68–79,,remove,not a Scripture reference that exists
+6700,1538,We All Believe in One True God Father,Apostles' Creed,,remove,not a Scripture reference
+11715,1538,We All Believe in One True God Father,Apostle's Creed; Heb. 1:1-8,Hebrews 1:1-8,fix,a creed is not a Scripture reference; the verse is kept
+11714,1539,We All Believe in One True God Maker,Nicene Creed; Isaiah 43:1-7,Isaiah 43:1-7,fix,a creed is not a Scripture reference; the verse is kept
+11716,1539,We All Believe in One True God Maker,Nicene Creed,,remove,not a Scripture reference
+10718,1560,We Praise You Lord for Jesus Christ,Exodus 98:9,Psalm 98:9,fix,a psalm number labeled Exodus (Exodus has 40 chapters)
+10731,1560,We Praise You Lord for Jesus Christ,Exodus 104:24,Psalm 104:24,fix,a psalm number labeled Exodus (Exodus has 40 chapters)
+10736,1560,We Praise You Lord for Jesus Christ,Exodus 128:,Psalm 128,fix,a psalm number labeled Exodus (Exodus has 40 chapters)
+11011,1612,Where Charity and Love Prevail,James 9:12–16,,remove,not a Scripture reference that exists
+10727,1678,Bless the Lord My Soul,Exodus 103:,Psalm 103,fix,a psalm number labeled Exodus (Exodus has 40 chapters)
+10709,1681,Wait for the Lord,Exodus 98:9,Psalm 98:9,fix,a psalm number labeled Exodus (Exodus has 40 chapters)
+10786,1718,Deep Within,Hosea 21:,,remove,not a Scripture reference that exists
+11009,1720,Now We Remain,James 9:12–16,,remove,not a Scripture reference that exists
+10737,1724,You Are Near,Exodus 139:,Psalm 139,fix,a psalm number labeled Exodus (Exodus has 40 chapters)
+10724,1808,All People That on Earth Do Dwell,Exodus 100:,Psalm 100,fix,a psalm number labeled Exodus (Exodus has 40 chapters)
+10744,1808,All People That on Earth Do Dwell,Exodus 148:,Psalm 148,fix,a psalm number labeled Exodus (Exodus has 40 chapters)
+10747,1808,All People That on Earth Do Dwell,Exodus 150:,Psalm 150,fix,a psalm number labeled Exodus (Exodus has 40 chapters)
+11014,1815,What Wondrous Love Is This,James 9:12–16,,remove,not a Scripture reference that exists
+10742,1818,Sing Praise to God Who Reigns Above,Exodus 146:,Psalm 146,fix,a psalm number labeled Exodus (Exodus has 40 chapters)
+11033,1822,Phos Hilaron,World 22:20,,remove,not a Scripture reference that exists
+10713,1833,Crown Him with Many Crowns,Exodus 98:9,Psalm 98:9,fix,a psalm number labeled Exodus (Exodus has 40 chapters)
+10719,1842,"O God, Our Help in Ages Past",Exodus 98:9,Psalm 98:9,fix,a psalm number labeled Exodus (Exodus has 40 chapters)
+10988,1844,How Great Thou Art,Colossians 5:5,,remove,not a Scripture reference that exists
+10725,1853,"Praise to the Lord, the Almighty",Exodus 100:,Psalm 100,fix,a psalm number labeled Exodus (Exodus has 40 chapters)
+10728,1853,"Praise to the Lord, the Almighty",Exodus 103:,Psalm 103,fix,a psalm number labeled Exodus (Exodus has 40 chapters)
+10748,1853,"Praise to the Lord, the Almighty",Exodus 150:,Psalm 150,fix,a psalm number labeled Exodus (Exodus has 40 chapters)
+10732,1854,All Creatures of Our God and King,Exodus 105:,Psalm 105,fix,a psalm number labeled Exodus (Exodus has 40 chapters)
+10743,1854,All Creatures of Our God and King,Exodus 148:,Psalm 148,fix,a psalm number labeled Exodus (Exodus has 40 chapters)
+11195,1866,Children of the Heavenly Father,Rom.ans 8:14-17,Romans 8:14-17,fix,typo
+10711,1877,A Mighty Fortress Is Our God,Exodus 98:9,Psalm 98:9,fix,a psalm number labeled Exodus (Exodus has 40 chapters)
+11008,1877,A Mighty Fortress Is Our God,James 6:12,,remove,not a Scripture reference that exists
+11505,1881,Now Thank We All Our God,Eccl. 50:22-24,Sirach 50:22-24,fix,"Ecclesiasticus (Sirach) 50, not Ecclesiastes, which has 12 chapters"
+11039,1888,Out of the Depths I Cry to You,Smd 22:20,,remove,not a Scripture reference that exists
+10707,1901,Taste and See,Exodus 98:9,Psalm 98:9,fix,a psalm number labeled Exodus (Exodus has 40 chapters)
+8624,1941,A Lamb Goes Uncomplaining Forth,Is 53:1-12,Isaiah 53:1-12,fix,abbreviation
+10708,1947,"All who hunger, gather gladly",Exodus 98:9,Psalm 98:9,fix,a psalm number labeled Exodus (Exodus has 40 chapters)
+10739,1950,Amazing Grace,Exodus 142:5,Psalm 142:5,fix,a psalm number labeled Exodus (Exodus has 40 chapters)
+8634,1991,"Come, Thou Long-Expected Jesus",Is 9:6,Isaiah 9:6,fix,abbreviation
+11036,2045,I will bless the Lord at all times,Smd 22:20,,remove,not a Scripture reference that exists
+8652,2081,"Lo, How a Rose e're Blooming",Is 11:1-2,Isaiah 11:1-2,fix,abbreviation
+10785,2098,Mine eyes have seen the glory of the coming of the Lord,Hosea 21:,,remove,not a Scripture reference that exists
+10729,2154,"Praise, My Soul, the King of Heaven",Exodus 103:,Psalm 103,fix,a psalm number labeled Exodus (Exodus has 40 chapters)
+10691,2240,When in our music God is glorified,Ruth 16:,,remove,not a Scripture reference that exists
+10749,2240,When in our music God is glorified,Exodus 150:,Psalm 150,fix,a psalm number labeled Exodus (Exodus has 40 chapters)
+10734,2263,Love Divine All Loves Excelling,Exodus 106:4,Psalm 106:4,fix,a psalm number labeled Exodus (Exodus has 40 chapters)
+11012,2263,Love Divine All Loves Excelling,James 9:12–16,,remove,not a Scripture reference that exists
+10716,2268,To Jesus Christ Our Sovereign King,Exodus 98:9,Psalm 98:9,fix,a psalm number labeled Exodus (Exodus has 40 chapters)
+10741,2268,To Jesus Christ Our Sovereign King,Exodus 145:,Psalm 145,fix,a psalm number labeled Exodus (Exodus has 40 chapters)

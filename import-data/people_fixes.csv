@@ -1,0 +1,62 @@
+﻿action,name,birth_year,death_year,old_birth_year,old_death_year,source
+add,Adam Reusner,1496,,,,"Julian, Dictionary of Hymnology (1907), p. 955 (as Adam Reissner; d. about 1575, so the death year is left blank)"
+add,Adam of St. Victor,,,,,TLH credit line; dates not found
+add,Aemilie Juliane of Schwarzburg-Rudolstadt,1637,1706,,,author profiles (person_profiles.jsonl)
+add,Anders C. Arrebo,1587,1637,,,Wikipedia (Anders Arrebo); Runeberg author index
+add,Anna Hoppe,1889,1941,,,background notes
+add,Bénédict Pictet,1655,1724,,,Archives de la famille Pictet (biography); Wikipedia
+add,Caspar Friedrich Nachtenhöfer,1624,1685,,,"Julian, Dictionary of Hymnology (1907), p. 784"
+add,Caspar J. Boye,1791,1853,,,"Hymnary.org (Danish Wikipedia, LC authority); Aaberg, Hymns and Hymnwriters of Denmark (birth 1791; its text gives death 1851, its credit line 1853)"
+add,Caspar Ziegler,1621,1690,,,"Julian, Dictionary of Hymnology (1907), p. 702"
+add,Christian Ludwig Scheidt,1709,1761,,,background notes
+add,Christoph Fischer,1520,1597,,,"Julian, Dictionary of Hymnology (1907), p. 1225 (as Christoph Vischer)"
+add,Eberhard L. Fischer,1695,1773,,,Hymnary.org person record (no source cited there)
+add,Frank B. St. John,,,,,TLH credit line; dates not found
+add,Friedrich Christian Heyder,1677,1754,,,background notes
+add,Georg Michael Pfefferkorn,1645,1732,,,"Julian, Dictionary of Hymnology (1907), p. 892"
+add,Georg Nigidius,1525,,,,"Bach Cantatas Website and Max-Reger-Institut (as Georg Niege, b. 1525); death given as 1588 or 1589, so left blank"
+add,Hans Adolph Brorson,1694,1764,,,background notes
+add,Hans Christensen Sthen,1540,1610,,,background notes
+add,Haquin Spegel,1645,1714,,,"Julian, Dictionary of Hymnology (1907), p. 1000; Ryden, The Story of Our Hymns (1930)"
+add,Hartmann Schenck,1634,1681,,,background notes
+add,Heinrich Albert,1604,1651,,,background notes
+add,Henry Eyster Jacobs,1844,1932,,,background notes
+add,Hermann Fick,1822,1885,,,Hymnary.org (Carl Johann Hermann Fick)
+add,Jacob Fabricius,1593,1654,,,background notes
+add,Johan Nordahl Brun,1745,1816,,,background notes
+add,Johann J. Möller,1660,1733,,,Hymnary.org person record (no source cited there)
+add,Johann Major,1564,1654,,,"Bach Cantatas Website (Johann Major, hymn-writer)"
+add,Juraj Tranovský,1592,1637,,,Wikipedia (Jiří Třanovský)
+add,Justus Falckner,1672,1723,,,"Julian, Dictionary of Hymnology (1907), p. 363 (death year as reported by his successor Knoll); Ryden (1930)"
+add,Karl F. Lochner,1634,1697,,,"Hymnary.org (Karl Friedrich Lochner, citing hymntime.com)"
+add,Leopold F. Lehr,1709,1744,,,"Julian, Dictionary of Hymnology (1907), p. 670"
+add,Mary Cornelia Gates,1842,1905,,,"Hymnary.org (citing hymntime.com); identity per Julian, New Supplement (1907)"
+add,Mary Maxwell,,,,,TLH credit line; dates not found
+add,Michal Grodzki,,,,,TLH credit line; dates not found
+add,Samuel Wesley Sr.,1662,1735,,,"Julian, Dictionary of Hymnology (1907), p. 1255 (Wesley Family)"
+add,Sébastien Besnault,,1724,,,"Julian, Dictionary of Hymnology (1907), p. 1553 (Supplement: d. 1724; birth not given)"
+add,Ulrik Vilhelm Koren,1826,1910,,,background notes
+add,William C. Bryant,1794,1878,,,"Julian, Dictionary of Hymnology (1907), p. 189; Companion to the Hymnal (1970), p. 493"
+add,William Croswell,1804,1851,,,"Julian, Dictionary of Hymnology (1907), p. 60 (American hymnody, list of Episcopal writers)"
+add,William Romanis,1824,1899,,,"Hymnary.org (citing Julian, New Supplement, 1907)"
+add,Wolfgang C. Dessler,1660,1722,,,"Julian, Dictionary of Hymnology (1907), p. 289-290"
+update,Johann Heermann,1585,1647,1585,1654,author profiles (person_profiles.jsonl)
+update,Benjamin Schmolck,1672,1737,1732,,author profiles (person_profiles.jsonl)
+update,Rabanus Maurus,780,856,776,856,author profiles (person_profiles.jsonl)
+update,Johann Mentzer,1658,1734,1623,1688,author profiles (person_profiles.jsonl)
+update,Catherine Winkworth,1827,1878,1858,1878,author profiles (person_profiles.jsonl)
+update,August Crull,1845,1923,1923,,author profiles (person_profiles.jsonl)
+update,John Mason Neale,1818,1866,1852,1866,author profiles (person_profiles.jsonl)
+update,Edward Caswall,1814,1878,1858,,author profiles (person_profiles.jsonl)
+update,Frances Elizabeth Cox,1812,1897,1864,1897,author profiles (person_profiles.jsonl)
+update,Jane Borthwick,1813,1897,1855,1897,author profiles (person_profiles.jsonl)
+update,Martin H. Franzmann,1907,1976,1969,,author profiles (person_profiles.jsonl)
+update,Richard Massie,1800,1887,1852,1887,author profiles (person_profiles.jsonl)
+update,John Chandler,1806,1876,1837,1876,author profiles (person_profiles.jsonl)
+update,Robert Grant,1785,1838,1779,1838,author profiles (person_profiles.jsonl)
+update,Ambrose of Milan,340,397,339,397,author profiles (person_profiles.jsonl)
+update,Johann Matthäus Meyfart,1590,1642,1613,1681,author profiles (person_profiles.jsonl)
+update,Philip Pusey,1799,1855,1860,,author profiles (person_profiles.jsonl)
+update,Thomas Haweis,1732,1820,1734,1820,author profiles (person_profiles.jsonl)
+update,Frederick William Foster,1760,1835,1907,,author profiles (person_profiles.jsonl)
+update,Peter Williams,1722,1796,1771,,author profiles (person_profiles.jsonl)

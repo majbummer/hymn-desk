@@ -1,0 +1,1154 @@
+﻿action,text_id,title,tlh,tlh_tune,tune_id,tune_name,current_primary,reason
+add_primary,1,"""As Surely as I Live,"" God Said",331,St. Luke,800,ST. LUKE,,no main tune; TLH tune becomes the main tune
+add_primary,3,"""Come, Follow Me,"" the Savior Spake",421,"Mach's mit mir, Gott",516,"MACHS MIT MIR, GOTT",,no main tune; TLH tune becomes the main tune
+add_primary,10,A Great and Mighty Wonder,76,A,13,A VA DE,,no main tune; TLH tune becomes the main tune
+add_primary,11,A Hymn of Glory Let Us Sing,212,Lasst uns erfreuen,475,LASST UNS ERFREUEN,LAUDA ANIMA,current main tune is in another meter; TLH tune becomes the main tune
+add_primary,12,A Lamb alone bears willingly,142,An Wasserfluessen Babylon,48,AN WASSERFLÜSSEN BABYLON,,no main tune; TLH tune becomes the main tune
+add_link,14,A Multitude Comes from the East and the West,415,Der mange skal komme,207,DER MANGE SKAL KOMME,EBENEZER,has a different main tune (may be the LSB tune); TLH tune added alongside
+add_link,16,A Rest Remaineth for the Weary,615,Wie wohl ist mir,951,WIE WOHL IST MIR,REST,has a different main tune (may be the LSB tune); TLH tune added alongside
+add_primary,18,Abide with Us Our Savior,53,"Christus, der ist mein",168,"CHRISTUS, DER IST MEIN",,no main tune; TLH tune becomes the main tune
+add_primary,19,Abide with Us the Day is Waning,194,Wer nur den lieben Gott,940,WER NUR DEN LIEBEN GOTT,EVENTIDE,current main tune is in another meter; TLH tune becomes the main tune
+add_primary,20,"Abide, O Dearest Jesus",53,"Christus, der ist mein",168,"CHRISTUS, DER IST MEIN",,no main tune; TLH tune becomes the main tune
+add_primary,21,Across the Sky the Shades of Night,110,Allein Gott in der Hoeh',39,ALLEIN GOTT IN DER HOH,,no main tune; TLH tune becomes the main tune
+ok,26,Ah Holy Jesus How Hast Thou Offended,143,Herzlebster Jesu,377,HERZLIEBSTER JESU,HERZLIEBSTER JESU,main tune matches TLH
+add_primary,28,Alas My God My Sins Are Great,317,Ach Gott und Herr,19,ACH GOTT UND HERR,,no main tune; TLH tune becomes the main tune
+add_primary,31,All Depends on Our Possessing,425,Alles ist an Gottes Segen,42,ALLES IST AN GOTTES SEGEN,,no main tune; TLH tune becomes the main tune
+add_primary,37,All Mankind Fell in Adam's Fall,369,Wenn wir in hoechsten Noeten,938,WENN WIR IN HOCHSTEN NOTEN,,no main tune; TLH tune becomes the main tune
+add_primary,38,All Men Living Are But Mortal,601,Alle Menschen muessen sterben,38,ALLE MENSCHEN MUSSEN STERBEN,,no main tune; TLH tune becomes the main tune
+add_primary,39,All My Heart Sings and Rejoices,77,Froehlich soll mein Herze,295,FROHLICH SOLL MEIN HERZE,,no main tune; TLH tune becomes the main tune
+add_primary,40,All My Heart This Night Rejoices,77,Froehlich soll mein Herze,295,FROHLICH SOLL MEIN HERZE,,no main tune; TLH tune becomes the main tune
+add_primary,42,All Praise to God Who Reigns Above,19,"Lobet den Herrn, ihr",501,"LOBET DEN HERRN, IHR",LOBE DEN HERREN,current main tune is in another meter; TLH tune becomes the main tune
+add_primary,43,All Praise to Thee Eternal God,80,"Gelobet seist du, Jesu",307,"GELOBET SEIST DU, JESU",,no main tune; TLH tune becomes the main tune
+add_primary,44,All Praise to Thee My God This Night,558,Tallis' Canon,829,TALLIS' CANON,,no main tune; TLH tune becomes the main tune
+add_primary,46,All Praise to You Eternal Lord,80,"Gelobet seist du, Jesu",307,"GELOBET SEIST DU, JESU",,no main tune; TLH tune becomes the main tune
+add_primary,48,All that I Was My Sin My Guilt,378,St. Bernard,779,ST. BERNARD,,no main tune; TLH tune becomes the main tune
+add_link,50,All Who Believe and Are Baptized,301,Es ist das Heil,260,ES IST DAS HEIL,LIEBSTER JESU,has a different main tune (may be the LSB tune); TLH tune added alongside
+add_primary,53,All Ye Who on the Earth do Dwell,581,Nun danket all',599,NUN DANKET ALL,OLD HUNDREDTH,current main tune is in another meter; TLH tune becomes the main tune
+add_primary,54,All Ye Who on This Earth do Dwell,581,Nun danket all',599,NUN DANKET ALL,OLD HUNDREDTH,current main tune is in another meter; TLH tune becomes the main tune
+add_link,58,Alleluia Let Praises Ring,23,Wie schoen leuchtet,949,WIE SCHÖN LEUCHTET,ALLELUIA,has a different main tune (may be the LSB tune); TLH tune added alongside
+add_primary,65,Allelujah Let Praises Ring,23,Wie schoen leuchtet,949,WIE SCHÖN LEUCHTET,LAUDA ANIMA,current main tune is in another meter; TLH tune becomes the main tune
+add_primary,66,Almighty Father Heaven and Earth,438,O heilige Dreifaltigkeit,626,O HEILIGE DREIFALTIGKEIT,,no main tune; TLH tune becomes the main tune
+add_primary,68,"Almighty Father, Bless the Word",52,Old Hundredth,655,OLD HUNDREDTH,,no main tune; TLH tune becomes the main tune
+add_link,69,Almighty God Thy Word is Cast,49,Dundee,234,DUNDEE,SCHUMANN,has a different main tune (may be the LSB tune); TLH tune added alongside
+add_link,70,"Almighty God, Your Word is Cast",49,Dundee,234,DUNDEE,SCHUMANN,has a different main tune (may be the LSB tune); TLH tune added alongside
+add_primary,71,Almighty Lord before Thy Throne,579,Burford,130,BURFORD,,no main tune; TLH tune becomes the main tune
+add_primary,72,Am I a Soldier of the Cross,445,Winchester Old,953,WINCHESTER OLD,,no main tune; TLH tune becomes the main tune
+add_primary,74,An Awefull Mystery Is Here,304,St. Crispin,786,ST. CRISPIN,HAMBURG,current main tune is in another meter; TLH tune becomes the main tune
+add_link,76,And will the Judge Descend,610,Southwell,770,SOUTHWELL,ERFURT,has a different main tune (may be the LSB tune); TLH tune added alongside
+add_link,77,"And Wilt Thou Pardon, Lord",322,St. Bride,780,ST. BRIDE,WOODWORTH,has a different main tune (may be the LSB tune); TLH tune added alongside
+add_primary,78,Approach My Soul the Mercy-Seat,456,Spohr,775,SPOHR,,no main tune; TLH tune becomes the main tune
+add_primary,82,Arise O God and Shine,642,Darwall's 148th,195,DARWALL'S 148TH,,no main tune; TLH tune becomes the main tune
+add_primary,83,Arise Sons of the Kingdom,69,Aus meines Herzens Grunde,71,AUS MEINES HERZENS GRUNDE,WACHET AUF,current main tune is in another meter; TLH tune becomes the main tune
+add_link,86,"Arm These Thy Soldiers, Mighty Lord",332,"Erhslt uns, Herr",256,"ERHALT UNS, HERR",GOTT SEI DANK,has a different main tune (may be the LSB tune); TLH tune added alongside (matched by close spelling)
+add_primary,88,Around the Throne of God a Band,256,Winchester New,952,WINCHESTER NEW,,no main tune; TLH tune becomes the main tune
+ok,90,Art Thou Weary Art Thou Troubled,513,Stephanos,813,STEPHANOS,STEPHANOS,main tune matches TLH
+add_link,95,As Pants the Hart for Cooling Streams,525,Spohr,775,SPOHR,MARTYRDOM,has a different main tune (may be the LSB tune); TLH tune added alongside
+add_primary,98,"As Surely as I Live, God Said",331,St. Luke,800,ST. LUKE,,no main tune; TLH tune becomes the main tune
+set_primary,101,As with Gladness Men of Old,127,Dix,223,DIX,DIX,current main tune is in another meter; TLH tune becomes the main tune
+add_primary,102,Asleep in Jesus Blessed Sleep,587,Rest,704,REST,,no main tune; TLH tune becomes the main tune
+ok,103,At Even when the Sun did Set,557,Angelus,53,ANGELUS,ANGELUS,main tune matches TLH
+add_link,109,Awake My Soul to Joyful Lays,340,O heilige Dreifaltigkeit,626,O HEILIGE DREIFALTIGKEIT,SALZBURG,has a different main tune (may be the LSB tune); TLH tune added alongside
+add_primary,110,Awake O Spirit of the Watchmen,494,All Ehr' und Lob,32,ALL EHR UND LOB,WACHET AUF,current main tune is in another meter; TLH tune becomes the main tune
+add_link,111,Awake O Spirit Who Inspired,494,All Ehr' und Lob,32,ALL EHR UND LOB,FOREST GREEN,has a different main tune (may be the LSB tune); TLH tune added alongside
+add_primary,112,Awake thou spirit of the watchmen,494,All Ehr' und Lob,32,ALL EHR UND LOB,WACHET AUF,current main tune is in another meter; TLH tune becomes the main tune
+add_primary,113,Awake Thou Spirit Who Didst Fire,494,All Ehr' und Lob,32,ALL EHR UND LOB,,no main tune; TLH tune becomes the main tune
+add_primary,114,"Awake, My Heart, with Gladness",192,"Auf, auf, mein Herz",68,"AUF, AUF, MEIN HERZ",FROHLICH SOLL MEIN HERZE SPRINGEN,current main tune is in another meter; TLH tune becomes the main tune
+add_link,120,Baptized into Thy Name Most Holy,298,O dass ich tausend,613,O DASS ICH TAUSEND,LIEBSTER JESU,has a different main tune (may be the LSB tune); TLH tune added alongside
+add_primary,121,Baptized into Your Name Most Holy,298,O dass ich tausend,613,O DASS ICH TAUSEND,,no main tune; TLH tune becomes the main tune
+set_primary,125,"Be Still, My Soul",651,Finlandia,282,FINLANDIA,FINLANDIA,current main tune is in another meter; TLH tune becomes the main tune
+set_primary,129,Before Jehovah's Awefull Throne,13,Old Hundredth,655,OLD HUNDREDTH,OLD HUNDREDTH,current main tune is in another meter; TLH tune becomes the main tune
+set_primary,130,Before Jehovah's Awesome Throne,13,Old Hundredth,655,OLD HUNDREDTH,OLD HUNDREDTH,current main tune is in another meter; TLH tune becomes the main tune
+add_primary,132,Before the Lord We Bow,575,Darwall's 148th,195,DARWALL'S 148TH,CANONBURY,current main tune is in another meter; TLH tune becomes the main tune
+add_primary,134,Before Thee God Who Knowest All,318,Vater unser,895,VATER UNSER,,no main tune; TLH tune becomes the main tune
+add_primary,136,Before You God the Judge of All,318,Vater unser,895,VATER UNSER,,no main tune; TLH tune becomes the main tune
+add_link,139,"Before You, Lord, We Bow",575,Darwall's 148th,195,DARWALL'S 148TH,LLANGLOFFAN,has a different main tune (may be the LSB tune); TLH tune added alongside
+add_primary,140,Behold a Branch is Growing,645,Es ist ein' Ros',261,ES IST EIN ROS,,no main tune; TLH tune becomes the main tune
+add_link,141,Behold a Host Like Mountains Bright,656,Great White Host,335,GREAT WHITE HOST,WIE SCHÖN LEUCHTET,has a different main tune (may be the LSB tune); TLH tune added alongside
+add_primary,142,"Behold a Host, Arrayed in White",656,Great White Host,335,GREAT WHITE HOST,,no main tune; TLH tune becomes the main tune
+add_primary,143,Behold a Stranger at the Door,650,Hamburg,345,HAMBURG,,no main tune; TLH tune becomes the main tune
+add_link,144,Behold the Lamb of God!,165,Ecce Agnus,241,ECCE AGNUS,AGNUS DEI,has a different main tune (may be the LSB tune); TLH tune added alongside
+add_primary,145,Behold the Savior of Mankind,176,Windsor,955,WINDSOR,,no main tune; TLH tune becomes the main tune
+add_primary,146,Behold the Sure Foundation-Stone,460,St. Anne,778,ST. ANNE,,no main tune; TLH tune becomes the main tune
+add_primary,147,Beloved It Is Well!,519,Cambridge,136,CAMBRIDGE,,no main tune; TLH tune becomes the main tune
+add_link,151,Bless Our Loved Ones Holy Father,643,Stephanos,813,STEPHANOS,OMNI DIE,has a different main tune (may be the LSB tune); TLH tune added alongside
+add_primary,152,Blessed Are the Saints of God,391,Voller Wunder,907,VOLLER WUNDER,,no main tune; TLH tune becomes the main tune
+add_primary,153,Blessed Are the Sons of God,391,Voller Wunder,907,VOLLER WUNDER,,no main tune; TLH tune becomes the main tune
+review,155,"Blessed Are They, Forever Blest",392,"O Jesu Christ, mein's",,,,no tune by this name in the tunes table
+review,157,"Blessed Is The Man, Forever Blest",392,"O Jesu Christ, mein's",,,GOTT DES HIMMELS,no tune by this name in the tunes table
+ok,158,Blessed Jesus at Thy Word,16,Liebster Jesu,488,LIEBSTER JESU,LIEBSTER JESU,main tune matches TLH
+ok,159,"Blessed Jesus, at Your Word",16,Liebster Jesu,488,LIEBSTER JESU,LIEBSTER JESU,main tune matches TLH
+add_primary,160,"Blessed Savior, Who hast Taught Me",333,O du Liebe,619,O DU LIEBE,,no main tune; TLH tune becomes the main tune
+ok,163,Blest Be the Tie that Binds,464,Boylston,114,BOYLSTON,BOYLSTON,main tune matches TLH
+review,164,Blest Is the Man Forever Blest,392,"O Jesu Christ, mein's",,,WINCHESTER OLD,no tune by this name in the tunes table
+add_primary,171,Brief Life Is Here Our Portion,448,Ewing,271,EWING,,no main tune; TLH tune becomes the main tune
+ok,173,Brightest and Best of the Sons of the Morning,128,Morning Star,566,MORNING STAR,MORNING STAR,main tune matches TLH
+ok,174,Brightest and Best of the Stars of the Morning,128,Morning Star,566,MORNING STAR,MORNING STAR,main tune matches TLH
+add_primary,176,Built on the Rock,467,Kirken den er et,10,KIRKEN DEN ER ET GAMMELT HUS,,no main tune; TLH tune becomes the main tune
+add_link,181,By Grace I'm Saved,373,O dass ich tausend,613,O DASS ICH TAUSEND,GOTT SEI DANK,has a different main tune (may be the LSB tune); TLH tune added alongside
+add_primary,183,Chief of Sinners Though I Be,342,Gethsemane,309,GETHSEMANE,,no main tune; TLH tune becomes the main tune
+set_primary,193,Christ is Made the Sure Foundation,466,Regent Square,696,REGENT SQUARE,,no main tune; TLH tune becomes the main tune
+add_primary,194,Christ Is Our Cornerstone,465,Darwrall's 148th,195,DARWALL'S 148TH,,no main tune; TLH tune becomes the main tune (matched by close spelling)
+add_link,205,Christ the Lord is Risen Again,190,Christus ist erstanden,167,CHRISTUS IST ERSTANDEN,CHRIST IST ERSTANDEN,has a different main tune (may be the LSB tune); TLH tune added alongside
+add_link,206,Christ the Lord is Risen Today; Alleluia,191,Llanfair,495,LLANFAIR,EASTER HYMN,has a different main tune (may be the LSB tune); TLH tune added alongside
+add_primary,209,Christ Thou Art the Sure Foundation,466,Regent Square,696,REGENT SQUARE,WESTMINSTER ABBEY,current main tune is in another meter; TLH tune becomes the main tune
+add_primary,212,"Christ, the Life of All the Living",151,"Jesu, meines Lebens Leben",429,"JESU, MEINES LEBENS LEBEN",,no main tune; TLH tune becomes the main tune
+add_primary,218,Christians Awake Salute the Happy Morn,84,Yorkshire,977,YORKSHIRE,,no main tune; TLH tune becomes the main tune
+add_primary,219,Christians Come in Sweetest Measures,282,Alles ist an Gottes Segen,42,ALLES IST AN GOTTES SEGEN,,no main tune; TLH tune becomes the main tune
+add_link,220,Christians Sing Out with Exultation,100,Navarre,576,NAVARRE,GELOBET SEIST DU,has a different main tune (may be the LSB tune); TLH tune added alongside
+add_primary,226,Come Follow Me Said Christ the Lord,421,"Mach's mit mir, Gott",516,"MACHS MIT MIR, GOTT",,no main tune; TLH tune becomes the main tune
+add_primary,227,Come Follow Me the Savior Spake,421,"Mach's mit mir, Gott",516,"MACHS MIT MIR, GOTT",,no main tune; TLH tune becomes the main tune
+add_link,229,Come Holy Ghost in Love,227,Italian hymn,414,ITALIAN HYMN,MENDON,has a different main tune (may be the LSB tune); TLH tune added alongside
+add_primary,231,Come Holy Spirit Come,225,_Boylston_,114,BOYLSTON,,no main tune; TLH tune becomes the main tune
+add_primary,232,Come Jesus from the Sapphire Throne,634,Wareham,921,WAREHAM,,no main tune; TLH tune becomes the main tune
+add_primary,234,Come My Soul Thy Suit Prepare,459,Vienna,904,VIENNA,,no main tune; TLH tune becomes the main tune
+add_link,235,Come My Soul with All Thy Care,459,Vienna,904,VIENNA,GOTT DES HIMMELS,has a different main tune (may be the LSB tune); TLH tune added alongside
+set_primary,237,Come Now Almighty King,239,Italian Hymn,414,ITALIAN HYMN,ITALIAN HYMN,current main tune is in another meter; TLH tune becomes the main tune
+set_primary,238,Come O Almighty King,239,Italian Hymn,414,ITALIAN HYMN,ITALIAN HYMN,current main tune is in another meter; TLH tune becomes the main tune
+add_primary,239,Come O Come Life-Giving Spirit,226,"Komm, o komm, du Geist",455,"KOMM, O KOMM, DU GEIST",,no main tune; TLH tune becomes the main tune
+add_link,240,Come O Come Thou Quickening Spirit,226,"Komm, o komm, du Geist",455,"KOMM, O KOMM, DU GEIST",LIEBSTER JESU,has a different main tune (may be the LSB tune); TLH tune added alongside
+add_primary,242,Come O Precious Ransom Come,55,Meinen Jesum lass' ich nicht,535,MEINEN JESUM LASS ICH NICHT,,no main tune; TLH tune becomes the main tune
+add_primary,243,Come Oh Come Life Giving Spirit,226,"Komm, o komm, du Geist",455,"KOMM, O KOMM, DU GEIST",,no main tune; TLH tune becomes the main tune
+add_primary,244,Come Oh Come O Quickening Spirit,226,"Komm, o komm, du Geist",455,"KOMM, O KOMM, DU GEIST",,no main tune; TLH tune becomes the main tune
+add_primary,245,Come Oh Come Thou Quickening Spirit,226,"Komm, o komm, du Geist",455,"KOMM, O KOMM, DU GEIST",,no main tune; TLH tune becomes the main tune
+add_primary,246,"Come Rejoicing, Praises Voicing",82,Gladness,312,GLADNESS,,no main tune; TLH tune becomes the main tune
+add_link,248,Come to Calvary's Holy Mountain,149,Consolation,178,CONSOLATION,CALVARY,has a different main tune (may be the LSB tune); TLH tune added alongside
+add_primary,249,"Come unto Me, Ye Weary",276,Anthes,55,ANTHES,,no main tune; TLH tune becomes the main tune
+add_link,251,Come Ye Disconsolate,531,Alma Redemptoris mater,43,ALMA REDEMPTORIA MATER,CONSOLATOR,has a different main tune (may be the LSB tune); TLH tune added alongside (matched by close spelling)
+add_link,252,Come Ye Faithful Raise the Strain,204,Schwing dich auf,738,SEHWING DICH AUF,GAUDEAMUS PARITER,has a different main tune (may be the LSB tune); TLH tune added alongside (matched by close spelling)
+add_link,253,Come You Thankful People Come,574,St. George,792,ST. GEORGE,ST. GEORGE'S WINDSOR,has a different main tune (may be the LSB tune); TLH tune added alongside
+add_link,256,"Come, Holy Ghost, Creator Blest",233,"Komm, Gott Schoepfer",452,"KOMM, GOTT SCHÖPFER",VENI CREATOR SPIRITUS,has a different main tune (may be the LSB tune); TLH tune added alongside
+add_primary,259,"Come, Let Us Join Our Cheerful Songs",344,Nun danket all',599,NUN DANKET ALL,,no main tune; TLH tune becomes the main tune
+add_link,261,"Come, My Soul, with Every Care",459,Vienna,904,VIENNA,BELMONT,has a different main tune (may be the LSB tune); TLH tune added alongside
+ok,263,"Come, Thou Almighty King",239,Italian Hymn,414,ITALIAN HYMN,ITALIAN HYMN,main tune matches TLH
+add_primary,264,"Come, Thou Bright and Morning Star",539,Morgenglanz der Ewigkeit,563,MORGENGLANZ DER EWIGKEIT,,no main tune; TLH tune becomes the main tune
+add_primary,265,"Come, Thou Precious Ransom, Come",55,Meinen Jesum lass' ich nicht,535,MEINEN JESUM LASS ICH NICHT,,no main tune; TLH tune becomes the main tune
+add_primary,267,"Come, Ye Thankful People, Come",574,St. George,792,ST. GEORGE,ST. GEORGE'S WINDSOR,current main tune is in another meter; TLH tune becomes the main tune
+add_primary,268,"Come, You Faithful, Raise the Strain",204,Schwing dich auf,738,SEHWING DICH AUF,O FILII ET FILIAE,current main tune is in another meter; TLH tune becomes the main tune (matched by close spelling)
+add_primary,269,"Come, You Thankful People, Come",574,St. George,792,ST. GEORGE,ST. GEORGE'S WINDSOR,current main tune is in another meter; TLH tune becomes the main tune
+add_primary,270,"Come, Your Hearts and Voices Raising",90,Quem pastores,687,QUEM PASTORES,,no main tune; TLH tune becomes the main tune
+ok,271,Comfort Comfort All My People,61,Freu dich sehr,290,FREU DICH SEHR,FREU DICH SEHR,main tune matches TLH
+set_primary,272,Comfort Comfort Now My People,61,Freu dich sehr,290,FREU DICH SEHR,,no main tune; TLH tune becomes the main tune
+ok,274,Comfort Comfort These My People,61,Freu dich sehr,290,FREU DICH SEHR,FREU DICH SEHR,main tune matches TLH
+ok,275,Comfort Comfort Ye My People,61,Freu dich sehr,290,FREU DICH SEHR,FREU DICH SEHR,main tune matches TLH
+add_primary,276,Commit Whatever Grieves Thee,520,Herzlich tut mich,373,HERZLICH TUT MICH,,no main tune; TLH tune becomes the main tune
+add_primary,283,"Creator Spirit, by Whose Aid",236,All' Ehr' und Lob,32,ALL EHR UND LOB,,no main tune; TLH tune becomes the main tune
+ok,289,Day of Wrath Oh Day of Mourning,607,Dies irae,217,DIES IRAE,DIES IRAE,main tune matches TLH
+ok,295,Dearest Jesus At Your Word,16,Liebster Jesu,488,LIEBSTER JESU,LIEBSTER JESU,main tune matches TLH
+ok,297,"Dearest Jesus, We Are Here",300,Liebster Jesu,488,LIEBSTER JESU,LIEBSTER JESU,main tune matches TLH
+add_primary,301,Delay Not Delay Not O Sinner Draw Near,278,Maldwyn,521,MALDWYN,,no main tune; TLH tune becomes the main tune
+add_primary,302,Do Not Despair O Little Flock,263,Kommt her zu mir,457,KOMMT HER ZU MIR,,no main tune; TLH tune becomes the main tune
+add_primary,305,Draw Near and Take the Body of the Lord,307,Old 124th,652,OLD 124TH,,no main tune; TLH tune becomes the main tune
+add_primary,306,Draw Nigh and Take the Body of the Lord,307,Old 124th,652,OLD 124TH,,no main tune; TLH tune becomes the main tune
+add_link,307,Draw Us to Thee,215,Ach Gott und Herr,19,ACH GOTT UND HERR,LIEBSTER JESU,has a different main tune (may be the LSB tune); TLH tune added alongside
+add_primary,309,Draw Us to You,215,Ach Gott und Herr,19,ACH GOTT UND HERR,,no main tune; TLH tune becomes the main tune
+add_primary,310,Drawn to the Cross which You have Blest,390,Dunstan,236,DUNSTAN,,no main tune; TLH tune becomes the main tune
+add_primary,311,"Drawn to the Cross, which Thou hast Blest",390,Dunstan,236,DUNSTAN,,no main tune; TLH tune becomes the main tune
+add_link,313,Enslaved by Sin and Bound in Chains,141,Wenn wir in hoechsten Noeten,938,WENN WIR IN HOCHSTEN NOTEN,GOTT DES HIMMELS,has a different main tune (may be the LSB tune); TLH tune added alongside
+add_primary,320,Even as We Live Each Day,590,Mitten wir im Leben sind,559,MITTEN WIR IM LEBEN SIND,,no main tune; TLH tune becomes the main tune
+add_primary,321,Every Morning Mercies New,537,Voller Wunder,907,VOLLER WUNDER,,no main tune; TLH tune becomes the main tune
+add_primary,327,Farewell I Gladly Bid Thee,407,Valet will ich dir geben,891,VALET WILL ICH DIR GEBEN,,no main tune; TLH tune becomes the main tune
+add_primary,329,Father in Whom We Live,241,Dover,229,DOVER,FINLANDIA,current main tune is in another meter; TLH tune becomes the main tune
+add_primary,330,Father Let Me Dedicate,118,Glorification,315,GLORIFICATION,,no main tune; TLH tune becomes the main tune
+add_link,331,Father Most Holy,240,Herzliebster Jesu,377,HERZLIEBSTER JESU,CHRISTE SANCTORUM,has a different main tune (may be the LSB tune); TLH tune added alongside
+add_primary,332,Father of Glory to Thy Name,248,Nun danket all',599,NUN DANKET ALL,,no main tune; TLH tune becomes the main tune
+add_primary,333,Father of Heaven Whose Love Profound,242,Angelus,53,ANGELUS,,no main tune; TLH tune becomes the main tune
+add_link,334,Father of Mercies in Thy Word,284,Bedford,91,BEDFORD,BELMONT,has a different main tune (may be the LSB tune); TLH tune added alongside
+add_link,335,Father of Mercies in Your Word,284,Bedford,91,BEDFORD,MARTYRDOM,has a different main tune (may be the LSB tune); TLH tune added alongside
+add_primary,339,Father Who the Light this Day,8,Fred til Bod,288,FRED TIL BOD,,no main tune; TLH tune becomes the main tune
+add_link,345,"Feed Thy Children, God Most Holy",659,Schmuecke dich,733,SCHMÜCKE DICH,"ERHALT UNS, HERR",has a different main tune (may be the LSB tune); TLH tune added alongside
+add_link,346,Feed Your Children God Most Holy,659,Schmuecke dich,733,SCHMÜCKE DICH,GOTT IST DIE LIEBE,has a different main tune (may be the LSB tune); TLH tune added alongside
+add_primary,347,Fight the Good Fight,447,Mendon,541,MENDON,,no main tune; TLH tune becomes the main tune
+add_primary,348,Fight the Good Fight with All Thy Might,447,Mendon,541,MENDON,,no main tune; TLH tune becomes the main tune
+review,352,Fling Wide the Door Unbar the Gate,73,"Johann A. Freylinghausen, 1704",,,,"TLH tune line gives a person, not a tune"
+add_primary,353,Flung to the Heedless Winds,259,Denby,202,DENBY,,no main tune; TLH tune becomes the main tune
+add_link,355,For All Thy Saints O Lord,468,Energy,252,ENERGY,ST. MICHAEL,has a different main tune (may be the LSB tune); TLH tune added alongside
+add_link,356,For All Your Saints O Lord,468,Energy,252,ENERGY,ST. CATHERINE,has a different main tune (may be the LSB tune); TLH tune added alongside
+add_link,358,For Jerusalem You're Weeping,419,Freu dich sehr,290,FREU DICH SEHR,JERUSALEM,has a different main tune (may be the LSB tune); TLH tune added alongside
+add_primary,360,For Me to Live Is Jesus,597,"Christus, der ist mein",168,"CHRISTUS, DER IST MEIN",,no main tune; TLH tune becomes the main tune
+add_link,367,For Thee O Dear Dear Country,614,Bona patria,112,BONA PATRIA,MARYTON,has a different main tune (may be the LSB tune); TLH tune added alongside
+add_primary,368,For Thy Mercy and Thy Grace,121,Culbach,190,CULBACH,,no main tune; TLH tune becomes the main tune
+add_primary,370,Forever with the Lord,616,Schumann,735,SCHUMANN,,no main tune; TLH tune becomes the main tune
+add_primary,376,Founded on Thee Our Only Lord,637,Mendon,541,MENDON,KIRKEN DEN ER ET GAMMELT HUS,current main tune is in another meter; TLH tune becomes the main tune
+ok,377,From All that Dwell Below the Skies,15,Lasst uns erfreuen,475,LASST UNS ERFREUEN,LASST UNS ERFREUEN,main tune matches TLH
+add_link,379,From Calvary's Cross I Heard Christ Say,177,Da Jesus an des Kreuzes,192,DA JESUS AN DES KREUZES,CALVARY,has a different main tune (may be the LSB tune); TLH tune added alongside
+ok,380,From Depths of Woe I Cry to Thee,329,Aus tiefer Not,72,AUS TIEFER NOT,AUS TIEFER NOT,main tune matches TLH
+ok,381,From Depths of Woe I Cry to You,329,Aus tiefer Not,72,AUS TIEFER NOT,AUS TIEFER NOT,main tune matches TLH
+add_primary,384,From Eternity O God,411,Liebster Jesu,488,LIEBSTER JESU,,no main tune; TLH tune becomes the main tune
+add_primary,385,From God can Nothing Move Me,393,Von Gott will ich nicht lassen,909,VON GOTT WILL ICH NICHT LASSEN,,no main tune; TLH tune becomes the main tune
+add_primary,386,From God Shall Naught Divide Me,393,Von Gott will ich nicht lassen,909,VON GOTT WILL ICH NICHT LASSEN,,no main tune; TLH tune becomes the main tune
+add_primary,388,From Greenland's Icy Mountains,495,Missionary Hymn,555,MISSIONARY HYMN,,no main tune; TLH tune becomes the main tune
+add_primary,389,From Heaven Came the Angels Bright,103,Puer nobis nascitur,685,PUER NOBIS NASCITUR,,no main tune; TLH tune becomes the main tune
+add_primary,397,Glorious Things of Thee are Spoken,469,Galilean,299,GALILEAN,,no main tune; TLH tune becomes the main tune
+add_primary,398,Glory Be to God in Heaven,237,Allein Gott in der Hoeh',39,ALLEIN GOTT IN DER HOH,,no main tune; TLH tune becomes the main tune
+add_primary,399,Glory Be to God the Father,244,Worcester,974,WORCESTER,,no main tune; TLH tune becomes the main tune
+add_primary,400,Glory Be to Jesus,158,Wem in Leidenstagen,936,WEM IN LEIDENSTAGEN,HYFRYDOL,current main tune is in another meter; TLH tune becomes the main tune
+set_primary,405,Go to Dark Gethsemane,159,Gethsemane,309,GETHSEMANE,,no main tune; TLH tune becomes the main tune
+ok,407,God Bless Our Native Land,577,America,45,AMERICA,AMERICA,main tune matches TLH
+add_primary,408,God Brought Me to this Time and Place,33,Allein Gott in der Hoeh',39,ALLEIN GOTT IN DER HOH,,no main tune; TLH tune becomes the main tune
+add_primary,410,God Himself is Present,4,Wunderbarer Koenig,975,WUNDERBARER KONIG,,no main tune; TLH tune becomes the main tune
+add_primary,412,God Lord of Sabaoth Thou Who Ordainest,582,Liebster Immanuel,487,LIEBSTER IMMANUEL,,no main tune; TLH tune becomes the main tune
+add_primary,413,God Loved the World So that He Gave,245,St. Crispin,786,ST. CRISPIN,,no main tune; TLH tune becomes the main tune
+ok,415,God Moves in a Mysterious Way,514,Dundee,234,DUNDEE,DUNDEE,main tune matches TLH
+add_primary,418,God of Mercy God of Grace,20,Ratisbon,691,RATISBON,,no main tune; TLH tune becomes the main tune
+add_primary,419,God of My Life to Thee I Call,534,Wenn wir in hoechsten Noeten,938,WENN WIR IN HOCHSTEN NOTEN,,no main tune; TLH tune becomes the main tune
+add_primary,422,"God of the Prophets, Bless the Prophets' Sons",483,Old 124th,652,OLD 124TH,,no main tune; TLH tune becomes the main tune
+add_primary,425,God the Father Be Our Stay,247,Gott der Vater wohn',324,GOTT DER VATER WOHN UNS BEI,,no main tune; TLH tune becomes the main tune
+add_link,430,God Who Madest Earth and Heaven,549,Gott des Himmels,325,GOTT DES HIMMELS,BOURBON,has a different main tune (may be the LSB tune); TLH tune added alongside
+add_primary,434,"God, Who Made the Earth and Heaven",549,Gott des Himmels,325,GOTT DES HIMMELS,,no main tune; TLH tune becomes the main tune
+set_primary,435,"God, Whose Almighty Word",508,Italian Hymn,414,ITALIAN HYMN,,no main tune; TLH tune becomes the main tune
+add_primary,438,God's Own Son Most Holy,74,Gottes Sohn is kommen,330,GOTTES SOHN IST KOMMEN,,no main tune; TLH tune becomes the main tune (matched by close spelling)
+add_primary,439,God's Word Is Our Great Heritage,283,Reuter,708,REUTER,,no main tune; TLH tune becomes the main tune
+add_primary,440,Good Christian Friends Rejoice,92,In dulci iubilo,402,IN DULCI IUBILO,IN DULCI JUBILO,current main tune is in another meter; TLH tune becomes the main tune
+add_primary,442,Grace Has a Thrilling Sound,374,Energy,252,ENERGY,,no main tune; TLH tune becomes the main tune
+add_primary,443,Grace 'Tis a Charming Sound,374,Energy,252,ENERGY,,no main tune; TLH tune becomes the main tune
+add_link,446,Gracious Savior Gentle Shepherd,627,"Sieh, hier bin ich",750,"SIEH, HIER BIN ICH",STEPHANOS,has a different main tune (may be the LSB tune); TLH tune added alongside
+add_primary,448,Grant Holy Ghost that We Behold,293,Es ist gewisslich,265,ES IST GEWISSLICH,,no main tune; TLH tune becomes the main tune
+add_primary,449,Grant Lord Jesus that My Healing,144,Der am Kreuz,205,DER AM KREUZ,,no main tune; TLH tune becomes the main tune
+add_primary,454,Great God We Sing That Mighty Hand,119,Mendon,541,MENDON,HANOVER,current main tune is in another meter; TLH tune becomes the main tune
+add_link,455,Great God What do I See and Hear?,604,Es ist gewisslich,265,ES IST GEWISSLICH,LIEBSTER JESU,has a different main tune (may be the LSB tune); TLH tune added alongside
+add_primary,456,Great Is the Lord Our God,636,Schumann,735,SCHUMANN,,no main tune; TLH tune becomes the main tune
+add_primary,457,Great King of Nations Hear Our Prayer,583,Old 137th,654,OLD 137TH,,no main tune; TLH tune becomes the main tune
+add_primary,460,Guide Me Ever Great Redeemer,54,Guide Me,339,GUIDE ME,CWM RHONDDA,current main tune is in another meter; TLH tune becomes the main tune
+add_primary,461,Guide Me O Thou Great Jehovah,54,Guide Me,339,GUIDE ME,CWM RHONDDA,current main tune is in another meter; TLH tune becomes the main tune
+add_link,462,Hail O Once Despised Jesus,367,O Durchbrecher,621,O DURCHBRECHER,IN BABILONE,has a different main tune (may be the LSB tune); TLH tune added alongside
+add_link,463,Hail O Once Rejected Jesus,367,O Durchbrecher,621,O DURCHBRECHER,HYFRYDOL,has a different main tune (may be the LSB tune); TLH tune added alongside
+add_link,467,Hail Thou Source of Every Blessing,129,O Durchbrecher,621,O DURCHBRECHER,MIT FREUDEN ZART,has a different main tune (may be the LSB tune); TLH tune added alongside
+add_link,468,Hail to the Lord's Anointed,59,"Freut euch, ihr lieben",293,"FREUT EUCH, IHR LIEBEN",CONSOLATION,has a different main tune (may be the LSB tune); TLH tune added alongside
+add_primary,469,"Hail, O Source of Every Blessing",129,O Durchbrecher,621,O DURCHBRECHER,,no main tune; TLH tune becomes the main tune
+add_link,470,"Hail, Thou Once Despised Jesus",367,O Durchbrecher,621,O DURCHBRECHER,IN BABILONE,has a different main tune (may be the LSB tune); TLH tune added alongside
+add_primary,471,Hallelujah Jesus Lives,188,Fred til Bod,288,FRED TIL BOD,,no main tune; TLH tune becomes the main tune
+add_primary,474,Hark the Church Proclaims Her Honor,461,"Lobt den Herrn, die Morgensonne",502,"LOBT DEN HERRN, DIE MORGENSOME",,no main tune; TLH tune becomes the main tune (matched by close spelling)
+add_primary,475,Hark the Glad Sound The Savior Comes,66,Chesterfield,153,CHESTERFIELD,,no main tune; TLH tune becomes the main tune
+add_primary,476,Hark the Sound of Holy Voices,471,O Durchbrecher,621,O DURCHBRECHER,,no main tune; TLH tune becomes the main tune
+ok,477,Hark the Voice of Jesus Calling,496,Galilean,299,GALILEAN,GALILEAN,main tune matches TLH
+ok,478,Hark the Voice of Jesus Crying,496,Galilean,299,GALILEAN,GALILEAN,main tune matches TLH
+add_primary,479,Hark What Mean Those Holy Voices,83,Stuttgart,817,STUTTGART,HYFRYDOL,current main tune is in another meter; TLH tune becomes the main tune
+add_link,480,Hark! A Thrilling Voice is Sounding,60,O der alles,618,O DER ALLES,MERTON,has a different main tune (may be the LSB tune); TLH tune added alongside
+add_link,481,Hark! Ten Thousand Harps and Voices,221,Neander,577,NEANDER,HELMSLEY,has a different main tune (may be the LSB tune); TLH tune added alongside
+add_primary,483,He is Arisen! Glorious Word,189,Wie schoen leuchtet,949,WIE SCHÖN LEUCHTET,,no main tune; TLH tune becomes the main tune
+add_primary,486,He that Believes and is Baptized,301,Es ist das Heil,260,ES IST DAS HEIL,,no main tune; TLH tune becomes the main tune
+add_primary,495,Help Us O Lord Behold We Enter,120,Ich sterbe taeglich,397,ICH STERBE TAGLICH,,no main tune; TLH tune becomes the main tune
+add_primary,496,Help Us O Lord for Now We Enter,120,Ich sterbe taeglich,397,ICH STERBE TAGLICH,,no main tune; TLH tune becomes the main tune
+add_link,499,Here in Thy Name Eternal God,635,Mendon,541,MENDON,O HERRE GOTT,has a different main tune (may be the LSB tune); TLH tune added alongside
+review,500,Here is the Tenfold Sure Command,287,Dies sind die heil'gen,,,,no tune by this name in the tunes table
+add_primary,507,Holy Father in Thy Mercy,643,Stephanos,813,STEPHANOS,,no main tune; TLH tune becomes the main tune
+add_primary,508,Holy Father in Your Mercy,643,Stephanos,813,STEPHANOS,,no main tune; TLH tune becomes the main tune
+add_primary,510,Holy Ghost with Light Divine,234,Light Divine,491,LIGHT DIVINE,,no main tune; TLH tune becomes the main tune
+set_primary,511,Holy God We Praise Your Name,250,Grosser Gott,337,GROSSER GOTT,GROSSER GOTT,current main tune is in another meter; TLH tune becomes the main tune
+set_primary,512,"Holy God, We Praise Thy Name",250,Grosser Gott,337,GROSSER GOTT,GROSSER GOTT,current main tune is in another meter; TLH tune becomes the main tune
+add_primary,515,Holy Spirit God of Love,230,"Der Tag, der ist",208,"DER TAG, DER IST",,no main tune; TLH tune becomes the main tune
+add_primary,516,Holy Spirit Hear Us,229,Wem in Leidenstagen,936,WEM IN LEIDENSTAGEN,,no main tune; TLH tune becomes the main tune
+add_primary,517,Holy Spirit Light Divine,234,Light Divine,491,LIGHT DIVINE,,no main tune; TLH tune becomes the main tune
+add_primary,518,Holy Spirit Truth Divine,234,Light Divine,491,LIGHT DIVINE,,no main tune; TLH tune becomes the main tune
+add_link,523,Hosanna to the Coming Lord,70,Vom Himmel hoch,908,VOM HIMMEL HOCH,LIEBSTER JESU,has a different main tune (may be the LSB tune); TLH tune added alongside
+add_primary,524,Hosanna to the Living Lord,70,Vom Himmel hoch,908,VOM HIMMEL HOCH,,no main tune; TLH tune becomes the main tune
+add_primary,525,"Hosanna, Loud Hosanna",161,Ellacombe,249,ELLACOMBE,,no main tune; TLH tune becomes the main tune
+add_primary,526,How Beauteous Are Their Feet,487,St. Michael,803,ST. MICHAEL,,no main tune; TLH tune becomes the main tune
+add_primary,529,How Blest Are They Who Hear God's Word,48,Min Sjael og Aand,553,MIN SJAL OG AAND,,no main tune; TLH tune becomes the main tune
+add_primary,530,How Can I Thank Thee Lord,417,"O Gott, du frommer Gott",623,"O GOTT, DU FROMMER GOTT",,no main tune; TLH tune becomes the main tune
+add_primary,531,"How Can I Thank You, Lord",417,"O Gott, du frommer Gott",623,"O GOTT, DU FROMMER GOTT",,no main tune; TLH tune becomes the main tune
+add_primary,535,How Firm a Foundation O Saints of the Lord,427,Firm Foundation,283,FIRM FOUNDATION,FOUNDATION,current main tune is in another meter; TLH tune becomes the main tune
+add_link,536,How Firm a Foundation Ye Saints of the Lord,427,Firm Foundation,283,FIRM FOUNDATION,FOUNDATION,has a different main tune (may be the LSB tune); TLH tune added alongside
+set_primary,538,How Good Lord to be Here,135,Potsdam,676,POTSDAM,,no main tune; TLH tune becomes the main tune
+add_link,542,How Precious Is the Book Divine,285,Walder,917,WALDER,LIEBSTER JESU,has a different main tune (may be the LSB tune); TLH tune added alongside
+add_link,543,How Shall the Young Secure Their Hearts,286,St. Peter,805,ST. PETER,ST. AGNES,has a different main tune (may be the LSB tune); TLH tune added alongside
+set_primary,546,How Sweet the Name of Jesus Sounds,364,St. Peter,805,ST. PETER,,no main tune; TLH tune becomes the main tune
+add_primary,549,I Am Content My Jesus Lives Again,196,Es ist genug,264,ES IST GENUG,,no main tune; TLH tune becomes the main tune
+add_primary,550,I Am Content My Jesus Liveth Still,196,Es ist genug,264,ES IST GENUG,,no main tune; TLH tune becomes the main tune
+add_primary,551,I am Content! My Jesus Ever Lives,196,Es ist genug,264,ES IST GENUG,,no main tune; TLH tune becomes the main tune
+add_primary,552,I Am Content! My Jesus Lives Again,196,Es ist genug,264,ES IST GENUG,,no main tune; TLH tune becomes the main tune
+add_primary,553,I Am Jesus' Little Lamb,648,Weil ich Jesu Schaeflein bin,933,WEIL ICH JESU SCHAFLEIN BIN,,no main tune; TLH tune becomes the main tune
+ok,557,I Am Trusting Thee Lord Jesus,428,Stephanos,813,STEPHANOS,JESUS LOVES ME,TLH tune already linked; keeps its current main tune (may be the LSB tune)
+add_primary,558,I Am Trusting You Lord Jesus,428,Stephanos,813,STEPHANOS,,no main tune; TLH tune becomes the main tune
+add_link,560,I Come O Savior to Your Table,315,Ich sterbe taeglich,397,ICH STERBE TAGLICH,GOTT SEI DANK,has a different main tune (may be the LSB tune); TLH tune added alongside
+add_primary,561,I Come to Thee O Blessed Lord,330,Wenn wir in hoechsten Noeten,938,WENN WIR IN HOCHSTEN NOTEN,,no main tune; TLH tune becomes the main tune
+add_primary,562,"I Come, O Savior, to Thy Table",315,Ich sterbe taeglich,397,ICH STERBE TAGLICH,,no main tune; TLH tune becomes the main tune
+add_link,563,"I Come, O Savior, to Your Table",315,Ich sterbe taeglich,397,ICH STERBE TAGLICH,SCHMÜCKE DICH,has a different main tune (may be the LSB tune); TLH tune added alongside
+add_link,564,I do Not Come Because My Soul,379,Kommt her zu mir,457,KOMMT HER ZU MIR,WERDE MUNTER,has a different main tune (may be the LSB tune); TLH tune added alongside
+add_primary,565,I Fall Asleep in Jesus' Wounds,585,Vater Unser,895,VATER UNSER,,no main tune; TLH tune becomes the main tune
+add_primary,566,I Gave My Life for Thee,405,Old 120th,651,OLD 120TH,,no main tune; TLH tune becomes the main tune
+add_primary,568,I Know My Faith is Founded,381,"Nun lob, mein' Seel'",606,"NUN LOB, MEIN SEEL",,no main tune; TLH tune becomes the main tune
+add_primary,569,I Know of a Sleep in Jesus' Name,592,Den signede Dag,200,DEN SIGNEDE DAG,,no main tune; TLH tune becomes the main tune
+add_primary,572,I Lay My Sins on Jesus,652,Aurelia,69,AURELIA,,no main tune; TLH tune becomes the main tune
+add_primary,573,I Leave All Things to God's Direction,529,Wer nur den lieben Gott,940,WER NUR DEN LIEBEN GOTT,,no main tune; TLH tune becomes the main tune
+add_primary,575,I Love as You Have Promised Lord,137,Mit Fried' und Freud',558,MIT FRIED UND FREUD,,no main tune; TLH tune becomes the main tune
+set_primary,576,I Love Thy Kingdom Lord,462,St. Thomas,808,ST. THOMAS,ST. THOMAS,current main tune is in another meter; TLH tune becomes the main tune
+set_primary,578,"I Love Your Kingdom, Lord",462,St. Thomas,808,ST. THOMAS,ST. THOMAS,current main tune is in another meter; TLH tune becomes the main tune
+add_primary,579,I Pray Thee Dear Lord Jesus,655,Jeg vil mig Herren love,420,JEG VIL MIG HERREN LOVE,,no main tune; TLH tune becomes the main tune
+add_primary,580,I Pray You Dear Lord Jesus,655,Jeg vil mig Herren love,420,JEG VIL MIG HERREN LOVE,,no main tune; TLH tune becomes the main tune
+add_primary,585,"I Trust, O Christ, in You Alone",319,Allein zu dir,40,ALLEIN ZU DIR,,no main tune; TLH tune becomes the main tune
+add_primary,586,"I Trust, O Lord, Your Holy Name",524,In dich hab' ich gehoffet,400,IN DICH HAB ICH GEHOFFET,,no main tune; TLH tune becomes the main tune
+add_primary,587,I Walk in Danger All the Way,413,Der lieben Sonne Licht und Pracht,206,DER LIEBEN SONNE LICHT UND PRACHT,MIT FREUDEN ZART,current main tune is in another meter; TLH tune becomes the main tune
+add_primary,590,I Will Sing My Father's Praises,25,Sollt' ich meinem Gott,759,SOLLT ICH MEINEM GOTT,ABBOT'S LEIGH,current main tune is in another meter; TLH tune becomes the main tune
+add_primary,591,I Will Sing My Maker's Praises,25,Sollt' ich meinem Gott,759,SOLLT ICH MEINEM GOTT,LOBE DEN HERREN,current main tune is in another meter; TLH tune becomes the main tune
+add_primary,593,I Would Not Live Alway I Ask Not to Stay,588,Maldwyn,521,MALDWYN,,no main tune; TLH tune becomes the main tune
+review,595,If God Had Not Been on Our Side,267,War' Gott nicht mit uns,,,NUN FREUT EUCH,no tune by this name in the tunes table
+add_primary,597,If Thou But Suffer God to Guide Thee,518,Wer nur den lieben Gott,940,WER NUR DEN LIEBEN GOTT,,no main tune; TLH tune becomes the main tune
+add_link,598,If Thy Beloved Son O God,375,Nun freut euch,600,NUN FREUT EUCH,"O GOTT, DU FROMMER GOTT",has a different main tune (may be the LSB tune); TLH tune added alongside
+add_primary,599,If You but Trust in God to Guide You,518,Wer nur den lieben Gott,940,WER NUR DEN LIEBEN GOTT,,no main tune; TLH tune becomes the main tune
+add_primary,600,"If Your Beloved Son, O God",375,Nun freut euch,600,NUN FREUT EUCH,,no main tune; TLH tune becomes the main tune
+add_primary,601,I'm But a Stranger Here,660,Heaven Is My Home,356,HEAVEN IS MY HOME,,no main tune; TLH tune becomes the main tune
+add_primary,606,"In God, My Faithful God",526,Auf meinen Heben Gott,67,AUF MEINEN LIEBEN GOTT,,no main tune; TLH tune becomes the main tune (matched by close spelling)
+add_primary,609,In His Temple Now Behold Him,139,"Sieh, hier bin ich",750,"SIEH, HIER BIN ICH",HYFRYDOL,current main tune is in another meter; TLH tune becomes the main tune
+add_link,612,In House and Home Where Man and Wife,624,Kommt her zu mir,457,KOMMT HER ZU MIR,JUST AS I AM,has a different main tune (may be the LSB tune); TLH tune added alongside
+add_link,613,In Loud Exalted Strains,638,Darwall's 148th,195,DARWALL'S 148TH,WAREHAM,has a different main tune (may be the LSB tune); TLH tune added alongside
+add_link,614,In One True God We All Believe,253,Resurgenti Nazareno,706,RESURGENTI NAZARENO,GOTT SEI DANK,has a different main tune (may be the LSB tune); TLH tune added alongside
+ok,615,In Peace and Joy I Now Depart,137,Mit Fried' und Freud',558,MIT FRIED UND FREUD,MIT FRIED UND FREUD,main tune matches TLH
+set_primary,617,In the Cross of Christ I Glory,354,Rathbun,690,RATHBUN,RATHBUN,current main tune is in another meter; TLH tune becomes the main tune
+add_primary,618,In the Hour of Trial,516,St. Mary Magdalene,802,ST. MARY MAGDALENE,,no main tune; TLH tune becomes the main tune
+add_link,619,In the Name which Earth and Heaven,632,O du Liebe,619,O DU LIEBE,CANONBURY,has a different main tune (may be the LSB tune); TLH tune added alongside
+ok,623,In the Very Midst of Life,590,Mitten wir im Leben sind,559,MITTEN WIR IM LEBEN SIND,MITTEN WIR IM LEBEN SIND,main tune matches TLH
+add_link,624,In Thee Alone O Christ My Lord,319,Allein zu dir,40,ALLEIN ZU DIR,JESUS LOVES ME,has a different main tune (may be the LSB tune); TLH tune added alongside
+add_primary,625,In Thee Lord have I Put My Trust,524,In dich hab' ich gehoffet,400,IN DICH HAB ICH GEHOFFET,,no main tune; TLH tune becomes the main tune
+add_primary,630,In You Lord I have Put My Trust,524,In dich hab' ich gehoffet,400,IN DICH HAB ICH GEHOFFET,,no main tune; TLH tune becomes the main tune
+add_primary,631,In You O Lord I Put My Trust,524,In dich hab' ich gehoffet,400,IN DICH HAB ICH GEHOFFET,,no main tune; TLH tune becomes the main tune
+add_primary,632,"Invited, Lord, by Boundless Grace",308,Das walt' Gott Vater,196,DAS WALT GOTT VATER,,no main tune; TLH tune becomes the main tune
+add_primary,633,Isaiah in a Vision Did of Old,249,"Jessia, dem Propheten",425,"JESAIA, DEM PROPHETEN",ST. FLAVIAN,current main tune is in another meter; TLH tune becomes the main tune (matched by close spelling)
+add_primary,634,Isaiah Mighty Seer in Spirit Soared,249,"Jessia, dem Propheten",425,"JESAIA, DEM PROPHETEN",,no main tune; TLH tune becomes the main tune (matched by close spelling)
+add_primary,635,"Isaiah, Mighty Seer in Days of Old",249,"Jessia, dem Propheten",425,"JESAIA, DEM PROPHETEN",,no main tune; TLH tune becomes the main tune (matched by close spelling)
+add_primary,636,It Happened on that Fateful Night,164,St. Cross,788,ST. CROSS,,no main tune; TLH tune becomes the main tune
+add_link,637,It Is Not Death to Die,602,Tenbury,836,TENBURY,BOYLSTON,has a different main tune (may be the LSB tune); TLH tune added alongside
+add_link,639,"Jehovah, Let Me Now Adore Thee",21,"Dir, dir, Jehova",218,"DIR, DIR, JEHOVA",LIEBSTER JESU,has a different main tune (may be the LSB tune); TLH tune added alongside
+add_link,640,"Jehovah, Let Me Now Adore You",21,"Dir, dir, Jehova",218,"DIR, DIR, JEHOVA",WERDE MUNTER,has a different main tune (may be the LSB tune); TLH tune added alongside
+set_primary,641,Jerusalem the Golden,613,Ewing,271,EWING,,no main tune; TLH tune becomes the main tune
+add_primary,642,Jerusalem Thou City Fair and High,619,"Jerusalem, du hochgebaute Stadt",424,"JERUSALEM, DU HOCHGEBAUTE STADT",,no main tune; TLH tune becomes the main tune
+add_primary,643,Jerusalem Whose Towers Touch the Skies,619,"Jerusalem, du hochgebaute Stadt",424,"JERUSALEM, DU HOCHGEBAUTE STADT",,no main tune; TLH tune becomes the main tune
+add_link,644,"Jerusalem, My Happy Home",618,St. Peter,805,ST. PETER,LAND OF REST,has a different main tune (may be the LSB tune); TLH tune added alongside
+add_link,645,"Jerusalem, O City Fair and High",619,"Jerusalem, du hochgebaute Stadt",424,"JERUSALEM, DU HOCHGEBAUTE STADT",JERUSALEM,has a different main tune (may be the LSB tune); TLH tune added alongside
+add_primary,647,Jesus All Our Ransom Paid,185,Septem Verba,740,SEPTEM VERBA,,no main tune; TLH tune becomes the main tune
+add_primary,648,Jesus All Thy Labor Vast,186,Septem Verba,740,SEPTEM VERBA,,no main tune; TLH tune becomes the main tune
+add_primary,649,Jesus and Shall It Ever Be,346,Federal Street,279,FEDERAL STREET,,no main tune; TLH tune becomes the main tune
+add_primary,650,Jesus Brightness of the Father,257,Neander,577,NEANDER,,no main tune; TLH tune becomes the main tune
+add_link,651,Jesus Calls Us o'er the Tumult,270,Stuttgart,817,STUTTGART,GALILEE,has a different main tune (may be the LSB tune); TLH tune added alongside
+add_primary,652,"Jesus Came, the Heavens Adoring",56,"Sieh, hier bin ich",750,"SIEH, HIER BIN ICH",,no main tune; TLH tune becomes the main tune
+ok,653,Jesus Christ is Risen Today,199,Easter Hymn,6,EASTER HYMN,EASTER HYMN,main tune matches TLH
+add_primary,655,Jesus Christ Our Blessed Savior,311,"Jesus Christus, unser Heiland",431,"JESUS CHRISTUS, UNSER HEILAND",,no main tune; TLH tune becomes the main tune
+add_primary,656,Jesus Christ Our Lord Most Holy,169,Teshiniens,839,TESHINIENS,,no main tune; TLH tune becomes the main tune
+add_primary,657,"Jesus Christ, My Sure Defense",206,"Jesus, meine Zuversicht",437,"JESUS, MEINE ZUVERSICHT",,no main tune; TLH tune becomes the main tune
+add_primary,658,"Jesus Christ, Our Blessed Savior",311,"Jesus Christus, unser Heiland",431,"JESUS CHRISTUS, UNSER HEILAND",,no main tune; TLH tune becomes the main tune
+add_primary,661,Jesus I Live to Thee,591,Tenbury,836,TENBURY,,no main tune; TLH tune becomes the main tune
+add_primary,662,Jesus I My Cross have Taken,423,Hyfrydol,389,HYFRYDOL,,no main tune; TLH tune becomes the main tune
+add_primary,663,Jesus I Will Never Leave,365,Meinen Jesum lass' ich nicht,535,MEINEN JESUM LASS ICH NICHT,,no main tune; TLH tune becomes the main tune
+add_primary,664,Jesus in Thy Dying Woes,180,Septem Verba,740,SEPTEM VERBA,,no main tune; TLH tune becomes the main tune
+add_link,665,Jesus in Thy Thirst and Pain,184,Septem Verba,740,SEPTEM VERBA,MARTYRDOM,has a different main tune (may be the LSB tune); TLH tune added alongside
+add_primary,666,Jesus Jesus Only Jesus,348,"Jesus, Jesus, nichts als Jesus",436,"JESUS, JESUS, NICHTS ALS JESUS",,no main tune; TLH tune becomes the main tune
+add_primary,667,Jesus Lead Us On,410,Seelenbraeutigam,737,SEELENBRAUTIGAM,,no main tune; TLH tune becomes the main tune
+add_primary,668,Jesus Lives! The Victory's Won,201,"Jesus, meine Zuversicht",437,"JESUS, MEINE ZUVERSICHT",,no main tune; TLH tune becomes the main tune
+ok,669,Jesus Lover of My Soul,345,Martyn,527,MARTYN,ABERYSTWYTH,TLH tune already linked; keeps its current main tune (may be the LSB tune)
+add_primary,671,Jesus My Great High Priest,220,Bevan,102,BEVAN,,no main tune; TLH tune becomes the main tune
+add_primary,672,Jesus My Truth My Way,433,Swabia,825,SWABIA,,no main tune; TLH tune becomes the main tune
+add_link,676,Jesus Pitying the Sighs,181,Septem Verba,740,SEPTEM VERBA,MARTYRDOM,has a different main tune (may be the LSB tune); TLH tune added alongside
+add_primary,678,Jesus Savior Come to Me,356,Gott sel Dank,327,GOTT SEI DANK,,no main tune; TLH tune becomes the main tune (matched by close spelling)
+ok,679,Jesus Shall Reign (Where'er the Sun),511,Duke Street,233,DUKE STREET,DUKE STREET,main tune matches TLH
+add_primary,680,Jesus Shepherd in Your Arms,595,Meinen Jesum lass' ich nicht,535,MEINEN JESUM LASS ICH NICHT,,no main tune; TLH tune becomes the main tune
+add_primary,681,Jesus Sinners Does Receive,324,Meinen Jesum lass' ich nicht,535,MEINEN JESUM LASS ICH NICHT,,no main tune; TLH tune becomes the main tune
+add_primary,682,Jesus Sinners Doth Receive,324,Meinen Jesum lass' ich nicht,535,MEINEN JESUM LASS ICH NICHT,,no main tune; TLH tune becomes the main tune
+add_primary,683,Jesus Sinners Will Receive,324,Meinen Jesum lass' ich nicht,535,MEINEN JESUM LASS ICH NICHT,,no main tune; TLH tune becomes the main tune
+set_primary,684,Jesus Still Lead On,410,Seelenbraeutigam,737,SEELENBRAUTIGAM,,no main tune; TLH tune becomes the main tune
+add_link,687,Jesus the Very Thought of Thee,350,Clairvaux,170,CLAIRVAUX,ST. BERNARD,has a different main tune (may be the LSB tune); TLH tune added alongside
+add_primary,688,Jesus the Very Thought of You,350,Clairvaux,170,CLAIRVAUX,,no main tune; TLH tune becomes the main tune
+add_primary,689,Jesus Thou Art Mine Forever,357,Stuttgart,817,STUTTGART,,no main tune; TLH tune becomes the main tune
+review,691,Jesus Thy Church with Longing Eyes,64,"O Jesu Christ, mein's",,,STUTTGART,no tune by this name in the tunes table
+add_primary,692,Jesus Whelmed in Fears Unknown,183,Septem Verba,740,SEPTEM VERBA,,no main tune; TLH tune becomes the main tune
+add_primary,693,Jesus Your Blood and Righteousness,371,St. Crispin,786,ST. CRISPIN,,no main tune; TLH tune becomes the main tune
+add_primary,694,Jesus Your Boundless Love so True,349,Vater unser,895,VATER UNSER,,no main tune; TLH tune becomes the main tune
+add_primary,695,Jesus Your Boundless Love to Me,349,Vater unser,895,VATER UNSER,,no main tune; TLH tune becomes the main tune
+add_primary,696,Jesus! Name of Wondrous Love,114,Gott sei Dank,327,GOTT SEI DANK,,no main tune; TLH tune becomes the main tune
+add_primary,697,"Jesus, Grant that Balm and Healing",144,Der am Kreuz,205,DER AM KREUZ,BALM IN GILEAD,current main tune is in another meter; TLH tune becomes the main tune
+add_primary,699,"Jesus, I Will Ponder Now",140,"Jesu Kreuz, Leiden und Pein",427,"JESU KREUZ, LEIDEN UND PEIN",,no main tune; TLH tune becomes the main tune
+add_primary,700,"Jesus, in Your Dying Woes",180,Septem Verba,740,SEPTEM VERBA,,no main tune; TLH tune becomes the main tune
+add_primary,701,"Jesus, Lead Thou On",410,Seelenbraeutigam,737,SEELENBRAUTIGAM,,no main tune; TLH tune becomes the main tune
+add_link,702,"Jesus, Loving to the End",182,Septem Verba,740,SEPTEM VERBA,JESUS LOVES ME,has a different main tune (may be the LSB tune); TLH tune added alongside
+add_primary,705,"Jesus, Refuge of the Weary",145,O du Liebe,619,O DU LIEBE,,no main tune; TLH tune becomes the main tune
+ok,707,"Jesus, Savior, Pilot Me",649,Pilot,675,PILOT,PILOT,main tune matches TLH
+add_primary,709,"Jesus, Thy Blood and Righteousness",371,St. Crispin,786,ST. CRISPIN,,no main tune; TLH tune becomes the main tune
+add_primary,710,"Jesus, Your Blood and Righteousness",371,St. Crispin,786,ST. CRISPIN,,no main tune; TLH tune becomes the main tune
+add_link,711,"Jesus, Your Boundless Love to Me",349,Vater unser,895,VATER UNSER,ST. CATHERINE,has a different main tune (may be the LSB tune); TLH tune added alongside
+add_primary,712,Join All the Glorious Names,220,Bevan,102,BEVAN,,no main tune; TLH tune becomes the main tune
+ok,714,Joy to the World the Lord is Come,87,Antioch,56,ANTIOCH,ANTIOCH,main tune matches TLH
+add_primary,719,Judge Eternal Throned in Splendor,576,Bis wilkommen,106,BIS WILLKOMMEN,,no main tune; TLH tune becomes the main tune (matched by close spelling)
+review,720,"Just as I am, Without One Plea",388,"George J. Elvey, 1862",,,WOODWORTH,"TLH tune line gives a person, not a tune"
+add_link,727,Lamb of God Pure and Sinless,146,"O Lamm Gottes, unschuldig",635,"O LAMM GOTTES, UNSCHULDIG",AGNUS DEI,has a different main tune (may be the LSB tune); TLH tune added alongside
+add_primary,728,Lamb Of God We Fall before Thee,358,Ringe recht,712,RINGE RECHT,,no main tune; TLH tune becomes the main tune
+add_primary,729,Lamb Of God We Fall before You,358,Ringe recht,712,RINGE RECHT,,no main tune; TLH tune becomes the main tune
+add_primary,730,"Lamb of God, Pure and Holy",146,"O Lamm Gottes, unschuldig",635,"O LAMM GOTTES, UNSCHULDIG",,no main tune; TLH tune becomes the main tune
+add_primary,731,Lamp of Our Feet Whereby We Trace,291,St. Anne,778,ST. ANNE,,no main tune; TLH tune becomes the main tune
+add_link,737,Let All Together Praise Our God,105,"Lobt Gott, ihr Christen",504,"LOBT GOTT, IHR CHRISTEN",LASST UNS ERFREUEN,has a different main tune (may be the LSB tune); TLH tune added alongside
+review,739,Let Me Be Thine Forever,334,"Ich dan' dir, lieber Herre",,,,no tune by this name in the tunes table
+review,740,Let Me Be Yours Forever,334,"Ich dan' dir, lieber Herre",,,,no tune by this name in the tunes table
+add_primary,741,Let Our Gladness Banish Sadness,82,Gladness,312,GLADNESS,,no main tune; TLH tune becomes the main tune
+add_link,743,Let Songs of Praises Fill the Sky,232,Erfurt,255,ERFURT,"LOBT GOTT, IHR CHRISTEN",has a different main tune (may be the LSB tune); TLH tune added alongside
+add_primary,745,Let the Earth Now Praise the Lord,91,"Nun komm, der Heiden Heiland",601,"NUN KOMM, DER HEIDEN HEILAND",,no main tune; TLH tune becomes the main tune
+add_primary,748,Let Thoughtless Thousands Choose the Road,608,Wareham,921,WAREHAM,,no main tune; TLH tune becomes the main tune
+add_primary,749,Let Us All with Gladsome Voice,97,Lasst uns alle,474,LASST UNS ALLE,,no main tune; TLH tune becomes the main tune
+add_primary,751,Let Us Ever Walk with Jesus,409,Lasset uns mit Jesu ziehen,473,LASSET UNS MIT JESU ZIEHEN,,no main tune; TLH tune becomes the main tune
+review,756,Lift Up Your Heads You Mighty Gates,73,"Johann A. Freylinghausen, 1704",,,,"TLH tune line gives a person, not a tune"
+review,758,"Lift Up Your Heads, Ye Mighty Gates",73,"Johann A. Freylinghausen, 1704",,,TRURO,"TLH tune line gives a person, not a tune"
+review,760,"Lift Up Your Heads, You Mighty Gates",73,"Johann A. Freylinghausen, 1704",,,TRURO,"TLH tune line gives a person, not a tune"
+add_primary,763,Like the Golden Sun Ascending,207,Werde munter,942,WERDE MUNTER,,no main tune; TLH tune becomes the main tune
+add_primary,765,Lo God to Heaven Ascendeth,214,Aus meines Herzens Grunde,71,AUS MEINES HERZENS GRUNDE,,no main tune; TLH tune becomes the main tune
+set_primary,766,Lo How a Rose is Growing,645,Es ist ein' Ros',261,ES IST EIN ROS,ES IST EIN ROS,current main tune is in another meter; TLH tune becomes the main tune
+add_primary,768,Lo Many Shall Come from the East and the West,415,Der mange skal komme,207,DER MANGE SKAL KOMME,ST. COLUMBA,current main tune is in another meter; TLH tune becomes the main tune
+add_primary,770,"Lo, How a Rose e're Blooming",645,Es ist ein' Ros',261,ES IST EIN ROS,,no main tune; TLH tune becomes the main tune
+add_primary,772,Look from Thy Sphere of Endless Day,499,St. Crispin,786,ST. CRISPIN,,no main tune; TLH tune becomes the main tune
+add_primary,773,Look from Your Sphere of Endless Day,499,St. Crispin,786,ST. CRISPIN,,no main tune; TLH tune becomes the main tune
+add_primary,775,Look O Look the Sight is Glorious,222,Coronae,182,CORONAE,,no main tune; TLH tune becomes the main tune
+add_primary,776,Look Oh Look the Sight is Glorious,222,Coronae,182,CORONAE,REGENT SQUARE,current main tune is in another meter; TLH tune becomes the main tune
+add_primary,778,"Look, Ye Saints, the Sight Is Glorious",222,Coronae,182,CORONAE,HYFRYDOL,current main tune is in another meter; TLH tune becomes the main tune
+add_primary,780,Lord as Thou Wilt Deal Thou with Me,406,Herr wie du willst,370,"HERR, WIE DU WILLST",,no main tune; TLH tune becomes the main tune
+add_primary,782,Lord Dismiss Us with Thy Blessing,50,Regent Square,696,REGENT SQUARE,,no main tune; TLH tune becomes the main tune
+review,790,Lord Jesus Christ My Life My Light,148,"O Jesu Christ, mein's",,,,no tune by this name in the tunes table
+add_link,791,Lord Jesus Christ My Savior Blest,353,Herre Jesu Krist,371,HERRE JESU KRIST,"JESUS CHRISTUS, UNSER HEILAND",has a different main tune (may be the LSB tune); TLH tune added alongside
+review,792,Lord Jesus Christ Thou hast Prepared,306,"Herr Jesu Christ, du hast bereit't",,,,no tune by this name in the tunes table
+add_link,793,Lord Jesus Christ Thou Living Bread,312,"Herr, wie du willst",370,"HERR, WIE DU WILLST",AGNUS DEI,has a different main tune (may be the LSB tune); TLH tune added alongside
+add_primary,795,Lord Jesus Christ Will You not Stay,292,Ach bleib bei uns,18,ACH BLEIB BEI UNS,,no main tune; TLH tune becomes the main tune
+add_primary,797,Lord Jesus Christ You Set Us Free,173,Wir danken dir,958,WIR DANKEN DIR,,no main tune; TLH tune becomes the main tune
+add_primary,798,"Lord Jesus Christ, Be Present Now",3,"Herr Jesu Christ, dich",365,"HERR JESU CHRIST, DICH",,no main tune; TLH tune becomes the main tune
+add_primary,799,"Lord Jesus Christ, Life-Giving Bread",312,"Herr, wie du willst",370,"HERR, WIE DU WILLST",,no main tune; TLH tune becomes the main tune
+add_primary,802,"Lord Jesus Christ, the Church's Head",477,Reuter,708,REUTER,KIRKEN DEN ER ET GAMMELT HUS,current main tune is in another meter; TLH tune becomes the main tune
+add_primary,803,"Lord Jesus Christ, We Humbly Pray",314,"Herr Jesu Christ, dich",365,"HERR JESU CHRIST, DICH",,no main tune; TLH tune becomes the main tune
+add_primary,804,"Lord Jesus Christ, with Us Abide",292,Ach bleib bei uns,18,ACH BLEIB BEI UNS,,no main tune; TLH tune becomes the main tune
+review,805,"Lord Jesus Christ, You Have Prepared",306,"Herr Jesu Christ, du hast bereit't",,,,no tune by this name in the tunes table
+add_primary,807,Lord Jesus Thou the Church's Head,477,Reuter,708,REUTER,,no main tune; TLH tune becomes the main tune
+add_primary,808,Lord Jesus We Give Thanks to Thee,173,Wir danken dir,958,WIR DANKEN DIR,,no main tune; TLH tune becomes the main tune
+add_link,809,Lord Jesus Who art Come,485,"O Gott, du frommer Gott",623,"O GOTT, DU FROMMER GOTT",WAREHAM,has a different main tune (may be the LSB tune); TLH tune added alongside
+ok,811,"Lord Jesus, Think on Me",320,Southwell,770,SOUTHWELL,SOUTHWELL,main tune matches TLH
+add_primary,812,Lord Keep Us Steadfast in Thy Word,261,"Erhalt uns, Herr",256,"ERHALT UNS, HERR",,no main tune; TLH tune becomes the main tune
+add_primary,813,Lord Lead the Way the Savior Went,440,Farrant,277,FARRANT,,no main tune; TLH tune becomes the main tune
+set_primary,816,Lord of Glory Who hast Bought Us,442,Hyfrydol,389,HYFRYDOL,,no main tune; TLH tune becomes the main tune
+add_primary,817,"Lord of Glory, You have Bought Us",442,Hyfrydol,389,HYFRYDOL,,no main tune; TLH tune becomes the main tune
+add_link,819,Lord of My Life Whose Tender Care,24,O Jesu,630,O JESU,GOTT DES HIMMELS,has a different main tune (may be the LSB tune); TLH tune added alongside
+add_primary,821,Lord of Our Life,258,Herzliebster Jesu,377,HERZLIEBSTER JESU,,no main tune; TLH tune becomes the main tune
+add_primary,822,Lord of the Church We Humbly Pray,489,Kommt her zu mir,457,KOMMT HER ZU MIR,ST. AGNES,current main tune is in another meter; TLH tune becomes the main tune
+add_link,823,Lord of the Harvest Hear,488,Aynhoe,75,AYNHOE,HURSLEY,has a different main tune (may be the LSB tune); TLH tune added alongside
+add_primary,825,Lord of the Living Harvest,492,Aurelia,69,AURELIA,,no main tune; TLH tune becomes the main tune
+add_link,826,Lord of the Worlds Above,480,Darwall's 148th,195,DARWALL'S 148TH,WAREHAM,has a different main tune (may be the LSB tune); TLH tune added alongside
+add_primary,827,Lord Open Thou My Heart to Hear,5,"Erhalt uns, Herr",256,"ERHALT UNS, HERR",,no main tune; TLH tune becomes the main tune
+add_link,833,Lord Tis Not that I did Choose You,37,O du Liebe,619,O DU LIEBE,JESUS LOVES ME,has a different main tune (may be the LSB tune); TLH tune added alongside
+add_primary,834,Lord to Thee I Make Confession,326,"Herr, ich habe missgehandelt",369,"HERR, ICH HABE MISSGEHANDELT",,no main tune; TLH tune becomes the main tune
+add_primary,835,Lord to You Immortal Praise,572,Dix,223,DIX,,no main tune; TLH tune becomes the main tune
+add_link,836,Lord We Come before Thee Now,18,Vienna,904,VIENNA,LIEBSTER JESU,has a different main tune (may be the LSB tune); TLH tune added alongside
+ok,837,Lord We Confess Our Numerous Faults,382,St. Flavian,790,ST. FLAVIAN,WINCHESTER OLD,TLH tune already linked; keeps its current main tune (may be the LSB tune)
+add_primary,838,Lord When We Bend before Thy Throne,22,St. Flavian,790,ST. FLAVIAN,,no main tune; TLH tune becomes the main tune
+add_primary,839,Lord While for All Mankind We Pray,578,St. Flavian,790,ST. FLAVIAN,,no main tune; TLH tune becomes the main tune
+add_primary,840,Lord While for Humankind We Pray,578,St. Flavian,790,ST. FLAVIAN,,no main tune; TLH tune becomes the main tune
+add_primary,841,Lord Who at Cana's Wedding-Feast,620,Bethlehem,100,BETHLEHEM,,no main tune; TLH tune becomes the main tune
+review,844,Lord You I Love with All My Heart,429,"Herzlich lieb hab' ich dir, o Herr",,,HERZLICH TUT MICH,no tune by this name in the tunes table
+add_primary,848,"Lord, Dismiss Us with Your Blessing",50,Regent Square,696,REGENT SQUARE,,no main tune; TLH tune becomes the main tune
+add_primary,852,"Lord, Help Us Ever to Retain",288,"Herr Jesu Christ, mein's",367,"HERR JESU CHRIST, MEINS",,no main tune; TLH tune becomes the main tune
+add_primary,854,"Lord, It Belongs Not to My Care",527,St. Bernard,779,ST. BERNARD,,no main tune; TLH tune becomes the main tune
+add_link,855,"Lord, Now You Let Your Servant",29,Ich singe dir,396,ICH SINGE DIR,CHRISTE SANCTORUM,has a different main tune (may be the LSB tune); TLH tune added alongside
+add_primary,856,"Lord, Open Now My Heart to Hear",5,"Erhalt uns, Herr",256,"ERHALT UNS, HERR",,no main tune; TLH tune becomes the main tune
+review,860,"Lord, Thee I Love with All My Heart",429,"Herzlich lieb hab' ich dir, o Herr",,,,no tune by this name in the tunes table
+add_link,862,"Lord, 'Tis Not that I did Choose Thee",37,O du Liebe,619,O DU LIEBE,ST. PETERSBURG,has a different main tune (may be the LSB tune); TLH tune added alongside
+add_primary,863,"Lord, to You I Make Confession",326,"Herr, ich habe missgehandelt",369,"HERR, ICH HABE MISSGEHANDELT",,no main tune; TLH tune becomes the main tune
+add_primary,864,"Lord, When You Came as Welcome Guest",620,Bethlehem,100,BETHLEHEM,,no main tune; TLH tune becomes the main tune
+review,880,May God Bestow on Us His Grace,500,Es woll' uns Gott genadig sein,,,,no tune by this name in the tunes table
+review,881,May God Embrace Us with His Grace,500,Es woll' uns Gott genadig sein,,,,no tune by this name in the tunes table
+add_primary,886,May We Thy Precepts Lord Fulfill,412,Meribah,542,MERIBAH,,no main tune; TLH tune becomes the main tune
+add_primary,887,May We Your Precepts Lord Fulfill,412,Meribah,542,MERIBAH,,no main tune; TLH tune becomes the main tune
+add_primary,888,Morning Breaks upon the Tomb,203,Innocents,407,INNOCENTS,,no main tune; TLH tune becomes the main tune
+add_primary,891,My Faith Looks Trustingly,394,Olivet,656,OLIVET,,no main tune; TLH tune becomes the main tune
+add_primary,892,My God Accept My Heart This Day,336,Winchester Old,953,WINCHESTER OLD,,no main tune; TLH tune becomes the main tune
+add_primary,896,My God My Father While I Stray,418,Es ist kein Tag,266,ES IST KEIN TAG,,no main tune; TLH tune becomes the main tune
+add_link,897,My God Will Never Leave Me,393,Von Gott will ich nicht lassen,909,VON GOTT WILL ICH NICHT LASSEN,HERZLICH TUT MICH,has a different main tune (may be the LSB tune); TLH tune added alongside
+add_primary,900,My Inmost Heart Now Raises,548,Aus meines Herzens Grunde,71,AUS MEINES HERZENS GRUNDE,,no main tune; TLH tune becomes the main tune
+add_primary,901,My Jesus as Thou Wilt,420,Denby,202,DENBY,,no main tune; TLH tune becomes the main tune
+add_primary,902,My Maker Be Thou Nigh,335,"Mein Schoepfer, steh mir bei",534,"MEIN SCHOPFER, STEH MIR BEI",,no main tune; TLH tune becomes the main tune
+add_link,903,My Maker Be With Me,335,"Mein Schoepfer, steh mir bei",534,"MEIN SCHOPFER, STEH MIR BEI",LIEBSTER JESU,has a different main tune (may be the LSB tune); TLH tune added alongside
+add_link,904,My Maker Now be Nigh,335,"Mein Schoepfer, steh mir bei",534,"MEIN SCHOPFER, STEH MIR BEI",WALTON,has a different main tune (may be the LSB tune); TLH tune added alongside
+add_primary,905,My Savior Sinners Doth Receive,386,Mein Heiland,533,MEIN HEILAND,,no main tune; TLH tune becomes the main tune
+add_primary,907,My Soul Be on Thy Guard,449,Schumann,735,SCHUMANN,,no main tune; TLH tune becomes the main tune
+add_primary,911,My Soul Now Bless Thy Maker,34,"Nun lob, mein' Seel'",606,"NUN LOB, MEIN SEEL",,no main tune; TLH tune becomes the main tune
+add_link,912,My Soul Now Bless Your Maker,34,"Nun lob, mein' Seel'",606,"NUN LOB, MEIN SEEL","HERR JESU CHRIST, DICH ZU UNS WEND",has a different main tune (may be the LSB tune); TLH tune added alongside
+add_primary,915,"My Soul, Now Praise Your Maker",34,"Nun lob, mein' Seel'",606,"NUN LOB, MEIN SEEL",,no main tune; TLH tune becomes the main tune
+add_link,916,My Soul's Best Friend What Joy and Blessing,362,Wie wohl ist mir,951,WIE WOHL IST MIR,LAND OF REST,has a different main tune (may be the LSB tune); TLH tune added alongside
+add_primary,917,My Spirit on Thy Care,435,Potsdam,676,POTSDAM,,no main tune; TLH tune becomes the main tune
+add_primary,921,Nearer My God to Thee,533,Bethany,99,BETHANY,,no main tune; TLH tune becomes the main tune
+add_link,926,Not All the Blood of Beasts,156,Southwell,770,SOUTHWELL,SALZBURG,has a different main tune (may be the LSB tune); TLH tune added alongside
+add_primary,931,Not What These Hands have Done,389,St. Bride,780,ST. BRIDE,,no main tune; TLH tune becomes the main tune
+add_link,934,Now Are the Days Fulfilled,99,Was frag' ich nach der Welt,924,WAS FRAG ICH NACH DER WELT,GOTT DER VATER WOHN UNS BEI,has a different main tune (may be the LSB tune); TLH tune added alongside
+add_link,941,Now I have Found the Firm Foundation,385,O dass ich tausend,613,O DASS ICH TAUSEND,FIRM FOUNDATION,has a different main tune (may be the LSB tune); TLH tune added alongside
+add_primary,944,Now Let All Loudly Sing Praise,28,Nun preiset alle,607,NUN PREISET ALLE,LOBE DEN HERREN,current main tune is in another meter; TLH tune becomes the main tune
+add_link,947,Now Let Us Come Before Him,122,"Nun lasst uns Gott, dem Herren",605,NUN LASST UNS GOTT DEM HERREN,ERFURT,has a different main tune (may be the LSB tune); TLH tune added alongside
+add_primary,948,Now May He Who from the Dead,51,Buckland,127,BUCKLAND,,no main tune; TLH tune becomes the main tune
+add_link,950,Now Praise We Christ the Holy One,104,Christum wir sollen loben schon,166,CHRISTUM WIR SOLLEN LOBEN SCHON,GELOBET SEIST DU,has a different main tune (may be the LSB tune); TLH tune added alongside
+add_link,951,"Now Sing We, Now Rejoice",92,In dulci iubilo,402,IN DULCI IUBILO,GOTT SEI DANK,has a different main tune (may be the LSB tune); TLH tune added alongside
+add_link,952,Now that the Day hath Reached Its Close,561,Nun sich der Tag geendet hat,608,NUN SICH DER TAG GEENDET HAT,NUN DANKET ALL,has a different main tune (may be the LSB tune); TLH tune added alongside
+ok,954,Now the Day Is Over,654,Eudoxia,268,EUDOXIA,MERRIAL,TLH tune already linked; keeps its current main tune (may be the LSB tune)
+add_primary,956,Now the Hour of Worship O'er,45,Liebster Jesu,488,LIEBSTER JESU,,no main tune; TLH tune becomes the main tune
+add_primary,957,Now the Light has Gone Away,653,Muede bin ich,568,MUDE BIN ICH,,no main tune; TLH tune becomes the main tune
+add_primary,958,Now the Shades of Night are Gone,538,Vienna,904,VIENNA,,no main tune; TLH tune becomes the main tune
+add_link,962,"O Bless the Lord, My Soul",27,St. Thomas,808,ST. THOMAS,STUTTGART,has a different main tune (may be the LSB tune); TLH tune added alongside
+add_link,963,O Blessed Day When First was Poured,115,Angelus,53,ANGELUS,GOTT SEI DANK,has a different main tune (may be the LSB tune); TLH tune added alongside
+add_primary,964,O Blessed Home Where Man and Wife,624,Kommt her zu mir,457,KOMMT HER ZU MIR,,no main tune; TLH tune becomes the main tune
+add_primary,965,"O Blessed Light, O Trinity",564,O Heilege Dreifaltigkeit,626,O HEILIGE DREIFALTIGKEIT,,no main tune; TLH tune becomes the main tune (matched by close spelling)
+add_primary,968,"O Blessed, Holy Trinity",541,O heilege Dreifaltigkeit,626,O HEILIGE DREIFALTIGKEIT,,no main tune; TLH tune becomes the main tune (matched by close spelling)
+add_link,969,O Blest the House Whate'er Befall,625,Wo Gott zum Haus,966,WO GOTT ZUM HAUS,LIEBSTER JESU,has a different main tune (may be the LSB tune); TLH tune added alongside
+add_link,971,"O Bride of Christ, Rejoice",57,Wo soll ich fliehen hin,968,WO SOLL ICH FLIEHEN HIN,GOTT SEI DANK,has a different main tune (may be the LSB tune); TLH tune added alongside
+review,974,O Christ Our Light O Radiance True,512,"O Jesu Christ, mein's",,,CHRIST IST ERSTANDEN,no tune by this name in the tunes table
+add_link,976,O Christ You Are the Light and Day,559,"Christe, der du bist Tag und Licht",162,"CHRISTE, DER DU BIST TAG UND LICHT",PUER NOBIS NASCITUR,has a different main tune (may be the LSB tune); TLH tune added alongside
+review,978,"O Christ, Our True and Only Light",512,"O Jesu Christ, mein's",,,PUER NOBIS NASCITUR,no tune by this name in the tunes table
+add_link,979,"O Christ, Thou Lamb of God",147,"Christe, du Lamm Gottes",163,"CHRISTE, DU LAMM GOTTES",AGNUS DEI,has a different main tune (may be the LSB tune); TLH tune added alongside
+add_link,980,"O Christ, Who Art the Light and Day",559,"Christe, der du bist Tag und Licht",162,"CHRISTE, DER DU BIST TAG UND LICHT",PUER NOBIS NASCITUR,has a different main tune (may be the LSB tune); TLH tune added alongside
+add_primary,986,O Darkest Woe,167,"O Traurigkei""t",641,O TRAURIGKEIT,,no main tune; TLH tune becomes the main tune (matched by close spelling)
+add_primary,988,O Day of Rest and Gladness,9,Ellacombe,249,ELLACOMBE,,no main tune; TLH tune becomes the main tune
+ok,989,"O Dearest Jesus, What Law Hast Thou Broken",143,Herzlebster Jesu,377,HERZLIEBSTER JESU,HERZLIEBSTER JESU,main tune matches TLH
+ok,990,"O Dearest Jesus, What Law Have You Broken",143,Herzlebster Jesu,377,HERZLIEBSTER JESU,HERZLIEBSTER JESU,main tune matches TLH
+add_primary,992,O Enter Lord Thy Temple,228,Zeuch ein,982,ZEUCH EIN,,no main tune; TLH tune becomes the main tune
+add_primary,993,O Faithful God Thanks Be to Thee,321,Wenn wir in hoechsten Noeten,938,WENN WIR IN HOCHSTEN NOTEN,,no main tune; TLH tune becomes the main tune
+add_link,995,"O Father, All Creating",621,Eden,242,EDEN,RHOSYMEDRE,has a different main tune (may be the LSB tune); TLH tune added alongside
+add_link,996,O for a Faith that Will Not Shrink,396,St. Peter,805,ST. PETER,ZION,has a different main tune (may be the LSB tune); TLH tune added alongside
+add_primary,998,"O Gladsome Light, O Grace",101,Nunc dimittis,609,NUNC DIMITTIS,,no main tune; TLH tune becomes the main tune
+add_primary,999,O God Be with Us,556,Die Nacht ist kommen,215,DIE NACHT IST KOMMEN,,no main tune; TLH tune becomes the main tune
+add_primary,1001,O God From God O God From Light,132,O grosser Gott,624,O GROSSER GOTT,,no main tune; TLH tune becomes the main tune
+add_primary,1006,"O God of God, O Light of Light",132,O grosser Gott,624,O GROSSER GOTT,,no main tune; TLH tune becomes the main tune
+add_primary,1007,O God of Jacob by Whose Hand,434,St. Savior,807,ST. SAVIOR,,no main tune; TLH tune becomes the main tune
+add_primary,1011,O God of Mercy God of Light,439,Isleworth,409,ISLEWORTH,,no main tune; TLH tune becomes the main tune
+ok,1014,O God Our Help in Ages Past,123,St. Anne,778,ST. ANNE,ST. ANNE,main tune matches TLH
+add_primary,1018,O God Thou Faithful God,395,"O Gott, du frommer Gott",623,"O GOTT, DU FROMMER GOTT",,no main tune; TLH tune becomes the main tune
+add_primary,1020,"O God, Forsake Me Not",402,"O Gott, du frommer Gott",623,"O GOTT, DU FROMMER GOTT",,no main tune; TLH tune becomes the main tune
+add_primary,1021,"O God, My Faithful God",395,"O Gott, du frommer Gott",623,"O GOTT, DU FROMMER GOTT",,no main tune; TLH tune becomes the main tune
+add_primary,1026,O Happy Home Where Thou art Loved Most Dearly,626,O selig Haus,639,O SELIG HAUS,,no main tune; TLH tune becomes the main tune
+add_primary,1027,O Holy Blessed Trinity,541,O heilege Dreifaltigkeit,626,O HEILIGE DREIFALTIGKEIT,,no main tune; TLH tune becomes the main tune (matched by close spelling)
+add_link,1029,"O Holy Spirit, Enter In",235,Wie schoen leuchtet,949,WIE SCHÖN LEUCHTET,LIEBSTER JESU,has a different main tune (may be the LSB tune); TLH tune added alongside
+add_primary,1030,"O Holy Spirit, Grant Us Grace",293,Es ist gewisslich,265,ES IST GEWISSLICH,,no main tune; TLH tune becomes the main tune
+add_primary,1032,O How Great Is Thy Compassion,384,"Ach, was soll ich Suender machen",22,"ACH, WAS SOLL ICH SUNDER MACHEN",,no main tune; TLH tune becomes the main tune
+add_primary,1035,O Jesus Blessed Lord My Praise,309,Old Hundredth,655,OLD HUNDREDTH,,no main tune; TLH tune becomes the main tune
+add_primary,1036,O Jesus Blessed Lord to Thee,309,Old Hundredth,655,OLD HUNDREDTH,,no main tune; TLH tune becomes the main tune
+add_link,1037,O Jesus Blessed Lord to You,309,Old Hundredth,655,OLD HUNDREDTH,LIEBSTER JESU,has a different main tune (may be the LSB tune); TLH tune added alongside
+add_primary,1040,O Jesus Christ Your Manger Is,81,"O Jesu Christ, dein Kripplein",631,"O JESU CHRIST, DEIN KRIPPLEIN",,no main tune; TLH tune becomes the main tune
+add_primary,1041,"O Jesus Christ, Thy Manger Is",81,"O Jesu Christ, dein Kripplein",631,"O JESU CHRIST, DEIN KRIPPLEIN",,no main tune; TLH tune becomes the main tune
+add_primary,1045,O Jesus King of Glory,130,Valet will ich dir geben,891,VALET WILL ICH DIR GEBEN,,no main tune; TLH tune becomes the main tune
+add_primary,1046,O Jesus Lamb of God Thou Art,328,Weimar,934,WEIMAR,,no main tune; TLH tune becomes the main tune
+add_primary,1047,O Jesus Lamb of God You Are,328,Weimar,934,WEIMAR,,no main tune; TLH tune becomes the main tune
+add_link,1049,"O Jesus, King Most Wonderful",361,St. Agnes,776,ST. AGNES,ST. BERNARD,has a different main tune (may be the LSB tune); TLH tune added alongside
+add_primary,1050,O Light of Gentile Nations,138,Valet will ich dir geben,891,VALET WILL ICH DIR GEBEN,,no main tune; TLH tune becomes the main tune
+add_primary,1052,"O Little Flock, Fear Not the Foe",263,Kommt her zu mir,457,KOMMT HER ZU MIR,,no main tune; TLH tune becomes the main tune
+add_primary,1053,O Living Bread from Heaven,316,"Nun lob, mein' Seel'",606,"NUN LOB, MEIN SEEL",BREAD OF LIFE,current main tune is in another meter; TLH tune becomes the main tune
+ok,1054,O Lord How Shall I Meet Thee,58,Valet will ich dir geben,891,VALET WILL ICH DIR GEBEN,MACHT HOCH DIE TÜR,TLH tune already linked; keeps its current main tune (may be the LSB tune)
+add_link,1055,O Lord How Shall I Meet You,58,Valet will ich dir geben,891,VALET WILL ICH DIR GEBEN,MACHT HOCH DIE TÜR,has a different main tune (may be the LSB tune); TLH tune added alongside
+add_primary,1056,O Lord I Sing with Lips and Heart,569,Ich singe dir,396,ICH SINGE DIR,,no main tune; TLH tune becomes the main tune
+add_primary,1057,O Lord in Prayer You Spent the Night,493,St. Petersburg,806,ST. PETERSBURG,,no main tune; TLH tune becomes the main tune
+add_primary,1058,O Lord Look Down from Heaven Behold,260,Ach Gott vom Himmel,20,ACH GOTT VOM HIMMEL,,no main tune; TLH tune becomes the main tune
+add_primary,1059,O Lord My God I Cry to Thee,600,Vater unser,895,VATER UNSER,,no main tune; TLH tune becomes the main tune
+add_primary,1061,O Lord of Heaven and Earth and Sea,443,Es ist kein Tag,266,ES IST KEIN TAG,,no main tune; TLH tune becomes the main tune
+add_primary,1062,"O Lord of Hosts, Whose Glory Fills",633,O Heilige Dreifaltigkeit,626,O HEILIGE DREIFALTIGKEIT,LLANFAIR,current main tune is in another meter; TLH tune becomes the main tune
+add_primary,1064,O Lord Our Father shall We be Confounded,269,Herzliebster Jesu,377,HERZLIEBSTER JESU,,no main tune; TLH tune becomes the main tune
+add_primary,1065,O Lord Our Father Thanks and Praise,124,Nun freut euch,600,NUN FREUT EUCH,NUN DANKET ALLE GOTT,current main tune is in another meter; TLH tune becomes the main tune
+add_primary,1066,O Lord Our Father Thanks to Thee,124,Nun freut euch,600,NUN FREUT EUCH,,no main tune; TLH tune becomes the main tune
+add_primary,1069,O Lord We Praise Thee Bless Thee and Adore Thee,313,Gott sei gelobet,328,GOTT SEI GELOBET UND GEBENEDEIET,MIT FREUDEN ZART,current main tune is in another meter; TLH tune becomes the main tune
+add_primary,1070,O Lord We Praise You Bless You and Adore You,313,Gott sei gelobet,328,GOTT SEI GELOBET UND GEBENEDEIET,,no main tune; TLH tune becomes the main tune
+add_primary,1071,O Lord We Welcome Thee,93,Nun danket alle Gott,4,NUN DANKET ALLE GOTT,,no main tune; TLH tune becomes the main tune
+add_primary,1073,O Lord Whose Bounteous Hand Again,567,All' Ehr' und Lob,32,ALL EHR UND LOB,,no main tune; TLH tune becomes the main tune
+add_primary,1077,"O Lord, We Praise Thee",313,Gott sei gelobet,328,GOTT SEI GELOBET UND GEBENEDEIET,,no main tune; TLH tune becomes the main tune
+add_primary,1078,"O Lord, We Praise You",313,Gott sei gelobet,328,GOTT SEI GELOBET UND GEBENEDEIET,,no main tune; TLH tune becomes the main tune
+add_primary,1082,O Love Who Madest Me to Wear,397,Heut' triumphieret Gottes Sohn,378,HEUT TRIUMPHIERET GOTTES SOHN,ST. COLUMBA,current main tune is in another meter; TLH tune becomes the main tune
+add_link,1089,O Perfect Life of Love,170,Southwell,770,SOUTHWELL,DOVE OF PEACE,has a different main tune (may be the LSB tune); TLH tune added alongside
+add_primary,1090,O Perfect Love All Human Thought Transcending,623,Caritas perfecta,144,CARITAS PERFECTA,,no main tune; TLH tune becomes the main tune
+add_link,1091,"O Rejoice, All Christians, Loudly",96,"Freuet euch, ihr Christen'",292,"FREUET EUCH, IHR CHRISTEN",GOTT DES HIMMELS,has a different main tune (may be the LSB tune); TLH tune added alongside
+add_link,1092,"O Rejoice, Ye Christians, Loudly",96,"Freuet euch, ihr Christen'",292,"FREUET EUCH, IHR CHRISTEN",GOTT SEI DANK,has a different main tune (may be the LSB tune); TLH tune added alongside
+add_link,1094,"O Savior, Precious Savior",352,Angel's Story,52,ANGEL'S STORY,JUST AS I AM,has a different main tune (may be the LSB tune); TLH tune added alongside
+add_primary,1096,O Sing Jubilee to the Lord Every Land,44,"Guds Menighed, syng",338,"GUDS MENIGHED, SYNG",,no main tune; TLH tune becomes the main tune
+add_primary,1099,O Sing with Exultation,217,Aus meines Herzens Grunde,71,AUS MEINES HERZENS GRUNDE,,no main tune; TLH tune becomes the main tune
+add_primary,1103,O Sons and Daughters of the King,208,Gelobt sei Gott,308,GELOBT SEI GOTT,O FILII ET FILIAE,current main tune is in another meter; TLH tune becomes the main tune
+add_primary,1104,O Spirit of the Living God,504,Melcombe,537,MELCOMBE,,no main tune; TLH tune becomes the main tune
+add_link,1105,O Splendor of God's Glory Bright,550,O Heilige Dreifaltigkeit,626,O HEILIGE DREIFALTIGKEIT,PUER NOBIS NASCITUR,has a different main tune (may be the LSB tune); TLH tune added alongside
+add_primary,1106,O Splendor of the Father's Light,550,O Heilige Dreifaltigkeit,626,O HEILIGE DREIFALTIGKEIT,,no main tune; TLH tune becomes the main tune
+set_primary,1108,O That the Lord Would Guide My Ways,416,Evan,269,EVAN,DUKE STREET,current main tune is in another meter; TLH tune becomes the main tune
+add_primary,1109,O Thou from Whom All Goodness Flows,515,St. Bernard,779,ST. BERNARD,ST. FLAVIAN,current main tune is in another meter; TLH tune becomes the main tune
+add_primary,1111,O Thou that Hear'st when Sinners Cry,325,Hamburg,345,HAMBURG,,no main tune; TLH tune becomes the main tune
+add_primary,1114,O Thou Whose Feet have Climbed Life's Hill,486,Dundee,234,DUNDEE,,no main tune; TLH tune becomes the main tune
+add_primary,1115,O Trinity Most Blessed Light,564,O Heilege Dreifaltigkeit,626,O HEILIGE DREIFALTIGKEIT,,no main tune; TLH tune becomes the main tune (matched by close spelling)
+add_primary,1116,O Trinity O Blessed Light,564,O Heilege Dreifaltigkeit,626,O HEILIGE DREIFALTIGKEIT,,no main tune; TLH tune becomes the main tune (matched by close spelling)
+add_primary,1119,O What Precious Balm and Healing,144,Der am Kreuz,205,DER AM KREUZ,,no main tune; TLH tune becomes the main tune
+ok,1121,O Word of God Incarnate,294,Munich,569,MUNICH,MUNICH,main tune matches TLH
+add_link,1123,O'er Jerusalem Thou Weepest,419,Freu dich sehr,290,FREU DICH SEHR,GETHSEMANE,has a different main tune (may be the LSB tune); TLH tune added alongside
+add_link,1124,O'er the Distant Mountains Breaking,606,"O Jerusalem, du Schoene",629,"O JERUSALEM, DU SCHONE",MORNING STAR,has a different main tune (may be the LSB tune); TLH tune added alongside
+add_primary,1125,O'er the Gloomy Hills of Darkness,505,Guide Me,339,GUIDE ME,,no main tune; TLH tune becomes the main tune
+add_primary,1129,Oh Bless the Lord My Soul,27,St. Thomas,808,ST. THOMAS,,no main tune; TLH tune becomes the main tune
+ok,1130,Oh Come All Ye Faithful,102,Adeste fideles,24,ADESTE FIDELES,ADESTE FIDELES,main tune matches TLH
+ok,1131,Oh Come Oh Come Emmanuel,62,"Veni,Emmanuel",8,VENI EMMANUEL,VENI EMMANUEL,main tune matches TLH
+add_primary,1132,Oh Darkest Woe,167,"O Traurigkei""t",641,O TRAURIGKEIT,,no main tune; TLH tune becomes the main tune (matched by close spelling)
+add_primary,1133,Oh Enter Lord Thy Temple,228,Zeuch ein,982,ZEUCH EIN,,no main tune; TLH tune becomes the main tune
+add_primary,1134,Oh for a Faith that Will Not Shrink,396,St. Peter,805,ST. PETER,,no main tune; TLH tune becomes the main tune
+add_primary,1139,Oh How Great Is Thy Compassion,384,"Ach, was soll ich Suender machen",22,"ACH, WAS SOLL ICH SUNDER MACHEN",,no main tune; TLH tune becomes the main tune
+add_link,1143,Oh Rejoice All Christians Loudly,96,"Freuet euch, ihr Christen'",292,"FREUET EUCH, IHR CHRISTEN",GOTT DES HIMMELS,has a different main tune (may be the LSB tune); TLH tune added alongside
+add_primary,1144,Oh Rejoice Ye Christians Loudly,96,"Freuet euch, ihr Christen'",292,"FREUET EUCH, IHR CHRISTEN",,no main tune; TLH tune becomes the main tune
+add_primary,1146,Oh Sing to the Lord,44,"Guds Menighed, syng",338,"GUDS MENIGHED, SYNG",,no main tune; TLH tune becomes the main tune
+add_primary,1147,Oh Sing with Exultation,217,Aus meines Herzens Grunde,71,AUS MEINES HERZENS GRUNDE,MIT FREUDEN ZART,current main tune is in another meter; TLH tune becomes the main tune
+add_link,1148,Oh That I Had a Thousand Voices,30,O dass ich tausend,613,O DASS ICH TAUSEND,HERZLICH TUT MICH,has a different main tune (may be the LSB tune); TLH tune added alongside
+ok,1150,Oh Worship the King,17,Hanover,348,HANOVER,LYONS,TLH tune already linked; keeps its current main tune (may be the LSB tune)
+add_link,1151,"Oh, Blest the House",625,Wo Gott zum Haus,966,WO GOTT ZUM HAUS,LIEBSTER JESU,has a different main tune (may be the LSB tune); TLH tune added alongside
+add_link,1152,"Oh, for a Thousand Tongues to Sing",360,Beatitudo,89,BEATITUDO,AZMON,has a different main tune (may be the LSB tune); TLH tune added alongside
+add_primary,1155,"Oh, How Great Is Your Compassion",384,"Ach, was soll ich Suender machen",22,"ACH, WAS SOLL ICH SUNDER MACHEN",,no main tune; TLH tune becomes the main tune
+add_link,1156,"Oh, That the Lord Would Guide My Ways",416,Evan,269,EVAN,DUNDEE,has a different main tune (may be the LSB tune); TLH tune added alongside
+set_primary,1164,On Jordan's Bank the Baptist's Cry,63,Puer nobis nascitur,685,PUER NOBIS NASCITUR,,no main tune; TLH tune becomes the main tune
+add_primary,1165,On Jordan's Bank the Herald's Cry,63,Puer nobis nascitur,685,PUER NOBIS NASCITUR,,no main tune; TLH tune becomes the main tune
+add_primary,1167,On My Heart Imprint Thine Image,179,Der am Kreuz,205,DER AM KREUZ,,no main tune; TLH tune becomes the main tune
+add_primary,1169,On My Heart Imprint Your Image,179,Der am Kreuz,205,DER AM KREUZ,,no main tune; TLH tune becomes the main tune
+add_primary,1172,On What has Now Been Sown,46,Darwall's 148th,195,DARWALL'S 148TH,,no main tune; TLH tune becomes the main tune
+add_primary,1173,Once Again My Heart Rejoices,77,Froehlich soll mein Herze,295,FROHLICH SOLL MEIN HERZE,,no main tune; TLH tune becomes the main tune
+ok,1174,Once He Came in Blessing,74,Gottes Sohn is kommen,330,GOTTES SOHN IST KOMMEN,GOTTES SOHN IST KOMMEN,main tune matches TLH
+add_primary,1176,Once in the Blest Baptismal Waters,598,"Wer weiss, wie nahe",941,"WER WEISS, WIE NAHE",,no main tune; TLH tune becomes the main tune
+add_primary,1178,One Thing Needful,366,Eins ist not,244,EINS IST NOT,,no main tune; TLH tune becomes the main tune
+add_link,1179,One Thing's Needful Lord This Treasure,366,Eins ist not,244,EINS IST NOT,GOTT DES HIMMELS,has a different main tune (may be the LSB tune); TLH tune added alongside
+add_primary,1180,"One Thy Light, the Temple Filling",641,Regent Square,696,REGENT SQUARE,,no main tune; TLH tune becomes the main tune
+ok,1182,Open Now Thy Gates of Beauty,1,Neander,577,NEANDER,UNSER HERRSCHER,TLH tune already linked; keeps its current main tune (may be the LSB tune)
+add_link,1184,Our Blessed Savior Seven Times Spoke,177,Da Jesus an des Kreuzes,192,DA JESUS AN DES KREUZES,"JESUS CHRISTUS, UNSER HEILAND",has a different main tune (may be the LSB tune); TLH tune added alongside
+add_link,1185,Our Children Jesus Calls,302,Franconia,287,FRANCONIA,LIEBSTER JESU,has a different main tune (may be the LSB tune); TLH tune added alongside
+set_primary,1186,Our Father Thou in Heaven Above,458,Vater unser,895,VATER UNSER,VATER UNSER,current main tune is in another meter; TLH tune becomes the main tune
+ok,1193,Our God Our Help in Ages Past,123,St. Anne,778,ST. ANNE,ST. ANNE,main tune matches TLH
+add_primary,1194,Our Heavenly Father Hear,455,St. Bride,780,ST. BRIDE,,no main tune; TLH tune becomes the main tune
+add_link,1195,Our Lord and God O Bless This Day,337,Reuter,708,REUTER,LIEBSTER JESU,has a different main tune (may be the LSB tune); TLH tune added alongside
+add_primary,1196,Our Lord and God Oh Bless This Day,337,Reuter,708,REUTER,KIRKEN DEN ER ET GAMMELT HUS,current main tune is in another meter; TLH tune becomes the main tune
+add_link,1199,Out of the Deep I Call,327,Southwell,770,SOUTHWELL,AUS TIEFER NOT,has a different main tune (may be the LSB tune); TLH tune added alongside
+review,1203,Pour Out Thy Spirit from on High,490,"O Jesu Christ, mein's",,,DUNDEE,no tune by this name in the tunes table
+add_primary,1204,Praise and Thanks and Adoration,401,Freu dich sehr,290,FREU DICH SEHR,LOBE DEN HERREN,current main tune is in another meter; TLH tune becomes the main tune
+add_primary,1208,Praise God the Lord Ye Sons of Men,105,"Lobt Gott, ihr Christen",504,"LOBT GOTT, IHR CHRISTEN",,no main tune; TLH tune becomes the main tune
+add_link,1210,Praise Oh Praise Our God and King,570,Monkland,560,MONKLAND,HYFRYDOL,has a different main tune (may be the LSB tune); TLH tune added alongside
+add_primary,1211,Praise the Almighty,26,"Lobe den Herren, o meine",499,"LOBE DEN HERREN, O MEINE",LOBE DEN HERREN,current main tune is in another meter; TLH tune becomes the main tune
+add_primary,1212,"Praise the Almighty; My Soul, Adore Him",26,"Lobe den Herren, o meine",499,"LOBE DEN HERREN, O MEINE",LOBE DEN HERREN,current main tune is in another meter; TLH tune becomes the main tune
+add_primary,1219,Praise to God Immortal Praise,572,Dix,223,DIX,,no main tune; TLH tune becomes the main tune
+add_primary,1222,Praise to Thee and Adoration,401,Freu dich sehr,290,FREU DICH SEHR,LOBE DEN HERREN,current main tune is in another meter; TLH tune becomes the main tune
+set_primary,1223,Praise to You and Adoration,401,Freu dich sehr,290,FREU DICH SEHR,,no main tune; TLH tune becomes the main tune
+add_primary,1225,Praise We the Lord This Day,274,Swabia,825,SWABIA,,no main tune; TLH tune becomes the main tune
+add_primary,1227,Prayer Is the Soul's Sincere Desire,454,Burford,130,BURFORD,,no main tune; TLH tune becomes the main tune
+review,1234,"Redeemed, Restored, Forgiven",32,"Ich dank' dir, lieber Herre",,,,no tune by this name in the tunes table
+add_primary,1239,"Rejoice, My Heart, Be Glad and Sing",535,Ich singe dir,396,ICH SINGE DIR,FROHLICH SOLL MEIN HERZE SPRINGEN,current main tune is in another meter; TLH tune becomes the main tune
+add_primary,1241,"Rejoice, Rejoice This Happy Morn",79,Wie schoen leuchtet,949,WIE SCHÖN LEUCHTET,,no main tune; TLH tune becomes the main tune
+add_primary,1242,"Rejoice, Rejoice, Believers",72,Valet will ich dir geben,891,VALET WILL ICH DIR GEBEN,,no main tune; TLH tune becomes the main tune
+add_primary,1243,"Renew Me, O Eternal Light",398,"Herr Jesu Christ, mein's",367,"HERR JESU CHRIST, MEINS",,no main tune; TLH tune becomes the main tune
+add_link,1245,Return O Wanderer Return,280,Abends,15,ABENDS,GOTT DES HIMMELS,has a different main tune (may be the LSB tune); TLH tune added alongside
+add_primary,1247,"Ride On, Ride On in Majesty",162,Winchester New,952,WINCHESTER NEW,,no main tune; TLH tune becomes the main tune
+add_link,1250,"Rise Crowned with Light Imperial Salem, Rise",503,Old 124th,652,OLD 124TH,JERUSALEM,has a different main tune (may be the LSB tune); TLH tune added alongside
+add_primary,1252,Rise O Light of Gentile Nations,498,O du Liebe,619,O DU LIEBE,,no main tune; TLH tune becomes the main tune
+add_link,1253,Rise Thou Light of Gentile Nations,498,O du Liebe,619,O DU LIEBE,CONDITOR ALME SIDERUM,has a different main tune (may be the LSB tune); TLH tune added alongside
+add_primary,1256,Rise Ye Children of Salvation,472,Neander,577,NEANDER,,no main tune; TLH tune becomes the main tune
+add_primary,1257,Rise! To Arms! With Prayer Employ You,444,Wachet auf,9,WACHET AUF,,no main tune; TLH tune becomes the main tune
+add_primary,1258,"Rise, My Soul, to Watch and Pray",446,Straf mich nicht,816,STRAF MICH NICHT,,no main tune; TLH tune becomes the main tune
+add_primary,1260,Round Me Falls the Night,562,Seelenbraeutigam,737,SEELENBRAUTIGAM,,no main tune; TLH tune becomes the main tune
+add_primary,1262,Safely Through Another Week,11,Voller Wunder,907,VOLLER WUNDER,,no main tune; TLH tune becomes the main tune
+add_link,1263,Saints Behold the Sight is Glorious,222,Coronae,182,CORONAE,ASCENSION,has a different main tune (may be the LSB tune); TLH tune added alongside
+add_primary,1264,"Saints of God, the Dawn is Brightening",502,Regent Square,696,REGENT SQUARE,,no main tune; TLH tune becomes the main tune
+ok,1267,Savior Again to Thy Dear Name We Raise,47,Ellers,250,ELLERS,CHRISTE SANCTORUM,TLH tune already linked; keeps its current main tune (may be the LSB tune)
+set_primary,1268,Savior Again to Your Dear Name We Raise,47,Ellers,250,ELLERS,,no main tune; TLH tune becomes the main tune
+add_primary,1269,Savior Breathe an Evening Blessing,565,Ringe recht,712,RINGE RECHT,,no main tune; TLH tune becomes the main tune
+add_primary,1270,Savior I Follow On,422,Winterton,957,WINTERTON,,no main tune; TLH tune becomes the main tune
+add_primary,1271,Savior Sprinkle Many Nations,510,O du Liebe,619,O DU LIEBE,,no main tune; TLH tune becomes the main tune
+add_primary,1272,Savior Thy Dying Love,403,Winterton,957,WINTERTON,,no main tune; TLH tune becomes the main tune
+add_primary,1273,Savior When in Dust to Thee,166,Spanish Chan,771,SPANISH CHANT,,no main tune; TLH tune becomes the main tune (matched by close spelling)
+add_primary,1274,Savior When in Dust to You,166,Spanish Chan,771,SPANISH CHANT,,no main tune; TLH tune becomes the main tune (matched by close spelling)
+add_primary,1280,See the Conqueror Mounts in Triumph,218,Rex Gloriae,709,REX GLORIAE,,no main tune; TLH tune becomes the main tune
+add_primary,1282,"See, the Lord Ascends in Triumph",218,Rex Gloriae,709,REX GLORIAE,,no main tune; TLH tune becomes the main tune
+add_primary,1285,Seek Where Ye May to Find a Way,383,"Such', wer da will",818,"SUCH, WER DA WILL",,no main tune; TLH tune becomes the main tune
+add_primary,1286,Seek Where You May to Find a Way,383,"Such', wer da will",818,"SUCH, WER DA WILL",,no main tune; TLH tune becomes the main tune
+add_link,1288,Send Now O Lord to Every Place,506,Isleworth,409,ISLEWORTH,TRYGGARE KAN INGEN VARA,has a different main tune (may be the LSB tune); TLH tune added alongside
+add_link,1289,Send O Lord Thy Holy Spirit,491,Werde Munter,942,WERDE MUNTER,KOMMT HER ZU MIR,has a different main tune (may be the LSB tune); TLH tune added alongside
+add_link,1290,Send Thou O Lord to Every Place,506,Isleworth,409,ISLEWORTH,LIEBSTER JESU,has a different main tune (may be the LSB tune); TLH tune added alongside
+add_link,1291,"Send, O Lord, Your Holy Spirit",491,Werde Munter,942,WERDE MUNTER,GOTT DES HIMMELS,has a different main tune (may be the LSB tune); TLH tune added alongside
+add_primary,1292,Shepherd of Tender Youth,628,Olivet,656,OLIVET,,no main tune; TLH tune becomes the main tune
+add_link,1296,"Sing Praise to God, the Highest Good",19,"Lobet den Herrn, ihr",501,"LOBET DEN HERRN, IHR",MIT FREUDEN ZART,has a different main tune (may be the LSB tune); TLH tune added alongside
+add_primary,1303,So Truly As I Live God Saith,331,St. Luke,800,ST. LUKE,,no main tune; TLH tune becomes the main tune
+add_link,1304,Soldiers of Christ Arise,450,Aynhoe,75,AYNHOE,MARTYN,has a different main tune (may be the LSB tune); TLH tune added alongside
+add_primary,1305,Soldiers of the Cross Arise,501,Gott sei Dank,327,GOTT SEI DANK,,no main tune; TLH tune becomes the main tune
+add_link,1313,Song of Simeon,29,Ich singe dir,396,ICH SINGE DIR,NUNC DIMITTIS,has a different main tune (may be the LSB tune); TLH tune added alongside
+add_link,1314,Songs of Praise the Angels Sang,35,Innocents,407,INNOCENTS,BELMONT,has a different main tune (may be the LSB tune); TLH tune added alongside
+add_link,1315,Songs of Thankfulness and Praise,134,St. George,792,ST. GEORGE,SALZBURG,has a different main tune (may be the LSB tune); TLH tune added alongside
+ok,1316,Soul Adorn Thyself with Gladness,305,Schmuecke dich,733,SCHMÜCKE DICH,SCHMÜCKE DICH,main tune matches TLH
+add_link,1317,Soul What Return Has God Thy Savior,404,O dass ich tausend,613,O DASS ICH TAUSEND,LIEBSTER JESU,has a different main tune (may be the LSB tune); TLH tune added alongside
+add_link,1318,"Soul, Adorn Yourself with Gladness",305,Schmuecke dich,733,SCHMÜCKE DICH,FREU DICH SEHR,has a different main tune (may be the LSB tune); TLH tune added alongside
+add_link,1319,Speak O Lord Thy Servant Heareth,296,Werde munter,942,WERDE MUNTER,FRANCONIA,has a different main tune (may be the LSB tune); TLH tune added alongside
+add_primary,1320,Speak O Savior I am Listening,296,Werde munter,942,WERDE MUNTER,,no main tune; TLH tune becomes the main tune
+add_primary,1322,"Speak, O Lord, Your Servant Listens",296,Werde munter,942,WERDE MUNTER,,no main tune; TLH tune becomes the main tune
+add_link,1327,"Spread Abroad, O Mighty Word",507,Hoechster Priester,380,HOCHSTER PRIESTER,LIEBSTER JESU,has a different main tune (may be the LSB tune); TLH tune added alongside
+add_link,1328,Spread Oh Spread Almighty Word,507,Hoechster Priester,380,HOCHSTER PRIESTER,GOTT SEI DANK,has a different main tune (may be the LSB tune); TLH tune added alongside
+add_link,1329,Spread Oh Spread the Mighty Word,507,Hoechster Priester,380,HOCHSTER PRIESTER,GOTT SEI DANK,has a different main tune (may be the LSB tune); TLH tune added alongside
+add_primary,1330,Spread Oh Spread Thou Mighty Word,507,Hoechster Priester,380,HOCHSTER PRIESTER,,no main tune; TLH tune becomes the main tune
+add_link,1331,Spread the Reign of God the Lord,507,Hoechster Priester,380,HOCHSTER PRIESTER,GOTT SEI DANK,has a different main tune (may be the LSB tune); TLH tune added alongside
+add_primary,1332,"Stand Up, Stand Up for Jesus",451,Webb,932,WEBB,,no main tune; TLH tune becomes the main tune
+add_primary,1333,"Stars of the Morning, So Gloriously Bright",255,O quanta qualia,638,O QUANTA QUALIA,,no main tune; TLH tune becomes the main tune
+add_primary,1338,"Stricken, Smitten, and Afflicted",153,"O mein Jesu, ich muss sterben",636,"O MEIN JESU, ICH MUSS STERBEN",,no main tune; TLH tune becomes the main tune
+ok,1339,Sun of My Soul O Savior Dear,551,Hursley,388,HURSLEY,HURSLEY,main tune matches TLH
+ok,1340,Sun of My Soul Thou Savior Dear,551,Hursley,388,HURSLEY,HURSLEY,main tune matches TLH
+add_primary,1341,Sweet Flowerets of the Martyr Band,273,Das walt' Gott Vater,196,DAS WALT GOTT VATER,DIVINUM MYSTERIUM,current main tune is in another meter; TLH tune becomes the main tune
+add_primary,1343,Sweet the Moments Rich in Blessing,155,Ringe recht,712,RINGE RECHT,,no main tune; TLH tune becomes the main tune
+add_link,1344,Swell the Anthem Raise the Song,584,St. George,792,ST. GEORGE,DENNIS,has a different main tune (may be the LSB tune); TLH tune added alongside
+add_primary,1347,Take My Life O Lord Renew,400,Patmos,669,PATMOS,,no main tune; TLH tune becomes the main tune
+add_primary,1348,Take My Life That I May Be,400,Patmos,669,PATMOS,,no main tune; TLH tune becomes the main tune
+ok,1353,Ten Thousand Times Ten Thousand,476,Alford,31,ALFORD,ALFORD,main tune matches TLH
+add_link,1354,Tender Shepherd Thou has Stilled,595,Meinen Jesum lass' ich nicht,535,MEINEN JESUM LASS ICH NICHT,INNOCENTS,has a different main tune (may be the LSB tune); TLH tune added alongside
+add_primary,1355,"Thanks to Thee, O Christ, Victorious",207,Werde munter,942,WERDE MUNTER,,no main tune; TLH tune becomes the main tune
+add_link,1356,That Day of Wrath That Dreadful Day,612,Windham,954,WINDHAM,DIES IRAE,has a different main tune (may be the LSB tune); TLH tune added alongside
+review,1358,That Man a Godly Life Might Live,287,Dies sind die heil'gen,,,,no tune by this name in the tunes table
+ok,1359,The Advent of Our God,68,St. Thomas,808,ST. THOMAS,CONDITOR ALME SIDERUM,TLH tune already linked; keeps its current main tune (may be the LSB tune)
+set_primary,1360,The Advent of Our King,68,St. Thomas,808,ST. THOMAS,ST. THOMAS,current main tune is in another meter; TLH tune becomes the main tune
+add_link,1361,The Ancient Law Departs,117,Potsdam,676,POTSDAM,"ERHALT UNS, HERR",has a different main tune (may be the LSB tune); TLH tune added alongside
+add_link,1365,The Bridegroom Soon Will Call Us,67,Ach Gott vom Himmelreiche,21,ACH GOTT VOM HIMMELREICHE,BRIDEGROOM,has a different main tune (may be the LSB tune); TLH tune added alongside
+add_primary,1367,The Clouds of Judgment Gather,605,Ewing,271,EWING,,no main tune; TLH tune becomes the main tune
+add_link,1369,The Day Is Past and Over,555,St. Anatolius,777,ST. ANATOLIUS,EUDOXIA,has a different main tune (may be the LSB tune); TLH tune added alongside
+add_link,1370,The Day is Surely Drawing Near,611,Es ist gewisslich,265,ES IST GEWISSLICH,GOTTES SOHN IST KOMMEN,has a different main tune (may be the LSB tune); TLH tune added alongside
+set_primary,1379,The God of Abraham Praise,40,Yigdal,976,YIGDAL,,no main tune; TLH tune becomes the main tune
+add_primary,1381,The Gospel Shows the Father's Grace,297,"Herr Jesu Christ, dich",365,"HERR JESU CHRIST, DICH",,no main tune; TLH tune becomes the main tune
+add_primary,1389,The Law Commands and Makes Us Know,289,Old Hundredth,655,OLD HUNDREDTH,,no main tune; TLH tune becomes the main tune
+add_primary,1390,The Law of God Is Good and Wise,295,"Erhalt uns, Herr",256,"ERHALT UNS, HERR",,no main tune; TLH tune becomes the main tune
+add_link,1392,The Lord Hath Helped Me Hitherto,33,Allein Gott in der Hoeh',39,ALLEIN GOTT IN DER HOH,EBENEZER,has a different main tune (may be the LSB tune); TLH tune added alongside
+add_link,1397,The Lord My Pasture Shall Prepare,368,Surrey,822,SURREY,CONSOLATOR,has a different main tune (may be the LSB tune); TLH tune added alongside
+add_primary,1398,The Lord My Shepherd Is,426,Potsdam,676,POTSDAM,,no main tune; TLH tune becomes the main tune
+add_primary,1401,The Lord's My Shepherd,426,Potsdam,676,POTSDAM,,no main tune; TLH tune becomes the main tune
+ok,1403,"The Lord's My Shepherd, I'll Not Want",436,Belmont,92,BELMONT,BROTHER JAMES' AIR,TLH tune already linked; keeps its current main tune (may be the LSB tune)
+add_link,1405,The Man is Ever Blessed,414,St. Michael,803,ST. MICHAEL,BELMONT,has a different main tune (may be the LSB tune); TLH tune added alongside
+add_primary,1406,The Man Is Ever Blest,414,St. Michael,803,ST. MICHAEL,,no main tune; TLH tune becomes the main tune
+ok,1407,The Morning Light is Breaking,497,Webb,932,WEBB,WEBB,main tune matches TLH
+add_primary,1412,The Old Year Now Has Passed Away,125,"Herr Jesu Christ, dich",365,"HERR JESU CHRIST, DICH",,no main tune; TLH tune becomes the main tune
+add_primary,1413,The Old Year Now Hath Passed Away,125,"Herr Jesu Christ, dich",365,"HERR JESU CHRIST, DICH",,no main tune; TLH tune becomes the main tune
+add_link,1415,The People That in Darkness Sat,106,"Lobt Gott, ihr Christen",504,"LOBT GOTT, IHR CHRISTEN",ST. AGNES,has a different main tune (may be the LSB tune); TLH tune added alongside
+add_link,1416,The People Who in Darkness Walked,106,"Lobt Gott, ihr Christen",504,"LOBT GOTT, IHR CHRISTEN","CHRISTUS, DER IST MEIN LEBEN",has a different main tune (may be the LSB tune); TLH tune added alongside
+add_primary,1419,The Radiant Sun Shines in the Skies,547,Die helle Sonn' leucht't,214,DIE HELLE SONN LEUCHT,,no main tune; TLH tune becomes the main tune (matched by close spelling)
+add_link,1420,The Royal Banners Forward Go,168,Vexilla Regis,898,VEXILLA REGIS,DEUS TUORUM MILITUM,has a different main tune (may be the LSB tune); TLH tune added alongside
+set_primary,1422,The Saints on Earth and Those Above,478,St. Flavian,790,ST. FLAVIAN,,no main tune; TLH tune becomes the main tune
+add_primary,1423,The Savior Calls Let Every Ear,281,Azmon,76,AZMON,,no main tune; TLH tune becomes the main tune
+add_link,1424,The Savior Kindly Calls,302,Franconia,287,FRANCONIA,JESUS LOVES ME,has a different main tune (may be the LSB tune); TLH tune added alongside
+set_primary,1425,The Son of God Goes Forth to War,452,All Saints New,36,ALL SAINTS NEW,,no main tune; TLH tune becomes the main tune
+add_primary,1427,The Star Proclaims the King is Here,131,Wo Gott zum Haus,966,WO GOTT ZUM HAUS,,no main tune; TLH tune becomes the main tune
+add_primary,1429,The Sun Arises Now,542,Nu rinder Solen op,596,NU RINDER SOLEN OP,,no main tune; TLH tune becomes the main tune
+add_primary,1431,The Sun's Last Beam of Light is Gone,562,Seelenbraeutigam,737,SEELENBRAUTIGAM,,no main tune; TLH tune becomes the main tune
+review,1433,The Ten Commandments Are the Law,287,Dies sind die heil'gen,,,,no tune by this name in the tunes table
+ok,1435,The Voice that Breathed o'er Eden,622,Eden,242,EDEN,EDEN,main tune matches TLH
+add_primary,1436,The Will of God Is Always Best,517,Was mein Gott will,926,WAS MEIN GOTT WILL,,no main tune; TLH tune becomes the main tune
+add_primary,1437,The World Is Very Evil,605,Ewing,271,EWING,,no main tune; TLH tune becomes the main tune
+add_primary,1441,"Thee Will I Love, My Strength, My Tower",399,Ich will dich lieben,398,ICH WILL DICH LIEBEN,,no main tune; TLH tune becomes the main tune
+add_primary,1443,There is a Fountain Filled with Blood,157,"Horsley,",382,HORSLEY / COWPER,,no main tune; TLH tune becomes the main tune
+add_primary,1449,There Is an Hour of Peaceful Rest,617,Pax celeste,670,PAX CELESTE,,no main tune; TLH tune becomes the main tune
+add_primary,1450,There Many Shall Come from the East,415,Der mange skal komme,207,DER MANGE SKAL KOMME,,no main tune; TLH tune becomes the main tune
+add_primary,1451,There Stands a Fountain Where for Sin,157,"Horsley,",382,HORSLEY / COWPER,,no main tune; TLH tune becomes the main tune
+review,1454,These Are the Holy Ten Commands,287,Dies sind die heil'gen,,,ALLEIN GOTT IN DER HOH,no tune by this name in the tunes table
+add_link,1457,"Thine Forever, God of Love",338,Vienna,904,VIENNA,JESUS LOVES ME,has a different main tune (may be the LSB tune); TLH tune added alongside
+add_primary,1458,"Thine Honor Save, O Christ, Our Lord",265,"Erhalt uns, Herr",256,"ERHALT UNS, HERR",,no main tune; TLH tune becomes the main tune
+add_primary,1462,This Child We Dedicate to Thee,303,Uxbridge,889,UXBRIDGE,NETTLETON,current main tune is in another meter; TLH tune becomes the main tune
+add_primary,1463,This Child We Now Present to You,303,Uxbridge,889,UXBRIDGE,,no main tune; TLH tune becomes the main tune
+add_link,1464,This Day at Thy Creating Word,12,Winchester New,952,WINCHESTER NEW,LAUDES DOMINI,has a different main tune (may be the LSB tune); TLH tune added alongside
+add_primary,1465,This Day at Your Creating Word,12,Winchester New,952,WINCHESTER NEW,,no main tune; TLH tune becomes the main tune
+add_primary,1466,This Is the Day the Lord Has Made,10,Nun danket all',599,NUN DANKET ALL,,no main tune; TLH tune becomes the main tune
+add_primary,1472,This Night a Wondrous Revelation,88,O dass ich tausend,613,O DASS ICH TAUSEND,,no main tune; TLH tune becomes the main tune
+add_primary,1473,Thou Art the Way to Thee Alone,355,Dundee,234,DUNDEE,,no main tune; TLH tune becomes the main tune
+add_link,1474,Thou Light of Gentile Nations,138,Valet will ich dir geben,891,VALET WILL ICH DIR GEBEN,CHRISTE SANCTORUM,has a different main tune (may be the LSB tune); TLH tune added alongside
+add_primary,1476,Thou Who Roll'st the Year Around,111,Aus der Tiefe,70,AUS DER TIEFE,,no main tune; TLH tune becomes the main tune
+add_primary,1477,Thou Who the Night in Prayer Didst Spend,493,St. Petersburg,806,ST. PETERSBURG,,no main tune; TLH tune becomes the main tune
+add_primary,1478,Thou Whose Almighty Word,508,Italian Hymn,414,ITALIAN HYMN,,no main tune; TLH tune becomes the main tune
+ok,1480,Though In Midst of Life We Be,590,Mitten wir im Leben sind,559,MITTEN WIR IM LEBEN SIND,MITTEN WIR IM LEBEN SIND,main tune matches TLH
+add_link,1481,Though Thoughtless Thousands Choose the Road,608,Wareham,921,WAREHAM,SALZBURG,has a different main tune (may be the LSB tune); TLH tune added alongside
+add_primary,1482,Throned upon the Awe-full Tree,174,Gethsemane,309,GETHSEMANE,,no main tune; TLH tune becomes the main tune
+add_primary,1483,Through All the Changing Scenes of Life,29,Ich singe dir,396,ICH SINGE DIR,,no main tune; TLH tune becomes the main tune
+review,1484,Through Jesus' Blood and Merit,372,"Ich dank' dir, lieber Herr",,,,no tune by this name in the tunes table
+add_primary,1486,Through the Day Thy Love hath Spared Us,553,"Komm, o komm, du Geist",455,"KOMM, O KOMM, DU GEIST",,no main tune; TLH tune becomes the main tune
+add_primary,1487,Through the Night of Doubt and Sorrow,481,Baltimore,79,BALTIMORE,,no main tune; TLH tune becomes the main tune
+add_primary,1489,"Thy Body, Given for Me, O Savior",315,Ich sterbe taeglich,397,ICH STERBE TAGLICH,,no main tune; TLH tune becomes the main tune
+add_primary,1494,Thy Table I Approach,310,St. Michael,803,ST. MICHAEL,,no main tune; TLH tune becomes the main tune
+add_primary,1496,Thy Way Not Mine O Lord,532,Ich halte treulich still,393,ICH HALTE TREULICH STILL,,no main tune; TLH tune becomes the main tune
+add_link,1497,Thy Ways O Lord with Wise Design,530,St. Luke,800,ST. LUKE,WAREHAM,has a different main tune (may be the LSB tune); TLH tune added alongside
+add_primary,1499,"Thy Works, Not Mine, O Christ",380,St. John,798,ST. JOHN,,no main tune; TLH tune becomes the main tune
+add_primary,1500,"'Tis Good, Lord, to Be Here",135,Potsdam,676,POTSDAM,,no main tune; TLH tune becomes the main tune
+review,1501,To God the Anthem Raising,112,Helft mir Gott's Guete,,,,no tune by this name in the tunes table
+add_primary,1506,To Our Redeemer's Glorious Name,363,Bedford,91,BEDFORD,,no main tune; TLH tune becomes the main tune
+add_primary,1507,To Shepherds as They Watched by Night,103,Puer nobis nascitur,685,PUER NOBIS NASCITUR,,no main tune; TLH tune becomes the main tune
+add_primary,1508,To the Name of Our Salvation,116,"Sieh, hier bin ich",750,"SIEH, HIER BIN ICH",,no main tune; TLH tune becomes the main tune
+add_primary,1509,To Thee My Heart I Offer,89,Cordis donum,181,CORDIS DONUM,,no main tune; TLH tune becomes the main tune
+add_primary,1510,"To Thee, O Lord, Our Hearts We Raise",573,Harvest Hymn,351,HARVEST HYMN,,no main tune; TLH tune becomes the main tune
+add_primary,1511,"To Thee, Omniscient Lord of All",318,Vater unser,895,VATER UNSER,,no main tune; TLH tune becomes the main tune
+review,1512,"To Thee, Our God, We Fly",580,Croft's 136th,,,,no tune by this name in the tunes table
+add_link,1513,To Thy Temple I Repair,2,Gott sei Dank,327,GOTT SEI DANK,JESUS LOVES ME,has a different main tune (may be the LSB tune); TLH tune added alongside
+add_primary,1516,To Your Temple I Draw Near,2,Gott sei Dank,327,GOTT SEI DANK,KIRKEN DEN ER ET GAMMELT HUS,current main tune is in another meter; TLH tune becomes the main tune
+add_primary,1517,"To Your Temple, Lord, I Come",2,Gott sei Dank,327,GOTT SEI DANK,,no main tune; TLH tune becomes the main tune
+add_primary,1519,Today Thy Mercy Calls Us,279,Anthes,55,ANTHES,,no main tune; TLH tune becomes the main tune
+add_primary,1520,Today Your Mercy Calls Us,279,Anthes,55,ANTHES,,no main tune; TLH tune becomes the main tune
+add_link,1522,Triune God Oh Be Our Stay,247,Gott der Vater wohn',324,GOTT DER VATER WOHN UNS BEI,O DURCHBRECHER,has a different main tune (may be the LSB tune); TLH tune added alongside
+add_primary,1523,"Triune God, Be Thou Our Stay",247,Gott der Vater wohn',324,GOTT DER VATER WOHN UNS BEI,,no main tune; TLH tune becomes the main tune
+add_primary,1524,"Triune God, O Be Our Stay",247,Gott der Vater wohn',324,GOTT DER VATER WOHN UNS BEI,,no main tune; TLH tune becomes the main tune
+add_link,1527,Twas on That Dark That Doleful Night,164,St. Cross,788,ST. CROSS,DEUS TUORUM MILITUM,has a different main tune (may be the LSB tune); TLH tune added alongside
+add_primary,1530,Upon the Cross Extended,171,"O Welt, sieh hier",644,"O WELT, SIEH HIER",,no main tune; TLH tune becomes the main tune
+add_primary,1535,Watchman Tell Us of the Night,71,St. George,792,ST. GEORGE,ABERYSTWYTH,current main tune is in another meter; TLH tune becomes the main tune
+add_link,1538,We All Believe in One True God Father,252,Wir glauben all' an  _einen_ Gott,962,WIR GLAUBEN ALL AN EINEN GOTT,LIEBSTER JESU,has a different main tune (may be the LSB tune); TLH tune added alongside
+add_primary,1539,We All Believe in One True God Maker,251,Wir glauben all' an  _einen_ Gott,962,WIR GLAUBEN ALL AN EINEN GOTT,RATISBON,current main tune is in another meter; TLH tune becomes the main tune
+add_primary,1542,We Are the Lord's His All-Sufficient Merit,453,Eirene,245,EIRENE,,no main tune; TLH tune becomes the main tune
+add_primary,1544,We Bid Thee Welcome in the Name,484,"Herr Jesu Christ, mein's",367,"HERR JESU CHRIST, MEINS",,no main tune; TLH tune becomes the main tune
+add_primary,1545,We Bid You Welcome in the Name,484,"Herr Jesu Christ, mein's",367,"HERR JESU CHRIST, MEINS",,no main tune; TLH tune becomes the main tune
+add_primary,1547,We Christians May Rejoice Today,107,"O Jesu Christ, dein Kripplein",631,"O JESU CHRIST, DEIN KRIPPLEIN",MIT FREUDEN ZART,current main tune is in another meter; TLH tune becomes the main tune
+add_link,1548,We Give Thee But Thine Own,441,Energy,252,ENERGY,SCHUMANN,has a different main tune (may be the LSB tune); TLH tune added alongside
+add_primary,1549,We Give You But Our Own,441,Energy,252,ENERGY,,no main tune; TLH tune becomes the main tune
+add_primary,1551,We Have a Sure Prophetic Word,290,Wo Gott zum Haus,966,WO GOTT ZUM HAUS,,no main tune; TLH tune becomes the main tune
+add_primary,1553,We Now Implore God the Holy Ghost,231,Nun bitten wir,598,NUN BITTEN WIR,,no main tune; TLH tune becomes the main tune
+set_primary,1558,We Praise Thee O God Our Redeemer Creator,568,Kremser,459,KREMSER,KREMSER,current main tune is in another meter; TLH tune becomes the main tune
+add_primary,1561,"We Praise You, Jesus, at Your Birth",80,"Gelobet seist du, Jesu",307,"GELOBET SEIST DU, JESU",,no main tune; TLH tune becomes the main tune
+set_primary,1562,"We Praise You, O God, Our Redeemer",568,Kremser,459,KREMSER,KREMSER,current main tune is in another meter; TLH tune becomes the main tune
+add_primary,1564,We Sing Immanuel Thy Praise,108,Erschienen ist,258,ERSCHIENEN IST,,no main tune; TLH tune becomes the main tune
+add_primary,1565,We Sing the Almighty Power of God,43,Ich singe dir,396,ICH SINGE DIR,ELLACOMBE,current main tune is in another meter; TLH tune becomes the main tune
+review,1566,We Sing the Praise of Him Who Died,178,"O Jesu Christ, mein's",,,MARTYN,no tune by this name in the tunes table
+add_primary,1568,We Thank Thee Jesus Dearest Friend,223,Erschienen ist,258,ERSCHIENEN IST,,no main tune; TLH tune becomes the main tune
+add_primary,1569,"We Thank You Jesus, Dearest Friend",223,Erschienen ist,258,ERSCHIENEN IST,,no main tune; TLH tune becomes the main tune
+add_primary,1575,Welcome Happy Morning,202,Sei du mir gegruesset,739,SEI DU MIR GEGRUSSET,,no main tune; TLH tune becomes the main tune
+add_primary,1578,What a Friend We Have in Jesus,457,Friend,294,FRIEND,,no main tune; TLH tune becomes the main tune
+add_primary,1580,What Is the World to Me,430,Was frag' ich nach der Welt,924,WAS FRAG ICH NACH DER WELT,,no main tune; TLH tune becomes the main tune
+add_primary,1583,What Our Father Does is Well,571,Ratisbon,691,RATISBON,ES IST DAS HEIL,current main tune is in another meter; TLH tune becomes the main tune
+add_primary,1584,Whatever God Ordains is Right,521,Was Gott tut,925,WAS GOTT TUT,,no main tune; TLH tune becomes the main tune
+add_primary,1588,When All Thy Mercies O My God,31,Winchester Old,953,WINCHESTER OLD,,no main tune; TLH tune becomes the main tune
+add_link,1589,When All Your Mercies O My God,31,Winchester Old,953,WINCHESTER OLD,BELMONT,has a different main tune (may be the LSB tune); TLH tune added alongside
+add_primary,1595,When I Suffer Pains and Losses,523,Warum sollt' ich mich denn graemen,923,WARUM SOLLT ICH MICH DENN GRAMEN,,no main tune; TLH tune becomes the main tune
+add_primary,1596,When in the Hour of Deepest Need,522,Wenn wir in hoechsten Noeten,938,WENN WIR IN HOCHSTEN NOTEN,,no main tune; TLH tune becomes the main tune
+add_primary,1597,When in the Hour of Utmost Need,522,Wenn wir in hoechsten Noeten,938,WENN WIR IN HOCHSTEN NOTEN,,no main tune; TLH tune becomes the main tune
+add_primary,1602,When My Last Hour Is Close at Hand,594,Wenn mein Stuendlein,937,WENN MEIN STUNDLEIN,,no main tune; TLH tune becomes the main tune
+review,1603,When o'er My Sins I Sorrow,152,Wenn meine Suend',,,,no tune by this name in the tunes table
+review,1605,When Over Sin I Sorrow,152,Wenn meine Suend',,,,no tune by this name in the tunes table
+add_link,1607,When Sinners See Their Lost Condition,65,"We weiss, wie nahe",941,"WER WEISS, WIE NAHE",GOTT SEI DANK,has a different main tune (may be the LSB tune); TLH tune added alongside (matched by close spelling)
+add_primary,1608,When Streaming from the Eastern Skies,543,All' Ehr' und Lob,32,ALL EHR UND LOB,,no main tune; TLH tune becomes the main tune
+add_primary,1616,Where Wilt Thou Go Since Night Draws Near,197,Ach bleib bei uns,18,ACH BLEIB BEI UNS,,no main tune; TLH tune becomes the main tune
+add_link,1618,While Shepherds Watched Their Flocks by Night,109,Bethlehem,100,BETHLEHEM,WINCHESTER OLD,has a different main tune (may be the LSB tune); TLH tune added alongside
+add_link,1619,While with Ceaseless Course the Sun,113,"Christe, wahres Seelenlicht",164,"CHRISTE, WAHRES SEELENLICHT",GOTT SEI DANK,has a different main tune (may be the LSB tune); TLH tune added alongside
+review,1620,While Yet the Morn is Breaking,544,"Geduld, die soll'n wir haben",,,,no tune by this name in the tunes table
+add_primary,1622,Who Is This Host Arrayed in White,656,Great White Host,335,GREAT WHITE HOST,,no main tune; TLH tune becomes the main tune
+add_primary,1623,Who Is This that Comes from Edom,209,Neander,577,NEANDER,,no main tune; TLH tune becomes the main tune
+add_link,1624,Who Knows when Death May Overtake Me,598,"Wer weiss, wie nahe",941,"WER WEISS, WIE NAHE",WIE SCHÖN LEUCHTET,has a different main tune (may be the LSB tune); TLH tune added alongside
+add_primary,1625,Who Trusts in God a Strong Abode,437,Was mein Gott will,926,WAS MEIN GOTT WILL,,no main tune; TLH tune becomes the main tune
+add_primary,1627,Why do We Mourn Departing Friends,593,"Domine, clamavi",224,"DOMINE, CLAMAVI",,no main tune; TLH tune becomes the main tune
+add_primary,1628,Why Should Cross and Trial Grieve Me,523,Warum sollt' ich mich denn graemen,923,WARUM SOLLT ICH MICH DENN GRAMEN,,no main tune; TLH tune becomes the main tune
+add_primary,1634,With Broken Heart and Contrite Sigh,323,St. Luke,800,ST. LUKE,,no main tune; TLH tune becomes the main tune
+add_link,1640,Within the Father's House,133,Franconia,287,FRANCONIA,LIEBSTER JESU,has a different main tune (may be the LSB tune); TLH tune added alongside
+add_primary,1646,Word Supreme Before Creation,271,"Sieh, hier bin ich",750,"SIEH, HIER BIN ICH",,no main tune; TLH tune becomes the main tune
+add_primary,1648,Ye Lands to the Lord Make a Jubilant Noise,44,"Guds Menighed, syng",338,"GUDS MENIGHED, SYNG",OLD HUNDREDTH,current main tune is in another meter; TLH tune becomes the main tune
+add_primary,1650,Ye Sons and Daughters of the King,208,Gelobt sei Gott,308,GELOBT SEI GOTT,O FILII ET FILIAE,current main tune is in another meter; TLH tune becomes the main tune
+ok,1652,Ye Watchers and Ye Holy Ones,475,Lasst uns erfreuen,475,LASST UNS ERFREUEN,LASST UNS ERFREUEN,main tune matches TLH
+add_primary,1653,Yea as I Live Jehovah Saith,331,St. Luke,800,ST. LUKE,,no main tune; TLH tune becomes the main tune
+add_primary,1655,You Are the Way to You Alone,355,Dundee,234,DUNDEE,,no main tune; TLH tune becomes the main tune
+add_primary,1656,You Are the Way; Through You Alone,355,Dundee,234,DUNDEE,,no main tune; TLH tune becomes the main tune
+add_link,1661,You Will I Love My Strength,399,Ich will dich lieben,398,ICH WILL DICH LIEBEN,ST. CATHERINE,has a different main tune (may be the LSB tune); TLH tune added alongside
+add_primary,1670,Your Table I Approach,310,St. Michael,803,ST. MICHAEL,,no main tune; TLH tune becomes the main tune
+add_primary,1672,Your Works Not Mine O Christ,380,St. John,798,ST. JOHN,,no main tune; TLH tune becomes the main tune
+add_primary,1673,Yours Forever God of Love,338,Vienna,904,VIENNA,,no main tune; TLH tune becomes the main tune
+add_primary,1674,Zion Mourns in Fear and Anguish,268,Zion klagt,984,ZION KLAGT,,no main tune; TLH tune becomes the main tune
+ok,1675,Zion Stands by Hills Surrounded,474,Zion,983,ZION,ZION,main tune matches TLH
+ok,1833,Crown Him with Many Crowns,341,Diademata,212,DIADEMATA,DIADEMATA,main tune matches TLH
+ok,1837,"Holy, Holy, Holy",246,Nicaea,3,NICAEA,NICAEA,main tune matches TLH
+ok,1842,"O God, Our Help in Ages Past",123,St. Anne,778,ST. ANNE,ST. ANNE,main tune matches TLH
+ok,1853,"Praise to the Lord, the Almighty",39,"Lobe den Herren, den",7,LOBE DEN HERREN,LOBE DEN HERREN,main tune matches TLH
+add_primary,1868,Beautiful Savior,657,Schoenster Herr Jesu,2,SCHÖNSTER HERR JESU,,no main tune; TLH tune becomes the main tune
+ok,1874,Hark! The Herald Angels Sing,94,Mendelssohn,539,MENDELSSOHN,MENDELSSOHN,main tune matches TLH
+add_link,1875,"O Sacred Head, Now Wounded",172,Herzlich tut mich,373,HERZLICH TUT MICH,PASSION CHORALE,has a different main tune (may be the LSB tune); TLH tune added alongside
+ok,1877,A Mighty Fortress Is Our God,262,Ein' feste Burg,1,EIN FESTE BURG,EIN FESTE BURG,main tune matches TLH
+add_primary,1881,Now Thank We All Our God,36,Nun danket alle Gott,4,NUN DANKET ALLE GOTT,,no main tune; TLH tune becomes the main tune
+ok,1941,A Lamb Goes Uncomplaining Forth,142,An Wasserfluessen Babylon,48,AN WASSERFLÜSSEN BABYLON,AN WASSERFLÜSSEN BABYLON,main tune matches TLH
+add_link,1943,Alas! And Did My Savior Bleed,154,Southwell,770,SOUTHWELL,MARTYRDOM,has a different main tune (may be the LSB tune); TLH tune added alongside
+ok,1945,All Hail the Power of Jesus' Name,339,Coronation,183,CORONATION,CORONATION,main tune matches TLH
+ok,1980,Christ Jesus lay in Death's Strong Bands,195,Christ lag in Todesbanden,156,CHRIST LAG IN TODESBANDEN,CHRIST LAG IN TODESBANDEN,main tune matches TLH
+ok,1999,"Dear Christians, One and All, Rejoice",387,Nun freut euch,600,NUN FREUT EUCH,NUN FREUT EUCH,main tune matches TLH
+review,2013,From Heaven Above to Earth I Come,85,"Vom Himmel hoch, da komm' ich her",,,VON HIMMEL HOCH,no tune by this name in the tunes table
+add_link,2017,Glorious Things of You are Spoken,469,Galilean,299,GALILEAN,BLAENWERN,has a different main tune (may be the LSB tune); TLH tune added alongside
+ok,2028,Hail to the Lord's Anointed,59,"Freut euch, ihr lieben",293,"FREUT EUCH, IHR LIEBEN","FREUT EUCH, IHR LIEBEN",main tune matches TLH
+add_link,2048,If God Himself Be For Me,528,Valet will ich dir geben,891,VALET WILL ICH DIR GEBEN,IST GOT FÜR MICH,has a different main tune (may be the LSB tune); TLH tune added alongside
+ok,2049,If Thou But Trust in God to Guide Thee,518,Wer nur den lieben Gott,940,WER NUR DEN LIEBEN GOTT,WER NUR DEN LIEBEN GOTT,main tune matches TLH
+add_link,2064,Jesus Calls Us o'er the Tumult,270,Stuttgart,817,STUTTGART,GALILEE,has a different main tune (may be the LSB tune); TLH tune added alongside
+ok,2066,Jesus Lives! The Victory's Won,201,"Jesus, meine Zuversicht",437,"JESUS, MEINE ZUVERSICHT","JESUS, MEINE ZUVERSICHT",main tune matches TLH
+ok,2081,"Lo, How a Rose e're Blooming",645,Es ist ein' Ros',261,ES IST EIN ROS,ES IST EIN ROS,main tune matches TLH
+ok,2102,My Faith Looks Up to Thee,394,Olivet,656,OLIVET,OLIVET,main tune matches TLH
+ok,2114,Now Rest Beneath Night's Shadow,554,"O Welt, ich muss dich lassen",643,"O WELT, ICH MUSS DICH LASSEN","O WELT, ICH MUSS DICH LASSEN",main tune matches TLH
+ok,2123,"O Come, All Ye Faithful",102,Adeste fideles,24,ADESTE FIDELES,ADESTE FIDELES,main tune matches TLH
+ok,2131,O Little Town of Bethlehem,647,St. Louis,799,ST. LOUIS,ST. LOUIS,main tune matches TLH
+ok,2132,"O Morning Star, How Fair and Bright",343,Wie schoen leuchtet,949,WIE SCHÖN LEUCHTET,WIE SCHÖN LEUCHTET,main tune matches TLH
+add_link,2134,O Splendor of God's Glory Bright,550,O Heilige Dreifaltigkeit,626,O HEILIGE DREIFALTIGKEIT,SPLENDOR PATERNAE,has a different main tune (may be the LSB tune); TLH tune added alongside
+ok,2135,Of the Father's Love Begotten,98,Divinum mysterium,222,DIVINUM MYSTERIUM,DIVINUM MYSTERIUM,main tune matches TLH
+add_link,2137,On Jordan's Bank the Baptist's Cry,63,Puer nobis nascitur,685,PUER NOBIS NASCITUR,PUER NOBIS,has a different main tune (may be the LSB tune); TLH tune added alongside
+ok,2146,"Our Father, Who From Heaven Above",458,Vater unser,895,VATER UNSER,VATER UNSER,main tune matches TLH
+ok,2147,"Our Father, Who From Heaven Above",458,Vater unser,895,VATER UNSER,VATER UNSER,main tune matches TLH
+ok,2167,"Rock of Ages, Cleft for Me",376,Toplady,865,TOPLADY,TOPLADY,main tune matches TLH
+ok,2169,"Savior of the Nations, Come",95,"Nun komm, der Heiden Heiland",601,"NUN KOMM, DER HEIDEN HEILAND","NUN KOMM, DER HEIDEN HEILAND",main tune matches TLH
+ok,2175,"Silent Night, Holy Night",646,Stille Nacht,814,STILLE NACHT,STILLE NACHT,main tune matches TLH
+ok,2184,The Church's One Foundation,473,Aurelia,69,AURELIA,AURELIA,main tune matches TLH
+add_link,2185,The Day of Resurrection,205,Lancashire,471,LANCASHIRE,ELLACOMBE,has a different main tune (may be the LSB tune); TLH tune added alongside
+ok,2188,The Head that Once was Crowned with Thorns,219,St. Magnus,801,ST. MAGNUS,ST. MAGNUS,main tune matches TLH
+add_link,2194,"The Strife is O'er, the Battle Done",210,Palestrina,666,PALESTRINA,VICTORY,has a different main tune (may be the LSB tune); TLH tune added alongside
+ok,2258,All Glory Laud and Honor,160,Valet will ich dir geben,891,VALET WILL ICH DIR GEBEN,VALET WILL ICH DIR GEBEN,main tune matches TLH
+add_primary,2259,Comfort Comfort O My People,61,Freu dich sehr,290,FREU DICH SEHR,,no main tune; TLH tune becomes the main tune
+ok,2260,Holy Holy Holy Lord God Almighty,246,Nicaea,3,NICAEA,NICAEA,main tune matches TLH
+ok,2262,Lo How a Rose Ere Blooming,645,Es ist ein' Ros',261,ES IST EIN ROS,ES IST EIN ROS,main tune matches TLH
+add_link,2264,O Sacred Head Now Wounded,172,Herzlich tut mich,373,HERZLICH TUT MICH,PASSION CHORALE,has a different main tune (may be the LSB tune); TLH tune added alongside
+add_primary,2291,Now Thank We All Our God,36,Nun danket alle Gott,4,NUN DANKET ALLE GOTT,,no main tune; TLH tune becomes the main tune
+add_primary,1827,Abide with Me,552,Eventide,270,EVENTIDE,,no main tune; TLH tune becomes the main tune
+add_primary,1808,All People That on Earth Do Dwell,14,Old Hundredth,655,OLD HUNDREDTH,,no main tune; TLH tune becomes the main tune
+add_primary,1826,Awake My Soul and with the Sun,536,Morning Hymn,565,MORNING HYMN,,no main tune; TLH tune becomes the main tune
+add_primary,188,Christ by Heavenly Hosts Adored,566,St. George,792,ST. GEORGE,,no main tune; TLH tune becomes the main tune
+ok,1892,"Christ, Whose Glory Fills the Skies",359,Ratisbon,691,RATISBON,RATISBON,main tune matches TLH
+ok,1841,For All the Saints,463,Sine nomine,751,SINE NOMINE,SINE NOMINE,main tune matches TLH
+add_primary,1890,"Jesus, Priceless Treasure",347,"Jesu, meine Freude",428,"JESU, MEINE FREUDE",,no main tune; TLH tune becomes the main tune
+add_link,2263,Love Divine All Loves Excelling,351,O du Liebe,619,O DU LIEBE,HYFRYDOL,has a different main tune (may be the LSB tune); TLH tune added alongside
+add_primary,1107,O That I Had a Thousand Voices,243,O dass ich tausend,613,O DASS ICH TAUSEND,,no main tune; TLH tune becomes the main tune
+add_primary,1810,Praise God from Whom All Blessings Flow,644,Old Hundredth,655,OLD HUNDREDTH,,no main tune; TLH tune becomes the main tune
+remove_link,2,"""Away from Us!"" the Demon Cried",,,538,MELITA,,secondary tune in another meter (hymn L.M. (8.8.8.8); tune 8.8.8.8.8.8)
+remove_link,3,"""Come, Follow Me,"" the Savior Spake",,,76,AZMON,,secondary tune in another meter (hymn L.M. (8.8.8.8); tune C.M.)
+remove_link,3,"""Come, Follow Me,"" the Savior Spake",,,414,ITALIAN HYMN,,secondary tune in another meter (hymn L.M. (8.8.8.8); tune 6.6.4.6.6.6.4)
+remove_link,7,A Child Is Born in Bethlehem,,,687,QUEM PASTORES,,secondary tune in another meter (hymn L.M. (8.8.8.8); tune 8.8.8.7)
+remove_link,11,A Hymn of Glory Let Us Sing,,,389,HYFRYDOL,,secondary tune in another meter (hymn L.M. (8.8.8.8); tune 8.7.8.7 D)
+remove_link,11,A Hymn of Glory Let Us Sing,,,696,REGENT SQUARE,,secondary tune in another meter (hymn L.M. (8.8.8.8); tune 8.7.8.7.8.7)
+remove_link,15,A Pilgrim and a Stranger,,,785,ST. COLUMBA,,secondary tune in another meter (hymn C.M.; tune 8.7.8.7)
+remove_link,18,Abide with Us Our Savior,,,270,EVENTIDE,,secondary tune in another meter (hymn L.M. (8.8.8.8); tune 10.10.10.10)
+remove_link,54,All Ye Who on This Earth do Dwell,,,211,DEUS TUORUM MILITUM,,secondary tune in another meter (hymn C.M.; tune L.M.)
+remove_link,77,"And Wilt Thou Pardon, Lord",,,785,ST. COLUMBA,,secondary tune in another meter (hymn L.M.; tune 8.7.8.7)
+remove_link,85,"Arise, Your Light Is Come!",,,476,LAUDA ANIMA,,secondary tune in another meter (hymn 8.7.8.7 D; tune 8.7.8.7.8.7)
+remove_link,94,As Men of Old Their Firstfruits Brought,,,448,KINGSFOLD,,secondary tune in another meter (hymn L.M. (8.8.8.8); tune D.C.M.)
+remove_link,100,As We Begin Another Week,,,448,KINGSFOLD,,secondary tune in another meter (hymn 8.7.8.7; tune D.C.M.)
+remove_link,105,At the Cross Her Station Keeping,,,390,HYMN TO JOY,,secondary tune in another meter (hymn 8.8.8.8; tune 8.7.8.7 D)
+remove_link,113,Awake Thou Spirit Who Didst Fire,,,10,KIRKEN DEN ER ET GAMMELT HUS,,secondary tune in another meter (hymn 8.7.8.7.8.8.7; tune 8.8.8.8.8.8)
+remove_link,119,Baptized in Water,,,817,STUTTGART,,secondary tune in another meter (hymn L.M. (8.8.8.8); tune 8.7.8.7)
+remove_link,121,Baptized into Your Name Most Holy,,,557,MIT FREUDEN ZART,,secondary tune in another meter (hymn L.M. (8.8.8.8); tune 8.7.8.7.8.8.7)
+remove_link,121,Baptized into Your Name Most Holy,,,389,HYFRYDOL,,secondary tune in another meter (hymn L.M. (8.8.8.8); tune 8.7.8.7 D)
+remove_link,123,Be Not Dismayed Thou Little Flock,,,801,ST. MAGNUS,,secondary tune in another meter (hymn L.M. (8.8.8.8); tune C.M.)
+remove_link,129,Before Jehovah's Awefull Throne,,,233,DUKE STREET,,secondary tune in another meter (hymn C.M.; tune L.M.)
+remove_link,134,Before Thee God Who Knowest All,,,5,PASSION CHORALE,,secondary tune in another meter (hymn L.M. (8.8.8.8); tune 7.6.7.6 D)
+remove_link,140,Behold a Branch is Growing,,,389,HYFRYDOL,,secondary tune in another meter (hymn L.M. (8.8.8.8); tune 8.7.8.7 D)
+remove_link,140,Behold a Branch is Growing,,,145,CAROL,,secondary tune in another meter (hymn L.M. (8.8.8.8); tune C.M.D.)
+remove_link,156,Blessed Be the God of Israel,,,389,HYFRYDOL,,secondary tune in another meter (hymn 8.7.8.7.8.8.7; tune 8.7.8.7 D)
+remove_link,176,Built on the Rock,,,253,ENGELBERG,,secondary tune in another meter (hymn 7.6.7.6.7.7.7.6; tune 10.10.10 with alleluias)
+remove_link,178,By All Your Saints in Warfare,,,921,WAREHAM,,secondary tune in another meter (hymn 8.7.8.7.8.7; tune L.M.)
+remove_link,185,Christ Alone the World's Redeemer,,,790,ST. FLAVIAN,,secondary tune in another meter (hymn L.M. (8.8.8.8); tune C.M.)
+remove_link,194,Christ Is Our Cornerstone,,,921,WAREHAM,,secondary tune in another meter (hymn C.M.; tune L.M.)
+remove_link,199,Christ is the King O Friends Rejoice,,,448,KINGSFOLD,,secondary tune in another meter (hymn 8.7.8.7.D; tune D.C.M.)
+remove_link,203,Christ Sits at God's Right Hand,,,790,ST. FLAVIAN,,secondary tune in another meter (hymn L.M. (8.8.8.8); tune C.M.)
+remove_link,205,Christ the Lord is Risen Again,,,6,EASTER HYMN,,secondary tune in another meter (hymn 8.8.8.8; tune 7.7.7.7 with alleluias)
+remove_link,207,Christ the Lord to Us is Born,,,600,NUN FREUT EUCH,,secondary tune in another meter (hymn L.M. (8.8.8.8); tune 8.7.8.7.8.8.7)
+remove_link,209,Christ Thou Art the Sure Foundation,,,286,FOUNDATION,,secondary tune in another meter (hymn 8.8.8.8; tune 11.11.11.11)
+remove_link,212,"Christ, the Life of All the Living",,,776,ST. AGNES,,secondary tune in another meter (hymn 8.7.8.7.8.8.7; tune C.M.)
+remove_link,216,"Christ, When for Us You Were Baptized",,,790,ST. FLAVIAN,,secondary tune in another meter (hymn L.M. (8.8.8.8); tune C.M.)
+remove_link,220,Christians Sing Out with Exultation,,,790,ST. FLAVIAN,,secondary tune in another meter (hymn L.M. (8.8.8.8); tune C.M.)
+remove_link,235,Come My Soul with All Thy Care,,,76,AZMON,,secondary tune in another meter (hymn L.M. (8.8.8.8); tune C.M.)
+remove_link,237,Come Now Almighty King,,,211,DEUS TUORUM MILITUM,,secondary tune in another meter (hymn 8.7.8.7; tune L.M.)
+remove_link,240,Come O Come Thou Quickening Spirit,,,776,ST. AGNES,,secondary tune in another meter (hymn 8.7.8.7.8.8.7; tune C.M.)
+remove_link,241,Come O Long Expected Jesus,,,389,HYFRYDOL,,secondary tune in another meter (hymn 8.8.8.8 (L.M.); tune 8.7.8.7 D)
+remove_link,247,Come Risen Lord and Deign to Be Our Guest,,,336,GREENSLEEVES,,secondary tune in another meter (hymn 5.5.5.5; tune 8.7.8.7 with refrain)
+remove_link,260,"Come, Lord Jesus, Be Our Guest",,,557,MIT FREUDEN ZART,,secondary tune in another meter (hymn 7.7.7.7; tune 8.7.8.7.8.8.7)
+remove_link,263,"Come, Thou Almighty King",,,348,HANOVER,,secondary tune in another meter (hymn 6.6.4.6.6.6.4; tune 10.10.11.11)
+remove_link,276,Commit Whatever Grieves Thee,,,509,LOVE UNKNOWN,,secondary tune in another meter (hymn L.M. (8.8.8.8); tune 6.6.6.6.4.4.4.4)
+remove_link,280,Creator of the Starry Height,,,790,ST. FLAVIAN,,secondary tune in another meter (hymn L.M. (8.8.8.8); tune C.M.)
+remove_link,288,Day of Wrath,,,865,TOPLADY,,secondary tune in another meter (hymn 8.8.7; tune 7.7.7.7.7.7)
+remove_link,294,Dear Lord to Your True Servants Give,,,5,PASSION CHORALE,,secondary tune in another meter (hymn L.M.; tune 7.6.7.6 D)
+remove_link,304,Dominus Regit Me,,,785,ST. COLUMBA,,secondary tune in another meter (hymn C.M.; tune 8.7.8.7)
+remove_link,305,Draw Near and Take the Body of the Lord,,,790,ST. FLAVIAN,,secondary tune in another meter (hymn L.M. (8.8.8.8); tune C.M.)
+remove_link,317,Eternal Ruler of the Ceaseless Round,,,538,MELITA,,secondary tune in another meter (hymn 10.10.10.10; tune 8.8.8.8.8.8)
+remove_link,324,Faith and Truth and Life Bestowing,,,389,HYFRYDOL,,secondary tune in another meter (hymn 8.7.8.7.8.8.7; tune 8.7.8.7 D)
+remove_link,328,Father Eternal Ruler of Creation,,,476,LAUDA ANIMA,,secondary tune in another meter (hymn 8.7.8.7 D; tune 8.7.8.7.8.7)
+remove_link,336,Father Son and Holy Ghost,,,953,WINCHESTER OLD,,secondary tune in another meter (hymn L.M. (8.8.8.8); tune C.M.)
+remove_link,341,"Father, We Praise Thee",,,870,TRURO,,secondary tune in another meter (hymn 8.7.8.7; tune L.M.)
+remove_link,342,"Father, We Praise You",,,390,HYMN TO JOY,,secondary tune in another meter (hymn 8.7.8.7; tune 8.7.8.7 D)
+remove_link,349,Filled With the Spirit's Power with One Accord,,,389,HYFRYDOL,,secondary tune in another meter (hymn 8.8.8.8.8.8; tune 8.7.8.7 D)
+remove_link,360,For Me to Live Is Jesus,,,345,HAMBURG,,secondary tune in another meter (hymn 8.7.8.7; tune L.M.)
+remove_link,362,For the Beauty of the Earth,,,389,HYFRYDOL,,secondary tune in another meter (hymn 7.7.7.7; tune 8.7.8.7 D)
+remove_link,366,For the Fruits of His Creation,,,253,ENGELBERG,,secondary tune in another meter (hymn 8.7.8.7 D; tune 10.10.10 with alleluias)
+remove_link,368,For Thy Mercy and Thy Grace,,,790,ST. FLAVIAN,,secondary tune in another meter (hymn L.M.; tune C.M.)
+remove_link,382,"From Depths of Woe, Lord God, I Cry",,,76,AZMON,,secondary tune in another meter (hymn 8.7.8.7.8.8.7; tune C.M.)
+remove_link,390,From Shepherding of Stars that Gaze,,,778,ST. ANNE,,secondary tune in another meter (hymn L.M.; tune C.M.)
+remove_link,397,Glorious Things of Thee are Spoken,,,696,REGENT SQUARE,,secondary tune in another meter (hymn 8.7.8.7 D; tune 8.7.8.7.8.7)
+remove_link,398,Glory Be to God in Heaven,,,557,MIT FREUDEN ZART,,secondary tune in another meter (hymn L.M. (8.8.8.8); tune 8.7.8.7.8.8.7)
+remove_link,399,Glory Be to God the Father,,,476,LAUDA ANIMA,,secondary tune in another meter (hymn 8.7.8.7.8.8.7; tune 8.7.8.7.8.7)
+remove_link,402,"Glory to God, We Give You Thanks and Praise",,,389,HYFRYDOL,,secondary tune in another meter (hymn 8.7.8.7.8.8.7; tune 8.7.8.7 D)
+remove_link,407,God Bless Our Native Land,,,575,NATIONAL HYMN,,secondary tune in another meter (hymn C.M.; tune 10.10.10.10)
+remove_link,411,God Is Here! As We Your People,,,921,WAREHAM,,secondary tune in another meter (hymn 8.7.8.7 D; tune L.M.)
+remove_link,413,God Loved the World So that He Gave,,,76,AZMON,,secondary tune in another meter (hymn L.M. (8.8.8.8); tune C.M.)
+remove_link,416,God My Lord My Strength My Place of Hiding,,,5,PASSION CHORALE,,secondary tune in another meter (hymn L.M. (8.8.8.8); tune 7.6.7.6 D)
+remove_link,420,God of Our Fathers Whose Almighty Hand,,,476,LAUDA ANIMA,,secondary tune in another meter (hymn 10.10.10.10; tune 8.7.8.7.8.7)
+remove_link,421,God of Our Life All Glorious Lord,,,448,KINGSFOLD,,secondary tune in another meter (hymn L.M. (8.8.8.8); tune D.C.M.)
+remove_link,429,God We Praise You,,,684,PUER NOBIS,,secondary tune in another meter (hymn 8.8.8.8.8.8; tune L.M.)
+remove_link,449,Grant Lord Jesus that My Healing,,,5,PASSION CHORALE,,secondary tune in another meter (hymn L.M. (8.8.8.8); tune 7.6.7.6 D)
+remove_link,458,Greet Now the Swiftly Changing Year,,,790,ST. FLAVIAN,,secondary tune in another meter (hymn 7.6.7.6 D; tune C.M.)
+remove_link,461,Guide Me O Thou Great Jehovah,,,117,BREAD OF LIFE,,secondary tune in another meter (hymn 8.7.8.7.4.7; tune 6.4.6.4 D)
+remove_link,464,Hail the Day So Rich in Grace,,,260,ES IST DAS HEIL,,secondary tune in another meter (hymn L.M.; tune 8.7.8.7.8.8.7)
+remove_link,476,Hark the Sound of Holy Voices,,,389,HYFRYDOL,,secondary tune in another meter (hymn 8.7.8.7; tune 8.7.8.7 D)
+remove_link,488,He Whose Praise the Shepherds Sounded,,,557,MIT FREUDEN ZART,,secondary tune in another meter (hymn L.M.; tune 8.7.8.7.8.8.7)
+remove_link,489,He Will Hold Me Fast,,,538,MELITA,,secondary tune in another meter (hymn 8.7.8.7 D; tune 8.8.8.8.8.8)
+remove_link,498,Here from All Nations,,,389,HYFRYDOL,,secondary tune in another meter (hymn 8.7.8.7.8.7; tune 8.7.8.7 D)
+remove_link,500,Here is the Tenfold Sure Command,,,600,NUN FREUT EUCH,,secondary tune in another meter (hymn L.M. (8.8.8.8); tune 8.7.8.7.8.8.7)
+remove_link,504,"He's Risen, He's Risen",,,389,HYFRYDOL,,secondary tune in another meter (hymn 8.7.8.7.8.8.7; tune 8.7.8.7 D)
+remove_link,524,Hosanna to the Living Lord,,,790,ST. FLAVIAN,,secondary tune in another meter (hymn 8.7.8.7; tune C.M.)
+remove_link,529,How Blest Are They Who Hear God's Word,,,10,KIRKEN DEN ER ET GAMMELT HUS,,secondary tune in another meter (hymn 7.6.7.6.7.7.7.6; tune 8.8.8.8.8.8)
+remove_link,531,"How Can I Thank You, Lord",,,557,MIT FREUDEN ZART,,secondary tune in another meter (hymn L.M. (8.8.8.8); tune 8.7.8.7.8.8.7)
+remove_link,534,How Fair the Church of Christ Shall Stand,,,260,ES IST DAS HEIL,,secondary tune in another meter (hymn L.M. (8.8.8.8); tune 8.7.8.7.8.8.7)
+remove_link,547,How Wide the Love of Christ,,,790,ST. FLAVIAN,,secondary tune in another meter (hymn L.M. (8.8.8.8); tune C.M.)
+remove_link,575,I Love as You Have Promised Lord,,,10,KIRKEN DEN ER ET GAMMELT HUS,,secondary tune in another meter (hymn 8.7.8.7.8.8.7; tune 8.8.8.8.8.8)
+remove_link,586,"I Trust, O Lord, Your Holy Name",,,5,PASSION CHORALE,,secondary tune in another meter (hymn L.M. (8.8.8.8); tune 7.6.7.6 D)
+remove_link,596,If Then You Have Been Raised with Christ,,,9,WACHET AUF,,secondary tune in another meter (hymn L.M. (8.8.8.8); tune 8.9.8.9.6.6.4.8.8.4)
+remove_link,609,In His Temple Now Behold Him,,,557,MIT FREUDEN ZART,,secondary tune in another meter (hymn L.M. (8.8.8.8); tune 8.7.8.7.8.8.7)
+remove_link,620,In the Quiet Consecration,,,139,CANONBURY,,secondary tune in another meter (hymn 8.7.8.7 D; tune L.M.)
+remove_link,622,In the Shattered Bliss of Eden,,,476,LAUDA ANIMA,,secondary tune in another meter (hymn L.M. (8.8.8.8); tune 8.7.8.7.8.7)
+remove_link,626,In This Our Happy Christmastide,,,790,ST. FLAVIAN,,secondary tune in another meter (hymn L.M.; tune C.M.)
+remove_link,628,In Vain Would Boasting Reason Find,,,790,ST. FLAVIAN,,secondary tune in another meter (hymn L.M.; tune C.M.)
+remove_link,637,It Is Not Death to Die,,,270,EVENTIDE,,secondary tune in another meter (hymn C.M.; tune 10.10.10.10)
+remove_link,637,It Is Not Death to Die,,,785,ST. COLUMBA,,secondary tune in another meter (hymn C.M.; tune 8.7.8.7)
+remove_link,656,Jesus Christ Our Lord Most Holy,,,5,PASSION CHORALE,,secondary tune in another meter (hymn 8.8.8.8; tune 7.6.7.6 D)
+remove_link,664,Jesus in Thy Dying Woes,,,5,PASSION CHORALE,,secondary tune in another meter (hymn L.M. (8.8.8.8); tune 7.6.7.6 D)
+remove_link,690,Jesus Thou Joy of Loving Hearts,,,139,CANONBURY,,secondary tune in another meter (hymn 8.8.8.8.8.8; tune L.M.)
+remove_link,700,"Jesus, in Your Dying Woes",,,5,PASSION CHORALE,,secondary tune in another meter (hymn L.M. (8.8.8.8); tune 7.6.7.6 D)
+remove_link,710,"Jesus, Your Blood and Righteousness",,,76,AZMON,,secondary tune in another meter (hymn L.M. (8.8.8.8); tune C.M.)
+remove_link,716,Joyous Light of Heavenly Glory,,,390,HYMN TO JOY,,secondary tune in another meter (hymn 8.7.8.7.8.7; tune 8.7.8.7 D)
+remove_link,719,Judge Eternal Throned in Splendor,,,249,ELLACOMBE,,secondary tune in another meter (hymn 8.7.8.7 D; tune 7.6.7.6 D)
+remove_link,721,King of Glory King of Peace,,,389,HYFRYDOL,,secondary tune in another meter (hymn 6.6.8.6 D; tune 8.7.8.7 D)
+remove_link,734,Lead On O King Eternal,,,471,LANCASHIRE,,secondary tune in another meter (hymn 8.7.8.7 D; tune 7.6.7.6 D)
+remove_link,737,Let All Together Praise Our God,,,4,NUN DANKET ALLE GOTT,,secondary tune in another meter (hymn L.M. (8.8.8.8); tune 6.7.6.7.6.6.6.6)
+remove_link,737,Let All Together Praise Our God,,,557,MIT FREUDEN ZART,,secondary tune in another meter (hymn L.M. (8.8.8.8); tune 8.7.8.7.8.8.7)
+remove_link,739,Let Me Be Thine Forever,,,557,MIT FREUDEN ZART,,secondary tune in another meter (hymn L.M. (8.8.8.8); tune 8.7.8.7.8.8.7)
+remove_link,740,Let Me Be Yours Forever,,,76,AZMON,,secondary tune in another meter (hymn L.M.; tune C.M.)
+remove_link,746,Let the Vineyards Be Fruitful,,,389,HYFRYDOL,,secondary tune in another meter (hymn L.M. (8.8.8.8); tune 8.7.8.7 D)
+remove_link,754,Lift Every Voice and Sing,,,117,BREAD OF LIFE,,secondary tune in another meter (hymn C.M.D. (8.8.8.8.8.8); tune 6.4.6.4 D)
+remove_link,769,Lo! He Comes with Clouds Descending,,,389,HYFRYDOL,,secondary tune in another meter (hymn 8.8.8.8.8.8; tune 8.7.8.7 D)
+remove_link,769,Lo! He Comes with Clouds Descending,,,696,REGENT SQUARE,,secondary tune in another meter (hymn 8.8.8.8.8.8; tune 8.7.8.7.8.7)
+remove_link,770,"Lo, How a Rose e're Blooming",,,145,CAROL,,secondary tune in another meter (hymn 8.7.8.7.8.8.7; tune C.M.D.)
+remove_link,775,Look O Look the Sight is Glorious,,,389,HYFRYDOL,,secondary tune in another meter (hymn 8.7.8.7; tune 8.7.8.7 D)
+remove_link,778,"Look, Ye Saints, the Sight Is Glorious",,,696,REGENT SQUARE,,secondary tune in another meter (hymn 8.7.8.7; tune 8.7.8.7.8.7)
+remove_link,780,Lord as Thou Wilt Deal Thou with Me,,,785,ST. COLUMBA,,secondary tune in another meter (hymn L.M.; tune 8.7.8.7)
+remove_link,785,Lord God We All to Thee Give Praise,,,557,MIT FREUDEN ZART,,secondary tune in another meter (hymn L.M. (8.8.8.8); tune 8.7.8.7.8.8.7)
+remove_link,787,"Lord God, to Thee We Give All Praise",,,389,HYFRYDOL,,secondary tune in another meter (hymn 7.6.7.6.7.6.7.6; tune 8.7.8.7 D)
+remove_link,790,Lord Jesus Christ My Life My Light,,,10,KIRKEN DEN ER ET GAMMELT HUS,,secondary tune in another meter (hymn 8.7.8.7.8.8.7; tune 8.8.8.8.8.8)
+remove_link,795,Lord Jesus Christ Will You not Stay,,,15,ABENDS,,secondary tune in another meter (hymn 8.8.8.8.8.8; tune 10.10.10.10)
+remove_link,802,"Lord Jesus Christ, the Church's Head",,,801,ST. MAGNUS,,secondary tune in another meter (hymn 8.7.8.7.8.8.7; tune C.M.)
+remove_link,809,Lord Jesus Who art Come,,,790,ST. FLAVIAN,,secondary tune in another meter (hymn L.M.; tune C.M.)
+remove_link,811,"Lord Jesus, Think on Me",,,776,ST. AGNES,,secondary tune in another meter (hymn 8.8.8.8; tune C.M.)
+remove_link,820,Lord of Our Growing Years,,,696,REGENT SQUARE,,secondary tune in another meter (hymn 8.7.8.7 D; tune 8.7.8.7.8.7)
+remove_link,824,Lord of the Home,,,139,CANONBURY,,secondary tune in another meter (hymn 8.7.8.7; tune L.M.)
+remove_link,826,Lord of the Worlds Above,,,805,ST. PETER,,secondary tune in another meter (hymn L.M.; tune C.M.)
+remove_link,831,Lord Speak to Us That We May Speak,,,776,ST. AGNES,,secondary tune in another meter (hymn 7.7.7.7; tune C.M.)
+remove_link,833,Lord Tis Not that I did Choose You,,,776,ST. AGNES,,secondary tune in another meter (hymn 8.8.8.8; tune C.M.)
+remove_link,835,Lord to You Immortal Praise,,,7,LOBE DEN HERREN,,secondary tune in another meter (hymn L.M. (8.8.8.8); tune 14.14.4.7.8)
+remove_link,837,Lord We Confess Our Numerous Faults,,,921,WAREHAM,,secondary tune in another meter (hymn C.M.; tune L.M.)
+remove_link,841,Lord Who at Cana's Wedding-Feast,,,785,ST. COLUMBA,,secondary tune in another meter (hymn L.M. (8.8.8.8); tune 8.7.8.7)
+remove_link,843,Lord With Glowing Heart I'd Praise Thee,,,389,HYFRYDOL,,secondary tune in another meter (hymn 8.7.8.7; tune 8.7.8.7 D)
+remove_link,849,"Lord, Enthroned in Heavenly Splendor",,,799,ST. LOUIS,,secondary tune in another meter (hymn 8.7.8.7 D; tune 8.6.8.6.7.6.8.6)
+remove_link,855,"Lord, Now You Let Your Servant",,,557,MIT FREUDEN ZART,,secondary tune in another meter (hymn L.M. (8.8.8.8); tune 8.7.8.7.8.8.7)
+remove_link,866,"Lord, Whose Love through Humble Service",,,253,ENGELBERG,,secondary tune in another meter (hymn 8.7.8.7 D; tune 10.10.10 with alleluias)
+remove_link,867,"Lord, You Call Us as Your People",,,471,LANCASHIRE,,secondary tune in another meter (hymn 8.7.8.7.8.7; tune 7.6.7.6 D)
+remove_link,870,Love Came Down at Christmas,,,785,ST. COLUMBA,,secondary tune in another meter (hymn C.M. (8.6.8.6); tune 8.7.8.7)
+remove_link,919,Nature with Open Volume Stands,,,790,ST. FLAVIAN,,secondary tune in another meter (hymn L.M.; tune C.M.)
+remove_link,925,No Tramp of Soldiers' Marching Feet,,,448,KINGSFOLD,,secondary tune in another meter (hymn L.M. (8.8.8.8); tune D.C.M.)
+remove_link,929,Not Unto Us,,,921,WAREHAM,,secondary tune in another meter (hymn C.M.; tune L.M.)
+remove_link,934,Now Are the Days Fulfilled,,,557,MIT FREUDEN ZART,,secondary tune in another meter (hymn L.M. (8.8.8.8); tune 8.7.8.7.8.8.7)
+remove_link,948,Now May He Who from the Dead,,,260,ES IST DAS HEIL,,secondary tune in another meter (hymn L.M. (8.8.8.8); tune 8.7.8.7.8.8.7)
+remove_link,951,"Now Sing We, Now Rejoice",,,600,NUN FREUT EUCH,,secondary tune in another meter (hymn L.M. (8.8.8.8); tune 8.7.8.7.8.8.7)
+remove_link,972,O Chief of Cities Bethlehem,,,799,ST. LOUIS,,secondary tune in another meter (hymn L.M. (8.8.8.8); tune 8.6.8.6.7.6.8.6)
+remove_link,973,O Christ Our King Creator Lord,,,785,ST. COLUMBA,,secondary tune in another meter (hymn L.M. (8.8.8.8); tune 8.7.8.7)
+remove_link,977,"O Christ, Our Hope, Our Heart's Desire",,,776,ST. AGNES,,secondary tune in another meter (hymn 8.8.8.8; tune C.M.)
+remove_link,991,"O Dearest Lord, Thy Sacred Head",,,776,ST. AGNES,,secondary tune in another meter (hymn L.M. (8.8.8.8); tune C.M.)
+remove_link,1005,O God of Every Nation,,,282,FINLANDIA,,secondary tune in another meter (hymn 8.7.8.7 D; tune 11.10.11.10.11.10)
+remove_link,1014,O God Our Help in Ages Past,,,233,DUKE STREET,,secondary tune in another meter (hymn C.M.; tune L.M.)
+remove_link,1015,O God Our Lord Thy Holy Word,,,1,EIN FESTE BURG,,secondary tune in another meter (hymn L.M. (8.8.8.8); tune 8.7.8.7.6.6.6.6.7)
+remove_link,1022,"O God, O Lord of Heaven and Earth",,,622,O FILII ET FILIAE,,secondary tune in another meter (hymn 8.7.8.7.8.8.7; tune 8.8.8 with alleluias)
+remove_link,1034,O How Shall I Receive Thee,,,891,VALET WILL ICH DIR GEBEN,,secondary tune in another meter (hymn L.M. (8.8.8.8); tune 7.6.7.6 D)
+remove_link,1039,O Jesus Christ May Grateful Hymns be Rising,,,557,MIT FREUDEN ZART,,secondary tune in another meter (hymn L.M. (8.8.8.8); tune 8.7.8.7.8.8.7)
+remove_link,1044,O Jesus Joy of Loving Hearts,,,776,ST. AGNES,,secondary tune in another meter (hymn 8.8.8.8; tune C.M.)
+remove_link,1060,O Lord Now Let Your Servant,,,557,MIT FREUDEN ZART,,secondary tune in another meter (hymn L.M. (8.8.8.8); tune 8.7.8.7.8.8.7)
+remove_link,1063,O Lord of Light Who Made the Stars,,,808,ST. THOMAS,,secondary tune in another meter (hymn L.M. (8.8.8.8); tune S.M.)
+remove_link,1076,"O Lord, Throughout These Forty Days",,,790,ST. FLAVIAN,,secondary tune in another meter (hymn L.M. (8.8.8.8); tune C.M.)
+remove_link,1080,O Love that Casts Out Fear,,,785,ST. COLUMBA,,secondary tune in another meter (hymn 7.7.7.7; tune 8.7.8.7)
+remove_link,1084,O Master Let Me Walk With You,,,139,CANONBURY,,secondary tune in another meter (hymn C.M.; tune L.M.)
+remove_link,1086,O One With God the Father,,,389,HYFRYDOL,,secondary tune in another meter (hymn 8.8.8.8.8.8; tune 8.7.8.7 D)
+remove_link,1088,O People Rise and Labor,,,9,WACHET AUF,,secondary tune in another meter (hymn L.M. (8.8.8.8); tune 8.9.8.9.6.6.4.8.8.4)
+remove_link,1092,"O Rejoice, Ye Christians, Loudly",,,9,WACHET AUF,,secondary tune in another meter (hymn 8.7.8.7.8.8.7; tune 8.9.8.9.6.6.4.8.8.4)
+remove_link,1094,"O Savior, Precious Savior",,,656,OLIVET,,secondary tune in another meter (hymn 7.7.7.7; tune 6.6.4.6.6.6.4)
+remove_link,1097,O Sing of Christ,,,448,KINGSFOLD,,secondary tune in another meter (hymn L.M. (8.8.8.8); tune D.C.M.)
+remove_link,1098,O Sing to the Lord,,,74,AUSTRIA,,secondary tune in another meter (hymn 8.7.8.7.8.8.7; tune 8.7.8.7 D)
+remove_link,1098,O Sing to the Lord,,,390,HYMN TO JOY,,secondary tune in another meter (hymn 8.7.8.7.8.8.7; tune 8.7.8.7 D)
+remove_link,1102,"O Son of God, in Galilee",,,817,STUTTGART,,secondary tune in another meter (hymn 8.7.8.7 D; tune 8.7.8.7)
+remove_link,1102,"O Son of God, in Galilee",,,15,ABENDS,,secondary tune in another meter (hymn 8.7.8.7 D; tune 10.10.10.10)
+remove_link,1110,O Thou Love Unbounded,,,5,PASSION CHORALE,,secondary tune in another meter (hymn L.M. (8.8.8.8); tune 7.6.7.6 D)
+remove_link,1114,O Thou Whose Feet have Climbed Life's Hill,,,790,ST. FLAVIAN,,secondary tune in another meter (hymn L.M.; tune C.M.)
+remove_link,1120,O Wondrous Type! O Vision Fair,,,674,PICARDY,,secondary tune in another meter (hymn 8.7.8.7 D; tune 8.7.8.7.8.7)
+remove_link,1129,Oh Bless the Lord My Soul,,,476,LAUDA ANIMA,,secondary tune in another meter (hymn L.M. (8.8.8.8); tune 8.7.8.7.8.7)
+remove_link,1130,Oh Come All Ye Faithful,,,447,KING'S WESTON,,secondary tune in another meter (hymn 8.8.8.8 with Alleluias; tune 6.5.6.5 D)
+remove_link,1130,Oh Come All Ye Faithful,,,414,ITALIAN HYMN,,secondary tune in another meter (hymn 8.8.8.8 with Alleluias; tune 6.6.4.6.6.6.4)
+remove_link,1132,Oh Darkest Woe,,,5,PASSION CHORALE,,secondary tune in another meter (hymn L.M. (8.8.8.8); tune 7.6.7.6 D)
+remove_link,1142,Oh Praise the Lord My Soul,,,74,AUSTRIA,,secondary tune in another meter (hymn 8.7.8.7.8.7; tune 8.7.8.7 D)
+remove_link,1147,Oh Sing with Exultation,,,476,LAUDA ANIMA,,secondary tune in another meter (hymn L.M. (8.8.8.8); tune 8.7.8.7.8.7)
+remove_link,1157,"Oh, That You Would Rend the Heavens",,,925,WAS GOTT TUT,,secondary tune in another meter (hymn 8.8.8.8.8.8; tune 8.7.8.7.4.4.8)
+remove_link,1159,On Christ's Ascension I Now Build,,,389,HYFRYDOL,,secondary tune in another meter (hymn 7.6.7.6.7.6.7.6; tune 8.7.8.7 D)
+remove_link,1171,On This Day Earth Shall Ring,,,684,PUER NOBIS,,secondary tune in another meter (hymn 8.8.8.8.8.8; tune L.M.)
+remove_link,1187,Our Father Throned in Heaven Above,,,790,ST. FLAVIAN,,secondary tune in another meter (hymn L.M. (8.8.8.8); tune C.M.)
+remove_link,1187,Our Father Throned in Heaven Above,,,107,BLAENWERN,,secondary tune in another meter (hymn L.M. (8.8.8.8); tune 8.7.8.7 D)
+remove_link,1193,Our God Our Help in Ages Past,,,233,DUKE STREET,,secondary tune in another meter (hymn C.M.; tune L.M.)
+remove_link,1204,Praise and Thanks and Adoration,,,817,STUTTGART,,secondary tune in another meter (hymn L.M. (8.8.8.8); tune 8.7.8.7)
+remove_link,1212,"Praise the Almighty; My Soul, Adore Him",,,74,AUSTRIA,,secondary tune in another meter (hymn 8.7.8.7.8.8.7; tune 8.7.8.7 D)
+remove_link,1225,Praise We the Lord This Day,,,656,OLIVET,,secondary tune in another meter (hymn L.M. (8.8.8.8); tune 6.6.4.6.6.6.4)
+remove_link,1227,Prayer Is the Soul's Sincere Desire,,,212,DIADEMATA,,secondary tune in another meter (hymn C.M.; tune S.M.D.)
+remove_link,1239,"Rejoice, My Heart, Be Glad and Sing",,,785,ST. COLUMBA,,secondary tune in another meter (hymn 8.8.7.8.8.7; tune 8.7.8.7)
+remove_link,1240,"Rejoice, O Pilgrim Throng",,,195,DARWALL'S 148TH,,secondary tune in another meter (hymn 8.7.8.7 D; tune 6.6.6.6.8.8)
+remove_link,1242,"Rejoice, Rejoice, Believers",,,684,PUER NOBIS,,secondary tune in another meter (hymn 8.7.8.7.8.8.7; tune L.M.)
+remove_link,1243,"Renew Me, O Eternal Light",,,785,ST. COLUMBA,,secondary tune in another meter (hymn L.M. (8.8.8.8); tune 8.7.8.7)
+remove_link,1255,Rise Up O Saints of God,,,471,LANCASHIRE,,secondary tune in another meter (hymn 8.7.8.7; tune 7.6.7.6 D)
+remove_link,1257,Rise! To Arms! With Prayer Employ You,,,600,NUN FREUT EUCH,,secondary tune in another meter (hymn 8.8.7.8.8.7; tune 8.7.8.7.8.8.7)
+remove_link,1261,Round the Lord in Glory Seated,,,336,GREENSLEEVES,,secondary tune in another meter (hymn 8.7.8.7 D; tune 8.7.8.7 with refrain)
+remove_link,1269,Savior Breathe an Evening Blessing,,,15,ABENDS,,secondary tune in another meter (hymn 7.7.7.7; tune 10.10.10.10)
+remove_link,1275,Savior Who Thy Flock art Feeding,,,117,BREAD OF LIFE,,secondary tune in another meter (hymn 7.7.7.7; tune 6.4.6.4 D)
+remove_link,1275,Savior Who Thy Flock art Feeding,,,785,ST. COLUMBA,,secondary tune in another meter (hymn 7.7.7.7; tune 8.7.8.7)
+remove_link,1276,"Savior, Like a Shepherd Lead Us",,,448,KINGSFOLD,,secondary tune in another meter (hymn 7.7.7.7; tune D.C.M.)
+remove_link,1278,See Amid the Winter's Snow,,,814,STILLE NACHT,,secondary tune in another meter (hymn 8.7.8.7; tune 6.8.6.8.6.6)
+remove_link,1280,See the Conqueror Mounts in Triumph,,,390,HYMN TO JOY,,secondary tune in another meter (hymn L.M. (8.8.8.8); tune 8.7.8.7 D)
+remove_link,1295,Sing My Tongue How Glorious Battle,,,674,PICARDY,,secondary tune in another meter (hymn 8.7.8.7; tune 8.7.8.7.8.7)
+remove_link,1295,Sing My Tongue How Glorious Battle,,,808,ST. THOMAS,,secondary tune in another meter (hymn 8.7.8.7; tune S.M.)
+remove_link,1302,"Sing, My Tongue, the Glorious Battle",,,808,ST. THOMAS,,secondary tune in another meter (hymn 8.7.8.7; tune S.M.)
+remove_link,1304,Soldiers of Christ Arise,,,212,DIADEMATA,,secondary tune in another meter (hymn 8.8.8.8; tune S.M.D.)
+remove_link,1311,Song of Jonah,,,785,ST. COLUMBA,,secondary tune in another meter (hymn L.M. (8.8.8.8); tune 8.7.8.7)
+remove_link,1312,Song of Moses and Israel,,,249,ELLACOMBE,,secondary tune in another meter (hymn C.M.; tune 7.6.7.6 D)
+remove_link,1315,Songs of Thankfulness and Praise,,,211,DEUS TUORUM MILITUM,,secondary tune in another meter (hymn 8.7.8.7 D; tune L.M.)
+remove_link,1334,Stay with Us,,,270,EVENTIDE,,secondary tune in another meter (hymn 7.7.7.7; tune 10.10.10.10)
+remove_link,1339,Sun of My Soul O Savior Dear,,,15,ABENDS,,secondary tune in another meter (hymn L.M. (8.8.8.8); tune 10.10.10.10)
+remove_link,1340,Sun of My Soul Thou Savior Dear,,,15,ABENDS,,secondary tune in another meter (hymn L.M. (8.8.8.8); tune 10.10.10.10)
+remove_link,1341,Sweet Flowerets of the Martyr Band,,,808,ST. THOMAS,,secondary tune in another meter (hymn L.M.; tune S.M.)
+remove_link,1356,That Day of Wrath That Dreadful Day,,,9,WACHET AUF,,secondary tune in another meter (hymn L.M.; tune 8.9.8.9.6.6.4.8.8.4)
+remove_link,1366,The Church of Christ in Every Age,,,921,WAREHAM,,secondary tune in another meter (hymn 8.7.8.7 D; tune L.M.)
+remove_link,1375,The First Day of the Week,,,784,ST. CLEMENT,,secondary tune in another meter (hymn L.M. (8.8.8.8); tune 9.8.9.8)
+remove_link,1382,The Happy Christmas Comes Once More,,,557,MIT FREUDEN ZART,,secondary tune in another meter (hymn L.M. (8.8.8.8); tune 8.7.8.7.8.8.7)
+remove_link,1385,The King of Glory Comes,,,249,ELLACOMBE,,secondary tune in another meter (hymn 8.7.8.7.8.7; tune 7.6.7.6 D)
+remove_link,1390,The Law of God Is Good and Wise,,,921,WAREHAM,,secondary tune in another meter (hymn C.M.; tune L.M.)
+remove_link,1392,The Lord Hath Helped Me Hitherto,,,785,ST. COLUMBA,,secondary tune in another meter (hymn C.M.; tune 8.7.8.7)
+remove_link,1399,The Lord Will Come and Not be Slow,,,270,EVENTIDE,,secondary tune in another meter (hymn L.M.; tune 10.10.10.10)
+remove_link,1401,The Lord's My Shepherd,,,785,ST. COLUMBA,,secondary tune in another meter (hymn C.M.; tune 8.7.8.7)
+remove_link,1420,The Royal Banners Forward Go,,,790,ST. FLAVIAN,,secondary tune in another meter (hymn L.M. (8.8.8.8); tune C.M.)
+remove_link,1424,The Savior Kindly Calls,,,345,HAMBURG,,secondary tune in another meter (hymn C.M.; tune L.M.)
+remove_link,1428,The Stars Declare His Glory,,,953,WINCHESTER OLD,,secondary tune in another meter (hymn L.M. (8.8.8.8); tune C.M.)
+remove_link,1428,The Stars Declare His Glory,,,348,HANOVER,,secondary tune in another meter (hymn L.M. (8.8.8.8); tune 10.10.11.11)
+remove_link,1433,The Ten Commandments Are the Law,,,260,ES IST DAS HEIL,,secondary tune in another meter (hymn L.M. (8.8.8.8); tune 8.7.8.7.8.8.7)
+remove_link,1437,The World Is Very Evil,,,790,ST. FLAVIAN,,secondary tune in another meter (hymn L.M. (8.8.8.8); tune C.M.)
+remove_link,1441,"Thee Will I Love, My Strength, My Tower",,,921,WAREHAM,,secondary tune in another meter (hymn 8.8.8.8.8.8; tune L.M.)
+remove_link,1454,These Are the Holy Ten Commands,,,600,NUN FREUT EUCH,,secondary tune in another meter (hymn L.M. (8.8.8.8); tune 8.7.8.7.8.8.7)
+remove_link,1455,These Things Did Thomas Count as Real,,,790,ST. FLAVIAN,,secondary tune in another meter (hymn L.M. (8.8.8.8); tune C.M.)
+remove_link,1462,This Child We Dedicate to Thee,,,805,ST. PETER,,secondary tune in another meter (hymn L.M. (8.8.8.8); tune C.M.)
+remove_link,1477,Thou Who the Night in Prayer Didst Spend,,,4,NUN DANKET ALLE GOTT,,secondary tune in another meter (hymn L.M. (8.8.8.8); tune 6.7.6.7.6.6.6.6)
+remove_link,1491,Thy Little Ones Dear Lord Are We,,,557,MIT FREUDEN ZART,,secondary tune in another meter (hymn 7.6.7.6 D; tune 8.7.8.7.8.8.7)
+remove_link,1495,Thy Way and All Thy Sorrows,,,785,ST. COLUMBA,,secondary tune in another meter (hymn L.M. (8.8.8.8); tune 8.7.8.7)
+remove_link,1499,"Thy Works, Not Mine, O Christ",,,784,ST. CLEMENT,,secondary tune in another meter (hymn 8.8.8.8; tune 9.8.9.8)
+remove_link,1507,To Shepherds as They Watched by Night,,,687,QUEM PASTORES,,secondary tune in another meter (hymn 7.6.7.6.8.8.8.6; tune 8.8.8.7)
+remove_link,1510,"To Thee, O Lord, Our Hearts We Raise",,,790,ST. FLAVIAN,,secondary tune in another meter (hymn L.M.; tune C.M.)
+remove_link,1511,"To Thee, Omniscient Lord of All",,,785,ST. COLUMBA,,secondary tune in another meter (hymn L.M. (8.8.8.8); tune 8.7.8.7)
+remove_link,1516,To Your Temple I Draw Near,,,790,ST. FLAVIAN,,secondary tune in another meter (hymn L.M. (8.8.8.8); tune C.M.)
+remove_link,1518,Today in Triumph Christ Arose,,,6,EASTER HYMN,,secondary tune in another meter (hymn L.M. (8.8.8.8); tune 7.7.7.7 with alleluias)
+remove_link,1518,Today in Triumph Christ Arose,,,389,HYFRYDOL,,secondary tune in another meter (hymn L.M. (8.8.8.8); tune 8.7.8.7 D)
+remove_link,1524,"Triune God, O Be Our Stay",,,257,ERMUNTRE DICH,,secondary tune in another meter (hymn L.M. (8.8.8.8); tune 8.8.8.8.8.8.8.8)
+remove_link,1526,Twas in the Moon of Wintertime,,,448,KINGSFOLD,,secondary tune in another meter (hymn C.M.D. (8.8.8.8.8.8); tune D.C.M.)
+remove_link,1527,Twas on That Dark That Doleful Night,,,790,ST. FLAVIAN,,secondary tune in another meter (hymn L.M.; tune C.M.)
+remove_link,1528,Unto the Hills Around Do I Look Up,,,448,KINGSFOLD,,secondary tune in another meter (hymn C.M.; tune D.C.M.)
+remove_link,1530,Upon the Cross Extended,,,5,PASSION CHORALE,,secondary tune in another meter (hymn L.M. (8.8.8.8); tune 7.6.7.6 D)
+remove_link,1537,We All Are One in Mission,,,808,ST. THOMAS,,secondary tune in another meter (hymn L.M. (8.8.8.8); tune S.M.)
+remove_link,1538,We All Believe in One True God Father,,,691,RATISBON,,secondary tune in another meter (hymn 8.7.8.7.8.8.7; tune 7.7.7.7.7.7)
+remove_link,1540,We Are Called by One Vocation,,,776,ST. AGNES,,secondary tune in another meter (hymn 8.7.8.7; tune C.M.)
+remove_link,1550,We Have a Gospel to Proclaim,,,389,HYFRYDOL,,secondary tune in another meter (hymn 8.7.8.7; tune 8.7.8.7 D)
+remove_link,1559,"We Praise You and Acknowledge You, O God",,,696,REGENT SQUARE,,secondary tune in another meter (hymn L.M. (8.8.8.8); tune 8.7.8.7.8.7)
+remove_link,1561,"We Praise You, Jesus, at Your Birth",,,389,HYFRYDOL,,secondary tune in another meter (hymn L.M. (8.8.8.8); tune 8.7.8.7 D)
+remove_link,1565,We Sing the Almighty Power of God,,,129,BUNESSAN,,secondary tune in another meter (hymn C.M.; tune 5.5.5.4 D)
+remove_link,1569,"We Thank You Jesus, Dearest Friend",,,5,PASSION CHORALE,,secondary tune in another meter (hymn L.M. (8.8.8.8); tune 7.6.7.6 D)
+remove_link,1591,When Christ's Appearing Was Made Known,,,557,MIT FREUDEN ZART,,secondary tune in another meter (hymn L.M. (8.8.8.8); tune 8.7.8.7.8.8.7)
+remove_link,1603,When o'er My Sins I Sorrow,,,790,ST. FLAVIAN,,secondary tune in another meter (hymn L.M. (8.8.8.8); tune C.M.)
+remove_link,1616,Where Wilt Thou Go Since Night Draws Near,,,5,PASSION CHORALE,,secondary tune in another meter (hymn L.M. (8.8.8.8); tune 7.6.7.6 D)
+remove_link,1632,Wilt Thou Forgive that Sin Where I Begun,,,778,ST. ANNE,,secondary tune in another meter (hymn 10.10.10.10; tune C.M.)
+remove_link,1635,With God As Our Friend With His Spirit and Word,,,476,LAUDA ANIMA,,secondary tune in another meter (hymn 8.7.8.7.8.8.7; tune 8.7.8.7.8.7)
+remove_link,1636,With High Delight Let Us Unite,,,211,DEUS TUORUM MILITUM,,secondary tune in another meter (hymn 8.8.7.8.8.7; tune L.M.)
+remove_link,1637,With the Lord Begin Thy Task,,,557,MIT FREUDEN ZART,,secondary tune in another meter (hymn L.M. (8.8.8.8); tune 8.7.8.7.8.8.7)
+remove_link,1638,With the Lord Begin Your Task,,,895,VATER UNSER,,secondary tune in another meter (hymn L.M. (8.8.8.8); tune 8.8.8.8.8.8)
+remove_link,1641,Wondrous Are Your Ways O God,,,389,HYFRYDOL,,secondary tune in another meter (hymn 11.10.11.10; tune 8.7.8.7 D)
+remove_link,1652,Ye Watchers and Ye Holy Ones,,,9,WACHET AUF,,secondary tune in another meter (hymn 8.8.8.8 with Alleluias; tune 8.9.8.9.6.6.4.8.8.4)
+remove_link,1652,Ye Watchers and Ye Holy Ones,,,222,DIVINUM MYSTERIUM,,secondary tune in another meter (hymn 8.8.8.8 with Alleluias; tune 8.7.8.7.8.7.7)
+remove_link,1653,Yea as I Live Jehovah Saith,,,785,ST. COLUMBA,,secondary tune in another meter (hymn L.M. (8.8.8.8); tune 8.7.8.7)
+remove_link,1655,You Are the Way to You Alone,,,784,ST. CLEMENT,,secondary tune in another meter (hymn 8.7.8.7.8.7; tune 9.8.9.8)
+remove_link,1665,"Your Heart, O God, is Grieved",,,5,PASSION CHORALE,,secondary tune in another meter (hymn L.M. (8.8.8.8); tune 7.6.7.6 D)
+remove_link,1669,Your Little Ones Dear Lord Are We,,,790,ST. FLAVIAN,,secondary tune in another meter (hymn L.M. (8.8.8.8); tune C.M.)
