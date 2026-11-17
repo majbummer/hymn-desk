@@ -1,0 +1,42 @@
+@page "/admin/scripture-fixes"
+@model LutheranMusicLibrary.Web.Pages.Admin.ScriptureFixesModel
+@{
+    ViewData["Title"] = "Scripture reference fixes";
+    var apply = Model.Fixes.Where(f => f.Applies).ToList();
+}
+
+<p class="crumbs"><a href="/admin">All tables</a> › Scripture reference fixes</p>
+<h1>Scripture reference fixes</h1>
+<p class="muted">From <code>import-data/scripture_fixes.csv</code>: Scripture references on hymn pages that can't exist or can't be read.
+    Psalm numbers labeled Exodus ("Exodus 98:9") become Psalm references; typos are corrected ("Joshuaua", "Rev..", "Is 9:6");
+    "Ecclesiastes 50:22-24" becomes Sirach 50:22-24; an entry holding several references is split; and entries that aren't references
+    ("per apostle", "Various", creeds) or that point nowhere ("James 9:12–16", "Smd 22:20") are removed. Each change is made only while the
+    entry still reads as it did when the file was made. A safety copy of the database is saved first. Best run after the
+    <a href="/admin/hymnal-data">hymnal-data</a> steps, but it works before them too.</p>
+
+@if (Model.Error != null) { <div class="err">@Model.Error</div> }
+@if (Model.Message != null) { <div class="ok">@Model.Message They go live when you upload the database and redeploy.</div> }
+
+@if (Model.Fixes.Count == 0)
+{
+    <div class="note">No file found at <code>import-data/scripture_fixes.csv</code>.</div>
+}
+else
+{
+    <div class="note">To fix: <strong>@apply.Count(f => f.Action == "fix")</strong>. To remove: <strong>@apply.Count(f => f.Action == "remove")</strong>.
+        Already done: @Model.Fixes.Count(f => f.Done). Skipped because the entry was changed by hand: @Model.Fixes.Count(f => f.Exists && !f.Applies).</div>
+    @if (apply.Count > 0)
+    {
+        <form method="post" class="form-card"><button type="submit" class="btn">Apply these @apply.Count changes</button></form>
+    }
+    <div class="scroll"><table class="grid">
+        <thead><tr><th>Hymn</th><th>Now</th><th>Becomes</th><th>Why</th></tr></thead>
+        <tbody>
+        @foreach (var f in apply.OrderBy(f => f.Action).ThenBy(f => f.Title))
+        {
+            <tr><td>@f.Title <span class="muted">#@f.TextId</span></td><td>@f.Old</td>
+                <td>@(f.Action == "remove" ? "(removed)" : string.Join("; ", f.NewRefs))</td><td>@f.Reason</td></tr>
+        }
+        </tbody>
+    </table></div>
+}
