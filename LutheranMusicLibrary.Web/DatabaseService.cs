@@ -9,6 +9,33 @@ public partial class DatabaseService
         _dbPath = dbPath;
         EnsureDevotionTables();
         EnsureChurchYearTables();
+        EnsurePeopleHiddenColumn();
+    }
+
+    // people.hidden = 1 marks entries that aren't single people (tune sources, "Anonymous", joint credits).
+    // They stay in the table but are left out of the people list, the sitemap and author links.
+    private void EnsurePeopleHiddenColumn()
+    {
+        using var conn = GetConnection();
+        var t = conn.CreateCommand();
+        t.CommandText = "SELECT COUNT(*) FROM sqlite_master WHERE type = 'table' AND name = 'people'";
+        if (Convert.ToInt32(t.ExecuteScalar()) == 0) return;
+        var c = conn.CreateCommand();
+        c.CommandText = "PRAGMA table_info(people)";
+        using (var r = c.ExecuteReader()) while (r.Read()) if (r.GetString(1) == "hidden") return;
+        var a = conn.CreateCommand();
+        a.CommandText = "ALTER TABLE people ADD COLUMN hidden INTEGER NOT NULL DEFAULT 0";
+        a.ExecuteNonQuery();
+    }
+
+    // True when a visible person record has exactly this name, so a credit can link to their page.
+    private static bool HasPersonPage(SqliteConnection conn, string name)
+    {
+        if (string.IsNullOrWhiteSpace(name)) return false;
+        var c = conn.CreateCommand();
+        c.CommandText = "SELECT 1 FROM people WHERE name = $n AND hidden = 0 LIMIT 1";
+        c.Parameters.AddWithValue("$n", name);
+        return c.ExecuteScalar() != null;
     }
 
     private SqliteConnection GetConnection()
@@ -131,6 +158,8 @@ public partial class DatabaseService
             Slug = Slugify(Safe(r, "title")),
         };
         r.Close();
+        d.AuthorHasPage = HasPersonPage(conn, d.Author);
+        d.TranslatorHasPage = HasPersonPage(conn, d.Translator);
 
         // Hymnal numbers
         var hn = conn.CreateCommand();
@@ -327,7 +356,7 @@ public partial class DatabaseService
         var countCmd = conn.CreateCommand();
         countCmd.CommandText = $@"
             SELECT COUNT(*) FROM people p
-            WHERE ($q = '' OR p.name LIKE $q OR p.country LIKE $q)
+            WHERE p.hidden = 0 AND ($q = '' OR p.name LIKE $q OR p.country LIKE $q)
             AND ($era = '' OR ({eraCase}) = $era)
             AND {roleCondition}";
         countCmd.Parameters.AddWithValue("$q", string.IsNullOrWhiteSpace(query) ? "" : $"%{query}%");
@@ -343,7 +372,7 @@ public partial class DatabaseService
                    (SELECT COUNT(*) FROM texts tx WHERE tx.translator = p.name) as translator_count
             FROM people p
             LEFT JOIN person_roles pr ON pr.person_id = p.id
-            WHERE ($q = '' OR p.name LIKE $q OR p.country LIKE $q)
+            WHERE p.hidden = 0 AND ($q = '' OR p.name LIKE $q OR p.country LIKE $q)
             AND ($era = '' OR ({eraCase}) = $era)
             AND {roleCondition}
             GROUP BY p.id
@@ -379,7 +408,7 @@ public partial class DatabaseService
         cmd.CommandText = @"
             SELECT continent, country, COUNT(*) as cnt
             FROM people
-            WHERE country IS NOT NULL AND country != ''
+            WHERE hidden = 0 AND country IS NOT NULL AND country != ''
             GROUP BY continent, country
             ORDER BY continent, cnt DESC, country";
         using var r = cmd.ExecuteReader();
@@ -396,7 +425,7 @@ public partial class DatabaseService
     {
         using var conn = GetConnection();
         var cmd = conn.CreateCommand();
-        cmd.CommandText = "SELECT id, name FROM people ORDER BY sort_name";
+        cmd.CommandText = "SELECT id, name FROM people WHERE hidden = 0 ORDER BY sort_name";
         using var r = cmd.ExecuteReader();
         int id = 0;
         while (r.Read()) { if (Slugify(r.GetString(1)) == slug) { id = r.GetInt32(0); break; } }
@@ -1290,7 +1319,7 @@ public partial class DatabaseService
         using (var r = tu.ExecuteReader()) { while (r.Read()) urls.Add($"/tunes/{Slugify(r.GetString(0))}"); }
 
         var p = conn.CreateCommand();
-        p.CommandText = "SELECT name FROM people";
+        p.CommandText = "SELECT name FROM people WHERE hidden = 0";
         using (var r = p.ExecuteReader()) { while (r.Read()) urls.Add($"/people/{Slugify(r.GetString(0))}"); }
 
         var cs = conn.CreateCommand();
@@ -1395,7 +1424,7 @@ public partial class DatabaseService
         {
             TextCount = Count("SELECT COUNT(*) FROM texts"),
             TuneCount = Count("SELECT COUNT(*) FROM tunes"),
-            PeopleCount = Count("SELECT COUNT(*) FROM people"),
+            PeopleCount = Count("SELECT COUNT(*) FROM people WHERE hidden = 0"),
             HymnalCount = Count("SELECT COUNT(*) FROM hymnals"),
             ScriptureRefCount = Count("SELECT COUNT(*) FROM scripture_refs"),
         };
@@ -1472,6 +1501,8 @@ public class HymnDetail
     public string CcliNumber { get; set; } = "";
     public string Slug { get; set; } = "";
     public string AuthorSlug => DatabaseService.Slugify(Author);
+    public bool AuthorHasPage { get; set; }
+    public bool TranslatorHasPage { get; set; }
     public List<HymnalRef> HymnalNumbers { get; set; } = new();
     public List<TuneRef> Tunes { get; set; } = new();
     public List<string> ScriptureRefs { get; set; } = new();

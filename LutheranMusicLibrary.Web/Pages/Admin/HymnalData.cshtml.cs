@@ -19,6 +19,7 @@ public class HymnalDataModel : PageModel
     public List<PersonFix> PeopleFixes { get; set; } = new();
     public List<PersonMerge> Merges { get; set; } = new();
     public RoleResync Roles { get; set; } = new();
+    public List<HiddenPerson> HiddenPeople { get; set; } = new();
     public string AuditFile => AuditPath;
     public List<CorrectionRow> Corrections { get; set; } = new();
     public string? Message { get; set; }
@@ -31,6 +32,7 @@ public class HymnalDataModel : PageModel
     private string AuthorFixPath => Data("text_field_fixes.csv");
     private string PeopleFixPath => Data("people_fixes.csv");
     private string MergePath => Data("people_merges.csv");
+    private string HiddenPath => Data("people_hidden.csv");
 
     public void OnGet() => Load();
 
@@ -86,6 +88,12 @@ public class HymnalDataModel : PageModel
         return Page();
     }
 
+    public IActionResult OnPostHide()
+    {
+        Run(() => Message = $"Hid {_db.RunHidePeople(HiddenPath)} entries from the people list. Nothing was deleted.");
+        return Page();
+    }
+
     public IActionResult OnPostRoles()
     {
         Run(() =>
@@ -120,6 +128,7 @@ public class HymnalDataModel : PageModel
         try { AuthorFixes = _db.PreviewFileFieldFixes(AuthorFixPath); } catch (Exception ex) { Error ??= ex.Message; }
         try { PeopleFixes = _db.PreviewPeopleFixes(PeopleFixPath); } catch (Exception ex) { Error ??= ex.Message; }
         try { Merges = _db.PreviewPeopleMerges(MergePath); } catch (Exception ex) { Error ??= ex.Message; }
+        try { HiddenPeople = _db.PreviewHiddenPeople(HiddenPath); } catch (Exception ex) { Error ??= ex.Message; }
         try { Roles = _db.PreviewRoleResync(); } catch (Exception ex) { Error ??= ex.Message; }
     }
 }

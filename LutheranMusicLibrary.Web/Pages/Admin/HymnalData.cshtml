@@ -20,6 +20,7 @@
     var pfApply = Model.PeopleFixes.Where(f => f.Applies).ToList();
     var mgApply = Model.Merges.Where(m => m.Applies).ToList();
     var mgDone = Model.Merges.Count(m => m.CurMergeName == null);
+    var hdApply = Model.HiddenPeople.Where(h => h.Applies).ToList();
     var afChanged = Model.AuthorFixes.Count(f => f.Action == "apply" && f.CurrentValue != f.OldValue && f.CurrentValue != f.NewValue);
 }
 
@@ -262,6 +263,37 @@ else
             {
                 <tr><td>@m.MergeName <span class="muted">#@m.MergeId</span></td><td>@m.KeepName <span class="muted">#@m.KeepId</span></td>
                     <td>@m.Credits</td><td>@m.Roles</td><td>@(m.HasProfile ? "yes" : "")</td></tr>
+            }
+            </tbody>
+        </table></div>
+    </details>
+}
+
+<h3>People: hide entries that aren't people</h3>
+<p class="muted">From <code>import-data/people_hidden.csv</code>. About two hundred records are tune sources ("Welsh folk melody"),
+    hymnals and committees, "Anonymous" and "Unknown", or joint credits ("Keith Getty and Stuart Townend", "composite English translation").
+    This hides them from the people list, the people-by-country page and the sitemap, and hymn pages show such credits as plain text
+    instead of a link. Nothing is deleted. Do this after the merges.</p>
+@if (Model.HiddenPeople.Count == 0)
+{
+    <div class="note">No file found at <code>import-data/people_hidden.csv</code>.</div>
+}
+else
+{
+    <div class="note">To hide: <strong>@hdApply.Count</strong>. Already hidden: @Model.HiddenPeople.Count(h => h.Hidden).
+        Skipped because the record is gone or renamed: @Model.HiddenPeople.Count(h => !h.Exists).</div>
+    @if (hdApply.Count > 0)
+    {
+        <form method="post" asp-page-handler="Hide" class="form-card"><button type="submit" class="btn">Hide these @hdApply.Count entries</button></form>
+    }
+    <details>
+        <summary>Show the @hdApply.Count entries</summary>
+        <div class="scroll"><table class="grid">
+            <thead><tr><th>Entry</th><th>Why</th><th>Hymn credits</th></tr></thead>
+            <tbody>
+            @foreach (var h in hdApply.OrderBy(h => h.Reason).ThenBy(h => h.Name))
+            {
+                <tr><td>@h.Name <span class="muted">#@h.Id</span></td><td>@h.Reason</td><td>@h.Credits</td></tr>
             }
             </tbody>
         </table></div>

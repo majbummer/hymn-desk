@@ -57,7 +57,7 @@
     @if (!string.IsNullOrEmpty(h.Translator))
     {
         <h2>Translation</h2>
-        <p><a href="/people/@DatabaseService.Slugify(h.Translator)" class="xref">@h.Translator</a></p>
+        <p>@if (h.TranslatorHasPage) { <a href="/people/@DatabaseService.Slugify(h.Translator)" class="xref">@h.Translator</a> } else { @h.Translator }</p>
     }
 
     @foreach (var note in h.ReferenceNotes.Where(n => n.NoteType == "liturgical_use"))
@@ -174,7 +174,7 @@
     {
         <div class="infobox-row">
             <span class="ib-label">Author</span>
-            <span class="ib-value"><a href="/people/@h.AuthorSlug" class="xref">@h.Author</a>@(!string.IsNullOrEmpty(h.AuthorDates) ? $" ({h.AuthorDates})" : "")</span>
+            <span class="ib-value">@if (h.AuthorHasPage) { <a href="/people/@h.AuthorSlug" class="xref">@h.Author</a> } else { @h.Author }@(!string.IsNullOrEmpty(h.AuthorDates) ? $" ({h.AuthorDates})" : "")</span>
         </div>
     }
 

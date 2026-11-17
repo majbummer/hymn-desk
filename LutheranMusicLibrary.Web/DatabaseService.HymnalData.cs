@@ -100,6 +100,17 @@ public class PersonMerge
     public bool Applies => CurMergeName == MergeName && CurKeepName == KeepName && MergeId != KeepId;
 }
 
+public class HiddenPerson
+{
+    public int Id { get; set; }
+    public string Name { get; set; } = "";
+    public string Reason { get; set; } = "";
+    public bool Exists { get; set; }     // the record is still there under this name
+    public bool Hidden { get; set; }
+    public int Credits { get; set; }
+    public bool Applies => Exists && !Hidden;
+}
+
 public class RoleResync
 {
     public List<(string Person, int Count)> Removals { get; set; } = new();   // author roles on hymns the person didn't write
@@ -829,11 +840,57 @@ public partial class DatabaseService
         return n;
     }
 
+    // ── People: hide entries that aren't single people (import-data/people_hidden.csv) ──
+    public List<HiddenPerson> PreviewHiddenPeople(string path)
+    {
+        var list = new List<HiddenPerson>();
+        if (!File.Exists(path)) return list;
+        using var conn = GetConnection();
+        foreach (var row in ReadCsv(path))
+        {
+            var h = new HiddenPerson { Id = NInt(Csv(row, "person_id")) ?? 0, Name = Csv(row, "name"), Reason = Csv(row, "reason") };
+            if (h.Id == 0) continue;
+            var c = conn.CreateCommand();
+            c.CommandText = "SELECT hidden FROM people WHERE id = $id AND name = $n";
+            c.Parameters.AddWithValue("$id", h.Id);
+            c.Parameters.AddWithValue("$n", h.Name);
+            var v = c.ExecuteScalar();
+            h.Exists = v != null;
+            h.Hidden = v != null && Convert.ToInt32(v) == 1;
+            var u = conn.CreateCommand();
+            u.CommandText = "SELECT COUNT(*) FROM texts WHERE author = $n OR translator = $n";
+            u.Parameters.AddWithValue("$n", h.Name);
+            h.Credits = Convert.ToInt32(u.ExecuteScalar());
+            list.Add(h);
+        }
+        return list;
+    }
+
+    // Sets hidden = 1; nothing is deleted, and the hymns keep their credit text.
+    public int RunHidePeople(string path)
+    {
+        var rows = PreviewHiddenPeople(path).Where(h => h.Applies).ToList();
+        using var conn = GetConnection();
+        using var tx = conn.BeginTransaction();
+        int n = 0;
+        foreach (var h in rows)
+        {
+            var c = conn.CreateCommand();
+            c.Transaction = tx;
+            c.CommandText = "UPDATE people SET hidden = 1 WHERE id = $id AND name = $n";
+            c.Parameters.AddWithValue("$id", h.Id);
+            c.Parameters.AddWithValue("$n", h.Name);
+            n += c.ExecuteNonQuery();
+        }
+        tx.Commit();
+        return n;
+    }
+
     // ── People: resync author roles with the hymns' author credits ──────────
     private const string AuthorFits = @"(t.author = p.name OR t.author LIKE p.name || ' (%'
         OR t.author LIKE p.name || ',%' OR t.author LIKE p.name || ';%')";
     // "Anonymous", "Unknown" and the like are not people; no new author roles for them.
-    private const string RealPerson = @"LOWER(p.name) NOT LIKE '%anonymous%' AND LOWER(p.name) NOT LIKE '%unknown%'";
+    private const string RealPerson = @"p.hidden = 0 AND LOWER(p.name) NOT LIKE '%anonymous%' AND LOWER(p.name) NOT LIKE '%unknown%'";
 
     public RoleResync PreviewRoleResync()
     {
