@@ -20,6 +20,7 @@ public class HymnalDataModel : PageModel
     public List<PersonMerge> Merges { get; set; } = new();
     public RoleResync Roles { get; set; } = new();
     public List<HiddenPerson> HiddenPeople { get; set; } = new();
+    public List<(string From, string To, int Count)> CreditRenames { get; set; } = new();
     public string AuditFile => AuditPath;
     public List<CorrectionRow> Corrections { get; set; } = new();
     public string? Message { get; set; }
@@ -94,6 +95,12 @@ public class HymnalDataModel : PageModel
         return Page();
     }
 
+    public IActionResult OnPostCredits()
+    {
+        Run(() => Message = $"Respelled {_db.RunCreditRenames()} joint credits.");
+        return Page();
+    }
+
     public IActionResult OnPostRoles()
     {
         Run(() =>
@@ -129,6 +136,7 @@ public class HymnalDataModel : PageModel
         try { PeopleFixes = _db.PreviewPeopleFixes(PeopleFixPath); } catch (Exception ex) { Error ??= ex.Message; }
         try { Merges = _db.PreviewPeopleMerges(MergePath); } catch (Exception ex) { Error ??= ex.Message; }
         try { HiddenPeople = _db.PreviewHiddenPeople(HiddenPath); } catch (Exception ex) { Error ??= ex.Message; }
+        try { CreditRenames = _db.PreviewCreditRenames(); } catch (Exception ex) { Error ??= ex.Message; }
         try { Roles = _db.PreviewRoleResync(); } catch (Exception ex) { Error ??= ex.Message; }
     }
 }

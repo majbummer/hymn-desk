@@ -28,6 +28,23 @@ public partial class DatabaseService
         a.ExecuteNonQuery();
     }
 
+    // Splits a credit into linkable names. "Keith Getty and Stuart Townend" becomes two links when both are
+    // visible people; anything else that isn't exactly one visible person stays as plain text.
+    private static List<CreditPart> CreditParts(SqliteConnection conn, string credit)
+    {
+        var parts = new List<CreditPart>();
+        if (string.IsNullOrWhiteSpace(credit)) return parts;
+        if (HasPersonPage(conn, credit)) { parts.Add(new CreditPart(credit, Slugify(credit))); return parts; }
+        var names = credit.Split(" and ", StringSplitOptions.TrimEntries | StringSplitOptions.RemoveEmptyEntries);
+        if (names.Length is >= 2 and <= 3 && names.All(n => HasPersonPage(conn, n)))
+        {
+            foreach (var n in names) parts.Add(new CreditPart(n, Slugify(n)));
+            return parts;
+        }
+        parts.Add(new CreditPart(credit, null));
+        return parts;
+    }
+
     // True when a visible person record has exactly this name, so a credit can link to their page.
     private static bool HasPersonPage(SqliteConnection conn, string name)
     {
@@ -158,8 +175,8 @@ public partial class DatabaseService
             Slug = Slugify(Safe(r, "title")),
         };
         r.Close();
-        d.AuthorHasPage = HasPersonPage(conn, d.Author);
-        d.TranslatorHasPage = HasPersonPage(conn, d.Translator);
+        d.AuthorParts = CreditParts(conn, d.Author);
+        d.TranslatorParts = CreditParts(conn, d.Translator);
 
         // Hymnal numbers
         var hn = conn.CreateCommand();
@@ -454,6 +471,7 @@ public partial class DatabaseService
         // a surname match put every Behm, Nicolai and Wesley on one list.
         ta.CommandText = @"SELECT id, title, year, meter FROM texts
                            WHERE author = $n OR author LIKE $n || ' (%' OR author LIKE $n || ',%' OR author LIKE $n || ';%'
+                              OR author LIKE $n || ' and %' OR author LIKE '% and ' || $n
                            ORDER BY year, title LIMIT 200";
         ta.Parameters.AddWithValue("$n", d.Name);
         using var tar = ta.ExecuteReader();
@@ -482,12 +500,12 @@ public partial class DatabaseService
         if (!d.Roles.Contains("translator"))
         {
             var trCheck = conn.CreateCommand();
-            trCheck.CommandText = "SELECT COUNT(*) FROM texts WHERE translator = $n";
+            trCheck.CommandText = "SELECT COUNT(*) FROM texts WHERE translator = $n OR translator LIKE $n || ' and %' OR translator LIKE '% and ' || $n";
             trCheck.Parameters.AddWithValue("$n", d.Name);
             if (Convert.ToInt32(trCheck.ExecuteScalar()) > 0) d.Roles.Add("translator");
         }
         var tr = conn.CreateCommand();
-        tr.CommandText = "SELECT id, title, year, meter FROM texts WHERE translator = $n ORDER BY title";
+        tr.CommandText = "SELECT id, title, year, meter FROM texts WHERE translator = $n OR translator LIKE $n || ' and %' OR translator LIKE '% and ' || $n ORDER BY title";
         tr.Parameters.AddWithValue("$n", d.Name);
         using var trr = tr.ExecuteReader();
         while (trr.Read())
@@ -1501,8 +1519,8 @@ public class HymnDetail
     public string CcliNumber { get; set; } = "";
     public string Slug { get; set; } = "";
     public string AuthorSlug => DatabaseService.Slugify(Author);
-    public bool AuthorHasPage { get; set; }
-    public bool TranslatorHasPage { get; set; }
+    public List<CreditPart> AuthorParts { get; set; } = new();
+    public List<CreditPart> TranslatorParts { get; set; } = new();
     public List<HymnalRef> HymnalNumbers { get; set; } = new();
     public List<TuneRef> Tunes { get; set; } = new();
     public List<string> ScriptureRefs { get; set; } = new();
@@ -1801,3 +1819,5 @@ public class SeasonInfo
     public string Character { get; set; } = "";
     public string Description { get; set; } = "";
 }
+
+public record CreditPart(string Name, string? Slug);

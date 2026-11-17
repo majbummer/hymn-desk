@@ -840,6 +840,48 @@ public partial class DatabaseService
         return n;
     }
 
+    // ── Joint credits: one spelling per pair, so each name links to its person ──
+    public static readonly (string From, string To)[] CreditRenames =
+    {
+        ("Keith A. Getty and Stuart Townend", "Keith Getty and Stuart Townend"),
+        ("Philip Schaff and Henry E. Jacobs", "Philip Schaff and Henry Eyster Jacobs"),
+        ("Phillip Schaff and Henry E. Jacobs", "Philip Schaff and Henry Eyster Jacobs"),
+        ("Phillip Schaff and Henry Jacobs", "Philip Schaff and Henry Eyster Jacobs"),
+    };
+
+    public List<(string From, string To, int Count)> PreviewCreditRenames()
+    {
+        using var conn = GetConnection();
+        var list = new List<(string, string, int)>();
+        foreach (var (from, to) in CreditRenames)
+        {
+            var c = conn.CreateCommand();
+            c.CommandText = "SELECT COUNT(*) FROM texts WHERE author = $f OR translator = $f";
+            c.Parameters.AddWithValue("$f", from);
+            list.Add((from, to, Convert.ToInt32(c.ExecuteScalar())));
+        }
+        return list;
+    }
+
+    public int RunCreditRenames()
+    {
+        using var conn = GetConnection();
+        using var tx = conn.BeginTransaction();
+        int n = 0;
+        foreach (var (from, to) in CreditRenames)
+            foreach (var col in new[] { "author", "translator" })
+            {
+                var c = conn.CreateCommand();
+                c.Transaction = tx;
+                c.CommandText = $"UPDATE texts SET {col} = $t WHERE {col} = $f";
+                c.Parameters.AddWithValue("$t", to);
+                c.Parameters.AddWithValue("$f", from);
+                n += c.ExecuteNonQuery();
+            }
+        tx.Commit();
+        return n;
+    }
+
     // ── People: hide entries that aren't single people (import-data/people_hidden.csv) ──
     public List<HiddenPerson> PreviewHiddenPeople(string path)
     {
@@ -888,7 +930,8 @@ public partial class DatabaseService
 
     // ── People: resync author roles with the hymns' author credits ──────────
     private const string AuthorFits = @"(t.author = p.name OR t.author LIKE p.name || ' (%'
-        OR t.author LIKE p.name || ',%' OR t.author LIKE p.name || ';%')";
+        OR t.author LIKE p.name || ',%' OR t.author LIKE p.name || ';%'
+        OR t.author LIKE p.name || ' and %' OR t.author LIKE '% and ' || p.name)";
     // "Anonymous", "Unknown" and the like are not people; no new author roles for them.
     private const string RealPerson = @"p.hidden = 0 AND LOWER(p.name) NOT LIKE '%anonymous%' AND LOWER(p.name) NOT LIKE '%unknown%'";
 
