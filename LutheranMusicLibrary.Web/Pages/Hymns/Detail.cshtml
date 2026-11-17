@@ -57,7 +57,7 @@
     @if (!string.IsNullOrEmpty(h.Translator))
     {
         <h2>Translation</h2>
-        <p><a href="/people/@h.AuthorSlug" class="xref">@h.Translator</a></p>
+        <p><a href="/people/@DatabaseService.Slugify(h.Translator)" class="xref">@h.Translator</a></p>
     }
 
     @foreach (var note in h.ReferenceNotes.Where(n => n.NoteType == "liturgical_use"))

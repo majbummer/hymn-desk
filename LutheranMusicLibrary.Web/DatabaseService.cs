@@ -421,8 +421,12 @@ public partial class DatabaseService
 
         // Texts authored
         var ta = conn.CreateCommand();
-        ta.CommandText = "SELECT id, title, year, meter FROM texts WHERE author LIKE $n ORDER BY year, title LIMIT 50";
-        ta.Parameters.AddWithValue("$n", $"%{d.Name.Split(' ').Last()}%");
+        // Match the person's full name (alone, or followed by dates or a further credit), not just the surname:
+        // a surname match put every Behm, Nicolai and Wesley on one list.
+        ta.CommandText = @"SELECT id, title, year, meter FROM texts
+                           WHERE author = $n OR author LIKE $n || ' (%' OR author LIKE $n || ',%' OR author LIKE $n || ';%'
+                           ORDER BY year, title LIMIT 200";
+        ta.Parameters.AddWithValue("$n", d.Name);
         using var tar = ta.ExecuteReader();
         while (tar.Read())
             d.TextsAuthored.Add(new HymnSummary { Id = tar.GetInt32(0), Title = tar.GetString(1), Year = tar.IsDBNull(2) ? 0 : tar.GetInt32(2), Meter = tar.IsDBNull(3) ? "" : tar.GetString(3), Slug = Slugify(tar.GetString(1)) });
