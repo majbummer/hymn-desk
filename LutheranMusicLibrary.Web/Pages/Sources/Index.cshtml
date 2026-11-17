@@ -1,0 +1,47 @@
+@page "/sources"
+@model LutheranMusicLibrary.Web.Pages.Sources.IndexModel
+@{
+    ViewData["Title"] = "Sources";
+    var books = Model.Index.Works.Where(w => w.Entry.Group == "books").ToList();
+    var web = Model.Index.Works.Where(w => w.Entry.Group == "web").ToList();
+}
+<style>
+    .src-list { list-style:none; padding:0; margin:0 0 28px; }
+    .src-list li { padding:12px 0; border-bottom:1px solid var(--rule); }
+    .src-list .src-name { font-weight:600; }
+    .src-list .src-cite { margin:4px 0 2px; font-size:14.5px; }
+    .src-list .src-about { margin:0; font-size:14px; color:var(--ink-soft); }
+    .src-count { font-size:13px; color:var(--ink-muted); white-space:nowrap; }
+    .src-other { columns:2 280px; font-size:13.5px; color:var(--ink-soft); padding-left:18px; }
+</style>
+
+<div class="page-header">
+    <h1>Sources</h1>
+    <p class="page-subtitle">
+        Every background note and author profile on Hymn Desk ends with the works it drew on. These are those works.
+        Hymn Desk tells each story in its own words; nothing here is copied from these books and sites beyond a
+        short title or phrase. Where sources disagree, the note says so.
+    </p>
+</div>
+
+<h2>Books and reference works</h2>
+<ul class="src-list">
+    @foreach (var w in books) { @await Html.PartialAsync("_SourceRow", w) }
+</ul>
+
+<h2>Websites</h2>
+<ul class="src-list">
+    @foreach (var w in web) { @await Html.PartialAsync("_SourceRow", w) }
+</ul>
+
+@if (Model.Index.Other.Count > 0)
+{
+    <h2>Other pages cited</h2>
+    <p class="muted" style="font-size:14px;">Blogs, articles and other pages cited by one or two notes.</p>
+    <ul class="src-other">
+        @foreach (var (item, count) in Model.Index.Other)
+        {
+            <li>@(count > 1 ? $"{item} ({count})" : item)</li>
+        }
+    </ul>
+}

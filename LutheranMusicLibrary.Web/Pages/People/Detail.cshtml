@@ -51,7 +51,7 @@
         }
         @if (pr.Sources.Count > 0)
         {
-            <p class="muted" style="font-size:13px;">Sources: @string.Join("; ", pr.Sources).</p>
+            <p class="muted" style="font-size:13px;"><a href="/sources" class="xref" title="All the works Hymn Desk cites">Sources</a>: <partial name="_SourceList" model="pr.Sources.Select(s => s.Trim().TrimEnd('.'))" /></p>
         }
     }
     else if (!string.IsNullOrEmpty(p.Biography))

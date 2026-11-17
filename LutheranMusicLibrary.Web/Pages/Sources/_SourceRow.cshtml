@@ -1,0 +1,15 @@
+@model SourceUsage
+@{ var e = Model.Entry; }
+<li id="@e.Key">
+    <a href="/sources/@e.Key" class="xref src-name">@e.Name</a>
+    @if (Model.Total > 0)
+    {
+        var hn = Model.Hymns.Count; var pn = Model.People.Count;
+        var count = $"cited in {hn} hymn note{(hn == 1 ? "" : "s")}" + (pn > 0 ? $" and {pn} profile{(pn == 1 ? "" : "s")}" : "");
+        <span class="src-count"> · @count</span>
+    }
+    <p class="src-cite">@e.Citation</p>
+    <p class="src-about">@e.About
+        @if (!string.IsNullOrEmpty(e.Url)) { <a href="@e.Url" target="_blank" rel="noopener">Visit ↗</a> }
+    </p>
+</li>

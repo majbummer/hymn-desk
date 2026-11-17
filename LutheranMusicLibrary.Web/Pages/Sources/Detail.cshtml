@@ -1,0 +1,49 @@
+@page "/sources/{key}"
+@model LutheranMusicLibrary.Web.Pages.Sources.DetailModel
+@{
+    var w = Model.Work!;
+    var e = w.Entry;
+    ViewData["Title"] = e.Name;
+    // The usual way this work is written in notes; only other forms (with a page title or detail) are shown.
+    var usual = w.Hymns.GroupBy(c => c.Detail).OrderByDescending(g => g.Count()).Select(g => g.Key).FirstOrDefault() ?? "";
+}
+<div class="page-header">
+    <p class="muted" style="margin:0 0 6px;"><a href="/sources" class="xref">Sources</a></p>
+    <h1>@e.Name</h1>
+    <p class="page-subtitle">@e.Citation</p>
+</div>
+
+<p class="entry-lede">@e.About
+    @if (!string.IsNullOrEmpty(e.Url)) { <a href="@e.Url" target="_blank" rel="noopener">Visit ↗</a> }
+</p>
+
+@if (w.Total == 0)
+{
+    <p class="muted">No published note cites this work yet.</p>
+}
+@if (w.Hymns.Count > 0)
+{
+    <h2>Hymn notes that cite it (@w.Hymns.Count)</h2>
+    <ul class="hymnal-list">
+        @foreach (var c in w.Hymns)
+        {
+            <li>
+                <a href="/hymns/@c.Slug" class="xref">@c.Title</a>
+                @if (c.Detail != usual && c.Detail.Length > e.Labels[0].Length)
+                {
+                    <span class="meta-meter"> · @c.Detail</span>
+                }
+            </li>
+        }
+    </ul>
+}
+@if (w.People.Count > 0)
+{
+    <h2>Author profiles that cite it (@w.People.Count)</h2>
+    <ul class="hymnal-list">
+        @foreach (var c in w.People)
+        {
+            <li><a href="/people/@c.Slug" class="xref">@c.Title</a></li>
+        }
+    </ul>
+}

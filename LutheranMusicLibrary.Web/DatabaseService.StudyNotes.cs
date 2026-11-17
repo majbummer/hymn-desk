@@ -125,6 +125,7 @@ public partial class DatabaseService
             // Startup must never fail because of an optional feature.
         }
         EnsureBackgroundTables();
+        EnsureTranslationTables();
     }
 
     // A list stored either as a JSON array ["a","b"] or as plain text separated by semicolons.

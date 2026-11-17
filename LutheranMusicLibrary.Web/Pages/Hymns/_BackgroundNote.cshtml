@@ -15,5 +15,5 @@
 <p>@Model.Body</p>
 @if (!string.IsNullOrWhiteSpace(Model.Sources))
 {
-    <p class="bg-sources"><strong>Sources:</strong> @Model.Sources</p>
+    <p class="bg-sources"><strong><a href="/sources" class="xref" title="All the works Hymn Desk cites">Sources</a>:</strong> <partial name="_SourceList" model="SourceCatalog.SplitItems(Model.Sources)" /></p>
 }
