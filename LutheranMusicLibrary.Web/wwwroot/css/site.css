@@ -1153,5 +1153,10 @@ p { margin-bottom: 1rem; max-width: 68ch; }
 /* ── HYMN DETAIL: THEME BADGES ─────────────────────────────────────────── */
 a.badge:hover { border-color: var(--gold); color: var(--oxblood); background: var(--parchment-panel); }
 
+/* Related hymns on the hymn page */
+.related { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 0.5rem 1.5rem; }
+.related-group h3 { font-size: 1rem; margin: 0.6rem 0 0.3rem; }
+.related-group .plain-list li { margin-bottom: 0.25rem; }
+.related .muted { color: var(--ink-muted); }
 /* Small grey text inside hymn pages */
 .wiki-article .muted { color: var(--ink-muted); }

@@ -178,6 +178,58 @@
         </p>
     }
 
+    @if (h.Related.Any)
+    {
+        var rel = h.Related;
+        <h2 class="no-print">Related Hymns</h2>
+        <div class="related no-print">
+            @if (rel.SameTune.Count > 0)
+            {
+                <div class="related-group">
+                    <h3>Also sung to <a href="/tunes/@rel.TuneSlug" class="xref">@rel.TuneName</a></h3>
+                    <ul class="plain-list">
+                        @foreach (var r in rel.SameTune)
+                        {
+                            <li><a href="/hymns/@r.Slug">@r.Title</a>@if (!string.IsNullOrEmpty(r.Author)) {<span class="muted"> — @r.Author</span>}</li>
+                        }
+                    </ul>
+                    @if (rel.TuneTotal > rel.SameTune.Count)
+                    {
+                        <p class="muted"><a href="/tunes/@rel.TuneSlug">All @rel.TuneTotal hymns on this tune</a></p>
+                    }
+                </div>
+            }
+            @foreach (var g in rel.ByAuthor)
+            {
+                <div class="related-group">
+                    <h3>More by <a href="/people/@g.Slug" class="xref">@g.Name</a></h3>
+                    <ul class="plain-list">
+                        @foreach (var r in g.Hymns)
+                        {
+                            <li><a href="/hymns/@r.Slug">@r.Title</a>@if (r.Year > 0) {<span class="muted"> (@r.Year)</span>}</li>
+                        }
+                    </ul>
+                    @if (g.Total > g.Hymns.Count)
+                    {
+                        <p class="muted"><a href="/people/@g.Slug">All @g.Total</a></p>
+                    }
+                </div>
+            }
+            @if (rel.SameScripture.Count > 0)
+            {
+                <div class="related-group">
+                    <h3>On the same Scripture</h3>
+                    <ul class="plain-list">
+                        @foreach (var r in rel.SameScripture)
+                        {
+                            <li><a href="/hymns/@r.Slug">@r.Title</a><span class="muted"> — @r.Source</span></li>
+                        }
+                    </ul>
+                </div>
+            }
+        </div>
+    }
+
     <h2 class="no-print">Look Further</h2>
     <ul class="plain-list no-print">
         <li><a href="https://hymnary.org/search?qu=@Uri.EscapeDataString(h.Title)" target="_blank" rel="noopener">Search Hymnary.org for "@h.Title" ↗</a></li>
