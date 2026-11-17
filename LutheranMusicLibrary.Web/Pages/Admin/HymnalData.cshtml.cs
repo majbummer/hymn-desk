@@ -20,6 +20,7 @@ public class HymnalDataModel : PageModel
     public List<PersonMerge> Merges { get; set; } = new();
     public RoleResync Roles { get; set; } = new();
     public List<HiddenPerson> HiddenPeople { get; set; } = new();
+    public List<TuneAuditRow> TuneAudit { get; set; } = new();
     public List<(string From, string To, int Count)> CreditRenames { get; set; } = new();
     public string AuditFile => AuditPath;
     public List<CorrectionRow> Corrections { get; set; } = new();
@@ -34,6 +35,7 @@ public class HymnalDataModel : PageModel
     private string PeopleFixPath => Data("people_fixes.csv");
     private string MergePath => Data("people_merges.csv");
     private string HiddenPath => Data("people_hidden.csv");
+    private string TuneAuditPath => Data("tune_audit.csv");
 
     public void OnGet() => Load();
 
@@ -101,6 +103,12 @@ public class HymnalDataModel : PageModel
         return Page();
     }
 
+    public IActionResult OnPostTunes()
+    {
+        Run(() => Message = $"Changed {_db.RunTuneAudit(TuneAuditPath)} hymn–tune links.");
+        return Page();
+    }
+
     public IActionResult OnPostRoles()
     {
         Run(() =>
@@ -136,6 +144,7 @@ public class HymnalDataModel : PageModel
         try { PeopleFixes = _db.PreviewPeopleFixes(PeopleFixPath); } catch (Exception ex) { Error ??= ex.Message; }
         try { Merges = _db.PreviewPeopleMerges(MergePath); } catch (Exception ex) { Error ??= ex.Message; }
         try { HiddenPeople = _db.PreviewHiddenPeople(HiddenPath); } catch (Exception ex) { Error ??= ex.Message; }
+        try { TuneAudit = _db.PreviewTuneAudit(TuneAuditPath); } catch (Exception ex) { Error ??= ex.Message; }
         try { CreditRenames = _db.PreviewCreditRenames(); } catch (Exception ex) { Error ??= ex.Message; }
         try { Roles = _db.PreviewRoleResync(); } catch (Exception ex) { Error ??= ex.Message; }
     }
