@@ -26,7 +26,7 @@
 
 <p class="crumbs"><a href="/admin">All tables</a> › hymnal numbers, Scripture and corrections</p>
 <h1>Hymnal numbers, Scripture and corrections</h1>
-<p class="muted">Five steps, best done in this order. Each one saves a safety copy of the database first. Nothing here removes data except steps 1 and 2, which remove only the numbers listed there.</p>
+<p class="muted">Seven steps, best done in this order. Each one saves a safety copy of the database first. Nothing here removes data except steps 1 and 2, which remove only the numbers listed there.</p>
 
 @if (Model.Error != null) { <div class="err">@Model.Error</div> }
 @if (Model.Message != null) { <div class="ok">@Model.Message They go live when you upload the database and redeploy.</div> }
@@ -364,3 +364,131 @@ else
     }
     </tbody>
 </table></div>
+
+<h2>6. Tunes from TLH</h2>
+<p class="muted">From <code>import-data/tune_audit.csv</code>, made from Project Wittenberg's public-domain TLH texts, whose notes name
+    each hymn's tune. Run it after steps 1–3, which settle the TLH numbers.
+    <strong>Main tune</strong>: hymns with no main tune, or one in the wrong meter, get TLH's tune as their main tune (the old one stays as another tune).
+    <strong>Added alongside</strong>: hymns that already have a different main tune (often the LSB tune) keep it, and TLH's tune is added as another tune.
+    <strong>Removed</strong>: "other tune" links in a different meter from the hymn. Main tunes are never removed. Each change is made only where the hymn's
+    main tune is still what it was when the file was made.</p>
+@{
+    var tuApply = Model.TuneAudit.Where(a => a.Applies).ToList();
+    var tuReview = Model.TuneAudit.Where(a => a.Action == "review").ToList();
+}
+@if (Model.TuneAudit.Count == 0)
+{
+    <div class="note">No file found at <code>import-data/tune_audit.csv</code>.</div>
+}
+else
+{
+    <div class="note">Main tune from TLH: <strong>@tuApply.Count(a => a.Action is "add_primary" or "set_primary")</strong>.
+        Added alongside: <strong>@tuApply.Count(a => a.Action == "add_link")</strong>.
+        Removed (other meter): <strong>@tuApply.Count(a => a.Action == "remove_link")</strong>.
+        Already right: @Model.TuneAudit.Count(a => a.Action == "ok"). Already done: @Model.TuneAudit.Count(a => a.Done).
+        Skipped because the main tune changed since the file was made: @Model.TuneAudit.Count(a => !a.Applies && !a.Done && a.Action is "add_primary" or "set_primary").
+        To review by hand: @tuReview.Count.</div>
+    @if (tuApply.Count > 0)
+    {
+        <form method="post" asp-page-handler="Tunes" class="form-card"><button type="submit" class="btn">Apply these @tuApply.Count tune changes</button></form>
+    }
+    <details>
+        <summary>Show the @tuApply.Count changes</summary>
+        <div class="scroll"><table class="grid">
+            <thead><tr><th>Change</th><th>TLH</th><th>Hymn</th><th>Tune</th><th>Main tune now</th><th>Why</th></tr></thead>
+            <tbody>
+            @foreach (var a in tuApply.OrderBy(a => a.Action).ThenBy(a => a.Title))
+            {
+                <tr><td>@(a.Action switch { "add_primary" or "set_primary" => "main tune", "add_link" => "add", "remove_link" => "remove", _ => a.Action })</td>
+                    <td>@a.Tlh</td><td>@a.Title <span class="muted">#@a.TextId</span></td><td>@a.TuneName</td><td>@a.NowPrimary</td><td>@a.Reason</td></tr>
+            }
+            </tbody>
+        </table></div>
+    </details>
+    @if (tuReview.Count > 0)
+    {
+        <details>
+            <summary>Show the @tuReview.Count to review (TLH names a tune the tunes table doesn't have)</summary>
+            <div class="scroll"><table class="grid">
+                <thead><tr><th>TLH</th><th>Hymn</th><th>TLH's tune</th><th>Main tune now</th><th>Why</th></tr></thead>
+                <tbody>
+                @foreach (var a in tuReview.OrderBy(a => a.TlhTune))
+                {
+                    <tr><td>@a.Tlh</td><td>@a.Title <span class="muted">#@a.TextId</span></td><td>@a.TlhTune</td><td>@a.NowPrimary</td><td>@a.Reason</td></tr>
+                }
+                </tbody>
+            </table></div>
+        </details>
+    }
+}
+
+<h2>7. Duplicate hymns</h2>
+<p class="muted">Run this last, after step 6.</p>
+@{
+    var tmApply = Model.TextMerges.Where(m => m.Applies).ToList();
+    var tvApply = Model.TextVersions.Where(v => v.Applies).ToList();
+}
+<h3>The same hymn stored twice</h3>
+<p class="muted">From <code>import-data/text_merges.csv</code>: records that share hymnal numbers and whose titles differ only in wording
+    like thee/you, oh/o or punctuation ("Baptized into Thy Name Most Holy" / "Baptized into Your Name Most Holy"). The duplicate's hymnal
+    numbers, tunes, Scripture, seasons, themes, lectionary suggestions and so on move to the kept record; stanzas, background and study
+    notes move only if the kept record has none. Empty fields on the kept record are filled from the duplicate, the duplicate is deleted,
+    and its old address redirects to the kept page. A few kept records also get a better-punctuated title.</p>
+@if (Model.TextMerges.Count == 0)
+{
+    <div class="note">No file found at <code>import-data/text_merges.csv</code>.</div>
+}
+else
+{
+    <div class="note">To merge: <strong>@tmApply.Count</strong> duplicates into @tmApply.Select(m => m.KeepId).Distinct().Count() hymns.
+        Already merged: @Model.TextMerges.Count(m => m.Done).
+        Skipped because a title changed by hand: @(Model.TextMerges.Count - tmApply.Count - Model.TextMerges.Count(m => m.Done)).</div>
+    @if (tmApply.Count > 0)
+    {
+        <form method="post" asp-page-handler="TextMerges" class="form-card"><button type="submit" class="btn">Merge these @tmApply.Count duplicates</button></form>
+    }
+    <details>
+        <summary>Show the @tmApply.Count merges</summary>
+        <div class="scroll"><table class="grid">
+            <thead><tr><th>Duplicate</th><th>Merged into</th><th>Shared numbers</th></tr></thead>
+            <tbody>
+            @foreach (var m in tmApply.OrderBy(m => m.FinalTitle))
+            {
+                <tr><td>@m.MergeTitle <span class="muted">#@m.MergeId</span></td>
+                    <td>@m.FinalTitle <span class="muted">#@m.KeepId</span>@if (m.NewTitle.Length > 0) {<span class="muted"> (was "@m.KeepTitle")</span>}</td>
+                    <td>@m.Shared</td></tr>
+            }
+            </tbody>
+        </table></div>
+    </details>
+}
+
+<h3>Different translations of the same original</h3>
+<p class="muted">From <code>import-data/text_translations.csv</code>: records that hymnals number as the same hymn but in a different English
+    translation ("Ah, Holy Jesus" / "O Dearest Jesus, What Law Hast Thou Broken"). Each keeps its own page; this links them, and each page
+    lists the others under "Other English Versions". Pairs that name a duplicate follow it to the kept hymn, so this works before or after the merges.</p>
+@if (Model.TextVersions.Count == 0)
+{
+    <div class="note">No file found at <code>import-data/text_translations.csv</code>.</div>
+}
+else
+{
+    <div class="note">To link: <strong>@tvApply.Count</strong> pairs. Already linked: @Model.TextVersions.Count(v => v.Linked).
+        Skipped because a record is gone: @Model.TextVersions.Count(v => !v.BothExist).</div>
+    @if (tvApply.Count > 0)
+    {
+        <form method="post" asp-page-handler="TextVersions" class="form-card"><button type="submit" class="btn">Link these @tvApply.Count pairs</button></form>
+    }
+    <details>
+        <summary>Show the @tvApply.Count pairs</summary>
+        <div class="scroll"><table class="grid">
+            <thead><tr><th>Hymn</th><th>Other version</th><th>Shared numbers</th></tr></thead>
+            <tbody>
+            @foreach (var v in tvApply.OrderBy(v => v.Title))
+            {
+                <tr><td>@v.Title <span class="muted">#@v.TextId</span></td><td>@v.OtherTitle <span class="muted">#@v.OtherId</span></td><td>@v.Shared</td></tr>
+            }
+            </tbody>
+        </table></div>
+    </details>
+}

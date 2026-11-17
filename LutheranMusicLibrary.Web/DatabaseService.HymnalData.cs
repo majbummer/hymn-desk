@@ -100,6 +100,37 @@ public class PersonMerge
     public bool Applies => CurMergeName == MergeName && CurKeepName == KeepName && MergeId != KeepId;
 }
 
+public class TuneAuditRow
+{
+    public string Action { get; set; } = "";   // ok | add_primary | set_primary | add_link | remove_link | review
+    public int TextId { get; set; }
+    public string Title { get; set; } = "";
+    public string Tlh { get; set; } = "";
+    public string TlhTune { get; set; } = "";
+    public int TuneId { get; set; }
+    public string TuneName { get; set; } = "";
+    public string FilePrimary { get; set; } = "";   // main tune(s) when the file was made
+    public string Reason { get; set; } = "";
+    public string NowPrimary { get; set; } = "";
+    public bool Linked { get; set; }
+    public bool LinkedAsPrimary { get; set; }
+    public bool Done => Action switch
+    {
+        "add_primary" or "set_primary" => LinkedAsPrimary,
+        "add_link" => Linked,
+        "remove_link" => !Linked,
+        _ => false,
+    };
+    // Applied only when the hymn's main tune is what it was when the file was made.
+    public bool Applies => TuneId > 0 && !Done && Action switch
+    {
+        "add_primary" or "set_primary" => NowPrimary == FilePrimary,
+        "add_link" => true,
+        "remove_link" => Linked && !LinkedAsPrimary,
+        _ => false,
+    };
+}
+
 public class HiddenPerson
 {
     public int Id { get; set; }
@@ -836,6 +867,82 @@ public partial class DatabaseService
         }
         Exec(@"DELETE FROM person_roles WHERE rowid NOT IN
                (SELECT MIN(rowid) FROM person_roles GROUP BY person_id, role, entity_type, entity_id)");
+        tx.Commit();
+        return n;
+    }
+
+    // ── Tunes from TLH (import-data/tune_audit.csv) ──────────────────────────
+    public List<TuneAuditRow> PreviewTuneAudit(string path)
+    {
+        var list = new List<TuneAuditRow>();
+        if (!File.Exists(path)) return list;
+        using var conn = GetConnection();
+        var names = new Dictionary<int, string>();
+        var tn = conn.CreateCommand();
+        tn.CommandText = "SELECT id, tune_name FROM tunes";
+        using (var r = tn.ExecuteReader()) while (r.Read()) names[r.GetInt32(0)] = r.GetString(1);
+        var links = new Dictionary<int, List<(int Tune, bool Primary)>>();
+        var lc = conn.CreateCommand();
+        lc.CommandText = "SELECT text_id, tune_id, is_primary FROM text_tunes";
+        using (var r = lc.ExecuteReader())
+            while (r.Read())
+            {
+                if (!links.TryGetValue(r.GetInt32(0), out var l)) links[r.GetInt32(0)] = l = new();
+                l.Add((r.GetInt32(1), !r.IsDBNull(2) && r.GetInt32(2) == 1));
+            }
+        foreach (var row in ReadCsv(path))
+        {
+            var a = new TuneAuditRow
+            {
+                Action = Csv(row, "action"), TextId = NInt(Csv(row, "text_id")) ?? 0, Title = Csv(row, "title"),
+                Tlh = Csv(row, "tlh"), TlhTune = Csv(row, "tlh_tune"), TuneId = NInt(Csv(row, "tune_id")) ?? 0,
+                TuneName = Csv(row, "tune_name"), FilePrimary = Csv(row, "current_primary"), Reason = Csv(row, "reason"),
+            };
+            if (a.TextId == 0) continue;
+            if (a.TuneId > 0 && !names.ContainsKey(a.TuneId)) a.TuneId = 0;
+            var mine = links.GetValueOrDefault(a.TextId) ?? new();
+            a.NowPrimary = string.Join("; ", mine.Where(l => l.Primary).Select(l => names.GetValueOrDefault(l.Tune, "")));
+            a.Linked = mine.Any(l => l.Tune == a.TuneId);
+            a.LinkedAsPrimary = mine.Any(l => l.Tune == a.TuneId && l.Primary);
+            list.Add(a);
+        }
+        return list;
+    }
+
+    public int RunTuneAudit(string path)
+    {
+        var rows = PreviewTuneAudit(path).Where(a => a.Applies).ToList();
+        using var conn = GetConnection();
+        using var tx = conn.BeginTransaction();
+        int Exec(string sql, int text, int tune)
+        {
+            var c = conn.CreateCommand();
+            c.Transaction = tx;
+            c.CommandText = sql;
+            c.Parameters.AddWithValue("$x", text);
+            c.Parameters.AddWithValue("$t", tune);
+            return c.ExecuteNonQuery();
+        }
+        int n = 0;
+        foreach (var a in rows)
+        {
+            switch (a.Action)
+            {
+                case "add_primary":
+                case "set_primary":
+                    // The old main tune (none, or one in the wrong meter) stays linked as an other tune.
+                    Exec("UPDATE text_tunes SET is_primary = 0 WHERE text_id = $x AND tune_id != $t", a.TextId, a.TuneId);
+                    Exec("INSERT OR IGNORE INTO text_tunes (text_id, tune_id, is_primary) VALUES ($x, $t, 1)", a.TextId, a.TuneId);
+                    n += Exec("UPDATE text_tunes SET is_primary = 1 WHERE text_id = $x AND tune_id = $t", a.TextId, a.TuneId);
+                    break;
+                case "add_link":
+                    n += Exec("INSERT OR IGNORE INTO text_tunes (text_id, tune_id, is_primary) VALUES ($x, $t, 0)", a.TextId, a.TuneId);
+                    break;
+                case "remove_link":
+                    n += Exec("DELETE FROM text_tunes WHERE text_id = $x AND tune_id = $t AND is_primary = 0", a.TextId, a.TuneId);
+                    break;
+            }
+        }
         tx.Commit();
         return n;
     }

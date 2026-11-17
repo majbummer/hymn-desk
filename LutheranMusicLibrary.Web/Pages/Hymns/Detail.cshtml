@@ -54,6 +54,18 @@
         </ul>
     }
 
+    @if (h.OtherVersions.Count > 0)
+    {
+        <h2>Other English Versions</h2>
+        <p class="muted">Other translations of the same original hymn.</p>
+        <ul class="plain-list">
+            @foreach (var v in h.OtherVersions)
+            {
+                <li><a href="/hymns/@v.Slug">@v.Title</a>@if (!string.IsNullOrEmpty(v.Source)) {<span class="muted"> — tr. @v.Source</span>}</li>
+            }
+        </ul>
+    }
+
     @if (!string.IsNullOrEmpty(h.Translator))
     {
         <h2>Translation</h2>

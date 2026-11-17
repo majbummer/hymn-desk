@@ -1116,3 +1116,5 @@ a.badge:hover { border-color: var(--gold); color: var(--oxblood); background: va
 .related-group h3 { font-size: 1rem; margin: 0.6rem 0 0.3rem; }
 .related-group .plain-list li { margin-bottom: 0.25rem; }
 .related .muted { color: var(--ink-muted); }
+/* Small grey text inside hymn pages */
+.wiki-article .muted { color: var(--ink-muted); }

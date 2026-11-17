@@ -20,7 +20,13 @@ public class DetailModel : PageModel
     public IActionResult OnGet(string slug)
     {
         Hymn = _db.GetHymnBySlug(slug);
-        if (Hymn == null) return NotFound();
+        if (Hymn == null)
+        {
+            // A hymn merged into another (or retitled) keeps its old address working.
+            var moved = _db.GetRedirectTextId(slug);
+            var target = moved > 0 ? _db.GetTextSlug(moved) : null;
+            return target != null && target != slug ? RedirectPermanent($"/hymns/{target}") : NotFound();
+        }
         ConfessionalConnections = _db.GetConfessionalSectionsForHymn(Hymn.Id);
         StanzaArc = _db.GetStanzaArcForHymn(Hymn.Id);
         HymnDevotions = _db.GetDevotionsForHymn(Hymn.Id);

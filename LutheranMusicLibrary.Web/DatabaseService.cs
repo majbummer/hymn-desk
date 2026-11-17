@@ -10,6 +10,7 @@ public partial class DatabaseService
         EnsureDevotionTables();
         EnsureChurchYearTables();
         EnsurePeopleHiddenColumn();
+        EnsureTextMergeTables();
     }
 
     // people.hidden = 1 marks entries that aren't single people (tune sources, "Anonymous", joint credits).
@@ -175,6 +176,7 @@ public partial class DatabaseService
             Slug = Slugify(Safe(r, "title")),
         };
         r.Close();
+        d.OtherVersions = OtherVersions(conn, id);
         d.AuthorParts = CreditParts(conn, d.Author);
         d.TranslatorParts = CreditParts(conn, d.Translator);
 
@@ -1524,6 +1526,7 @@ public class HymnDetail
     public List<CreditPart> AuthorParts { get; set; } = new();
     public List<CreditPart> TranslatorParts { get; set; } = new();
     public RelatedHymns Related { get; set; } = new();
+    public List<HymnSummary> OtherVersions { get; set; } = new();   // other English translations of the same original
     public List<HymnalRef> HymnalNumbers { get; set; } = new();
     public List<TuneRef> Tunes { get; set; } = new();
     public List<string> ScriptureRefs { get; set; } = new();
