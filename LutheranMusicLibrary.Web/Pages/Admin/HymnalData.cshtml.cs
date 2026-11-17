@@ -16,6 +16,7 @@ public class HymnalDataModel : PageModel
     public List<FieldFix> FieldFixes { get; set; } = new();
     public List<AuditRow> Audit { get; set; } = new();
     public List<FileFieldFix> AuthorFixes { get; set; } = new();
+    public List<PersonFix> PeopleFixes { get; set; } = new();
     public string AuditFile => AuditPath;
     public List<CorrectionRow> Corrections { get; set; } = new();
     public string? Message { get; set; }
@@ -26,6 +27,7 @@ public class HymnalDataModel : PageModel
     private string CorrectionsPath => Data("tlh_index_corrections.csv");
     private string AuditPath => Data("hymnal_number_audit.csv");
     private string AuthorFixPath => Data("text_field_fixes.csv");
+    private string PeopleFixPath => Data("people_fixes.csv");
 
     public void OnGet() => Load();
 
@@ -69,6 +71,12 @@ public class HymnalDataModel : PageModel
         return Page();
     }
 
+    public IActionResult OnPostPeople()
+    {
+        Run(() => Message = $"Added or corrected {_db.RunPeopleFixes(PeopleFixPath)} people.");
+        return Page();
+    }
+
     public IActionResult OnPostYears()
     {
         Run(() => Message = $"Updated the year on {_db.ApplyCorrectionYears(CorrectionsPath)} hymn(s).");
@@ -91,5 +99,6 @@ public class HymnalDataModel : PageModel
         try { Corrections = _db.PreviewCorrections(CorrectionsPath); } catch (Exception ex) { Error ??= ex.Message; }
         try { Audit = _db.PreviewAudit(AuditPath); } catch (Exception ex) { Error ??= ex.Message; }
         try { AuthorFixes = _db.PreviewFileFieldFixes(AuthorFixPath); } catch (Exception ex) { Error ??= ex.Message; }
+        try { PeopleFixes = _db.PreviewPeopleFixes(PeopleFixPath); } catch (Exception ex) { Error ??= ex.Message; }
     }
 }

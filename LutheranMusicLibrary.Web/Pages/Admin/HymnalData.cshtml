@@ -17,6 +17,7 @@
     var afApply = Model.AuthorFixes.Where(f => f.Applies).ToList();
     var afReview = Model.AuthorFixes.Where(f => f.Action == "review").ToList();
     var afDone = Model.AuthorFixes.Count(f => f.Action == "apply" && f.CurrentValue == f.NewValue);
+    var pfApply = Model.PeopleFixes.Where(f => f.Applies).ToList();
     var afChanged = Model.AuthorFixes.Count(f => f.Action == "apply" && f.CurrentValue != f.OldValue && f.CurrentValue != f.NewValue);
 }
 
@@ -197,6 +198,36 @@ else
             @foreach (var f in afReview)
             {
                 <tr><td>@f.Tlh</td><td><a href="/admin/texts/edit/@f.TextId">#@f.TextId</a> @f.Title</td><td>@f.Field</td><td>@f.CurrentValue</td><td>@f.NewValue</td><td>@f.Reason</td></tr>
+            }
+            </tbody>
+        </table></div>
+    </details>
+}
+
+<h3>People: missing authors and wrong dates</h3>
+<p class="muted">From <code>import-data/people_fixes.csv</code>. <strong>Add</strong> creates a person record for TLH authors who had none,
+    so their names link to an author page. <strong>Update</strong> corrects birth and death years from the author profiles, only where the
+    record still holds the old years. Do this before or after the corrections above; the order doesn't matter.</p>
+@if (Model.PeopleFixes.Count == 0)
+{
+    <div class="note">No file found at <code>import-data/people_fixes.csv</code>.</div>
+}
+else
+{
+    <div class="note">To add: <strong>@pfApply.Count(f => f.Action == "add")</strong>. To correct: <strong>@pfApply.Count(f => f.Action == "update")</strong>.
+        Already done or changed by hand: @(Model.PeopleFixes.Count - pfApply.Count).</div>
+    @if (pfApply.Count > 0)
+    {
+        <form method="post" asp-page-handler="People" class="form-card"><button type="submit" class="btn">Add and correct these @pfApply.Count people</button></form>
+    }
+    <details>
+        <summary>Show the @pfApply.Count people</summary>
+        <div class="scroll"><table class="grid">
+            <thead><tr><th></th><th>Name</th><th>Now</th><th>Corrected</th><th>Source</th></tr></thead>
+            <tbody>
+            @foreach (var f in pfApply)
+            {
+                <tr><td>@f.Action</td><td>@f.Name</td><td>@(f.Exists ? $"{f.CurBirth}–{f.CurDeath}" : "(no record)")</td><td>@f.Birth–@f.Death</td><td>@f.Source</td></tr>
             }
             </tbody>
         </table></div>

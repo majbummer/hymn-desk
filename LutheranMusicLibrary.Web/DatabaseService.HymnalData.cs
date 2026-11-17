@@ -69,6 +69,22 @@ public class FileFieldFix
     public bool Applies => Action == "apply" && CurrentValue == OldValue && CurrentValue != NewValue;
 }
 
+public class PersonFix
+{
+    public string Action { get; set; } = "";     // add | update
+    public string Name { get; set; } = "";
+    public int? Birth { get; set; }
+    public int? Death { get; set; }
+    public int? OldBirth { get; set; }
+    public int? OldDeath { get; set; }
+    public string Source { get; set; } = "";
+    public bool Exists { get; set; }
+    public int? CurBirth { get; set; }
+    public int? CurDeath { get; set; }
+    public bool Applies => Action == "add" ? !Exists
+        : Action == "update" && Exists && CurBirth == OldBirth && CurDeath == OldDeath && (CurBirth != Birth || CurDeath != Death);
+}
+
 public class NumberFix
 {
     public string Title { get; set; } = "";
@@ -640,6 +656,67 @@ public partial class DatabaseService
             u.Parameters.AddWithValue("$v", v);
             u.Parameters.AddWithValue("$t", f.TextId);
             n += u.ExecuteNonQuery();
+        }
+        tx.Commit();
+        return n;
+    }
+
+    // ── People: add missing authors, correct dates (import-data/people_fixes.csv) ──
+    private static int? NInt(string v) => int.TryParse(v, out var i) ? i : null;
+
+    public List<PersonFix> PreviewPeopleFixes(string path)
+    {
+        var list = new List<PersonFix>();
+        if (!File.Exists(path)) return list;
+        using var conn = GetConnection();
+        foreach (var row in ReadCsv(path))
+        {
+            var f = new PersonFix
+            {
+                Action = Csv(row, "action").Trim().ToLowerInvariant(), Name = Csv(row, "name").Trim(),
+                Birth = NInt(Csv(row, "birth_year")), Death = NInt(Csv(row, "death_year")),
+                OldBirth = NInt(Csv(row, "old_birth_year")), OldDeath = NInt(Csv(row, "old_death_year")), Source = Csv(row, "source"),
+            };
+            if (f.Name.Length == 0) continue;
+            var c = conn.CreateCommand();
+            c.CommandText = "SELECT birth_year, death_year FROM people WHERE name = $n LIMIT 1";
+            c.Parameters.AddWithValue("$n", f.Name);
+            using var r = c.ExecuteReader();
+            if (r.Read())
+            {
+                f.Exists = true;
+                f.CurBirth = r.IsDBNull(0) ? null : Convert.ToInt32(r.GetValue(0));
+                f.CurDeath = r.IsDBNull(1) ? null : Convert.ToInt32(r.GetValue(1));
+            }
+            list.Add(f);
+        }
+        return list;
+    }
+
+    private static string SortName(string name)
+    {
+        var parts = name.Split(' ', StringSplitOptions.RemoveEmptyEntries);
+        return parts.Length < 2 ? name : parts[^1] + ", " + string.Join(' ', parts[..^1]);
+    }
+
+    public int RunPeopleFixes(string path)
+    {
+        var fixes = PreviewPeopleFixes(path).Where(f => f.Applies).ToList();
+        using var conn = GetConnection();
+        using var tx = conn.BeginTransaction();
+        int n = 0;
+        foreach (var f in fixes)
+        {
+            var c = conn.CreateCommand();
+            c.Transaction = tx;
+            c.CommandText = f.Action == "add"
+                ? "INSERT INTO people (name, sort_name, birth_year, death_year) VALUES ($n, $s, $b, $d)"
+                : "UPDATE people SET birth_year = $b, death_year = $d WHERE name = $n";
+            c.Parameters.AddWithValue("$n", f.Name);
+            c.Parameters.AddWithValue("$s", SortName(f.Name));
+            c.Parameters.AddWithValue("$b", (object?)f.Birth ?? DBNull.Value);
+            c.Parameters.AddWithValue("$d", (object?)f.Death ?? DBNull.Value);
+            n += c.ExecuteNonQuery();
         }
         tx.Commit();
         return n;
