@@ -9,6 +9,51 @@ public partial class DatabaseService
         _dbPath = dbPath;
         EnsureDevotionTables();
         EnsureChurchYearTables();
+        EnsurePeopleHiddenColumn();
+        EnsureTextMergeTables();
+    }
+
+    // people.hidden = 1 marks entries that aren't single people (tune sources, "Anonymous", joint credits).
+    // They stay in the table but are left out of the people list, the sitemap and author links.
+    private void EnsurePeopleHiddenColumn()
+    {
+        using var conn = GetConnection();
+        var t = conn.CreateCommand();
+        t.CommandText = "SELECT COUNT(*) FROM sqlite_master WHERE type = 'table' AND name = 'people'";
+        if (Convert.ToInt32(t.ExecuteScalar()) == 0) return;
+        var c = conn.CreateCommand();
+        c.CommandText = "PRAGMA table_info(people)";
+        using (var r = c.ExecuteReader()) while (r.Read()) if (r.GetString(1) == "hidden") return;
+        var a = conn.CreateCommand();
+        a.CommandText = "ALTER TABLE people ADD COLUMN hidden INTEGER NOT NULL DEFAULT 0";
+        a.ExecuteNonQuery();
+    }
+
+    // Splits a credit into linkable names. "Keith Getty and Stuart Townend" becomes two links when both are
+    // visible people; anything else that isn't exactly one visible person stays as plain text.
+    private static List<CreditPart> CreditParts(SqliteConnection conn, string credit)
+    {
+        var parts = new List<CreditPart>();
+        if (string.IsNullOrWhiteSpace(credit)) return parts;
+        if (HasPersonPage(conn, credit)) { parts.Add(new CreditPart(credit, Slugify(credit))); return parts; }
+        var names = credit.Split(" and ", StringSplitOptions.TrimEntries | StringSplitOptions.RemoveEmptyEntries);
+        if (names.Length is >= 2 and <= 3 && names.All(n => HasPersonPage(conn, n)))
+        {
+            foreach (var n in names) parts.Add(new CreditPart(n, Slugify(n)));
+            return parts;
+        }
+        parts.Add(new CreditPart(credit, null));
+        return parts;
+    }
+
+    // True when a visible person record has exactly this name, so a credit can link to their page.
+    private static bool HasPersonPage(SqliteConnection conn, string name)
+    {
+        if (string.IsNullOrWhiteSpace(name)) return false;
+        var c = conn.CreateCommand();
+        c.CommandText = "SELECT 1 FROM people WHERE name = $n AND hidden = 0 LIMIT 1";
+        c.Parameters.AddWithValue("$n", name);
+        return c.ExecuteScalar() != null;
     }
 
     private SqliteConnection GetConnection()
@@ -131,6 +176,9 @@ public partial class DatabaseService
             Slug = Slugify(Safe(r, "title")),
         };
         r.Close();
+        d.OtherVersions = OtherVersions(conn, id);
+        d.AuthorParts = CreditParts(conn, d.Author);
+        d.TranslatorParts = CreditParts(conn, d.Translator);
 
         // Hymnal numbers
         var hn = conn.CreateCommand();
@@ -327,7 +375,7 @@ public partial class DatabaseService
         var countCmd = conn.CreateCommand();
         countCmd.CommandText = $@"
             SELECT COUNT(*) FROM people p
-            WHERE ($q = '' OR p.name LIKE $q OR p.country LIKE $q)
+            WHERE p.hidden = 0 AND ($q = '' OR p.name LIKE $q OR p.country LIKE $q)
             AND ($era = '' OR ({eraCase}) = $era)
             AND {roleCondition}";
         countCmd.Parameters.AddWithValue("$q", string.IsNullOrWhiteSpace(query) ? "" : $"%{query}%");
@@ -343,7 +391,7 @@ public partial class DatabaseService
                    (SELECT COUNT(*) FROM texts tx WHERE tx.translator = p.name) as translator_count
             FROM people p
             LEFT JOIN person_roles pr ON pr.person_id = p.id
-            WHERE ($q = '' OR p.name LIKE $q OR p.country LIKE $q)
+            WHERE p.hidden = 0 AND ($q = '' OR p.name LIKE $q OR p.country LIKE $q)
             AND ($era = '' OR ({eraCase}) = $era)
             AND {roleCondition}
             GROUP BY p.id
@@ -379,7 +427,7 @@ public partial class DatabaseService
         cmd.CommandText = @"
             SELECT continent, country, COUNT(*) as cnt
             FROM people
-            WHERE country IS NOT NULL AND country != ''
+            WHERE hidden = 0 AND country IS NOT NULL AND country != ''
             GROUP BY continent, country
             ORDER BY continent, cnt DESC, country";
         using var r = cmd.ExecuteReader();
@@ -396,7 +444,7 @@ public partial class DatabaseService
     {
         using var conn = GetConnection();
         var cmd = conn.CreateCommand();
-        cmd.CommandText = "SELECT id, name FROM people ORDER BY sort_name";
+        cmd.CommandText = "SELECT id, name FROM people WHERE hidden = 0 ORDER BY sort_name";
         using var r = cmd.ExecuteReader();
         int id = 0;
         while (r.Read()) { if (Slugify(r.GetString(1)) == slug) { id = r.GetInt32(0); break; } }
@@ -421,8 +469,13 @@ public partial class DatabaseService
 
         // Texts authored
         var ta = conn.CreateCommand();
-        ta.CommandText = "SELECT id, title, year, meter FROM texts WHERE author LIKE $n ORDER BY year, title LIMIT 50";
-        ta.Parameters.AddWithValue("$n", $"%{d.Name.Split(' ').Last()}%");
+        // Match the person's full name (alone, or followed by dates or a further credit), not just the surname:
+        // a surname match put every Behm, Nicolai and Wesley on one list.
+        ta.CommandText = @"SELECT id, title, year, meter FROM texts
+                           WHERE author = $n OR author LIKE $n || ' (%' OR author LIKE $n || ',%' OR author LIKE $n || ';%'
+                              OR author LIKE $n || ' and %' OR author LIKE '% and ' || $n
+                           ORDER BY year, title LIMIT 200";
+        ta.Parameters.AddWithValue("$n", d.Name);
         using var tar = ta.ExecuteReader();
         while (tar.Read())
             d.TextsAuthored.Add(new HymnSummary { Id = tar.GetInt32(0), Title = tar.GetString(1), Year = tar.IsDBNull(2) ? 0 : tar.GetInt32(2), Meter = tar.IsDBNull(3) ? "" : tar.GetString(3), Slug = Slugify(tar.GetString(1)) });
@@ -449,12 +502,12 @@ public partial class DatabaseService
         if (!d.Roles.Contains("translator"))
         {
             var trCheck = conn.CreateCommand();
-            trCheck.CommandText = "SELECT COUNT(*) FROM texts WHERE translator = $n";
+            trCheck.CommandText = "SELECT COUNT(*) FROM texts WHERE translator = $n OR translator LIKE $n || ' and %' OR translator LIKE '% and ' || $n";
             trCheck.Parameters.AddWithValue("$n", d.Name);
             if (Convert.ToInt32(trCheck.ExecuteScalar()) > 0) d.Roles.Add("translator");
         }
         var tr = conn.CreateCommand();
-        tr.CommandText = "SELECT id, title, year, meter FROM texts WHERE translator = $n ORDER BY title";
+        tr.CommandText = "SELECT id, title, year, meter FROM texts WHERE translator = $n OR translator LIKE $n || ' and %' OR translator LIKE '% and ' || $n ORDER BY title";
         tr.Parameters.AddWithValue("$n", d.Name);
         using var trr = tr.ExecuteReader();
         while (trr.Read())
@@ -1286,7 +1339,7 @@ public partial class DatabaseService
         using (var r = tu.ExecuteReader()) { while (r.Read()) urls.Add($"/tunes/{Slugify(r.GetString(0))}"); }
 
         var p = conn.CreateCommand();
-        p.CommandText = "SELECT name FROM people";
+        p.CommandText = "SELECT name FROM people WHERE hidden = 0";
         using (var r = p.ExecuteReader()) { while (r.Read()) urls.Add($"/people/{Slugify(r.GetString(0))}"); }
 
         var cs = conn.CreateCommand();
@@ -1391,7 +1444,7 @@ public partial class DatabaseService
         {
             TextCount = Count("SELECT COUNT(*) FROM texts"),
             TuneCount = Count("SELECT COUNT(*) FROM tunes"),
-            PeopleCount = Count("SELECT COUNT(*) FROM people"),
+            PeopleCount = Count("SELECT COUNT(*) FROM people WHERE hidden = 0"),
             HymnalCount = Count("SELECT COUNT(*) FROM hymnals"),
             ScriptureRefCount = Count("SELECT COUNT(*) FROM scripture_refs"),
         };
@@ -1468,6 +1521,9 @@ public class HymnDetail
     public string CcliNumber { get; set; } = "";
     public string Slug { get; set; } = "";
     public string AuthorSlug => DatabaseService.Slugify(Author);
+    public List<CreditPart> AuthorParts { get; set; } = new();
+    public List<CreditPart> TranslatorParts { get; set; } = new();
+    public List<HymnSummary> OtherVersions { get; set; } = new();   // other English translations of the same original
     public List<HymnalRef> HymnalNumbers { get; set; } = new();
     public List<TuneRef> Tunes { get; set; } = new();
     public List<string> ScriptureRefs { get; set; } = new();
@@ -1766,3 +1822,5 @@ public class SeasonInfo
     public string Character { get; set; } = "";
     public string Description { get; set; } = "";
 }
+
+public record CreditPart(string Name, string? Slug);

@@ -1,0 +1,8 @@
+@model List<CreditPart>
+@* A hymn credit: each name that has a person page is a link, joined with "and". *@
+@for (var i = 0; i < Model.Count; i++)
+{
+    var p = Model[i];
+    if (i > 0) { <text> and </text> }
+    if (p.Slug != null) { <a href="/people/@p.Slug" class="xref">@p.Name</a> } else { @p.Name }
+}

@@ -32,6 +32,124 @@ public class CrossrefPreview
     public int ScriptureToAdd => Rows.Count(r => r.AddScripture.Length > 0);
 }
 
+public class AuditRow
+{
+    public string Code { get; set; } = "";
+    public string Number { get; set; } = "";
+    public int TextId { get; set; }
+    public string Title { get; set; } = "";
+    public string Action { get; set; } = "";       // remove | review
+    public string KeptOn { get; set; } = "";
+    public string IndexTitles { get; set; } = "";
+    public string Reason { get; set; } = "";
+    public bool StillThere { get; set; }
+}
+
+public class FieldFix
+{
+    public string Title { get; set; } = "";
+    public string Field { get; set; } = "";       // author, author_dates or year (fixed list in code, never user input)
+    public string OldValue { get; set; } = "";
+    public string NewValue { get; set; } = "";
+    public string Reason { get; set; } = "";
+    public List<int> TextIds { get; set; } = new();
+}
+
+public class FileFieldFix
+{
+    public int TextId { get; set; }
+    public string Tlh { get; set; } = "";
+    public string Title { get; set; } = "";
+    public string Field { get; set; } = "";
+    public string OldValue { get; set; } = "";
+    public string NewValue { get; set; } = "";
+    public string Action { get; set; } = "";
+    public string Reason { get; set; } = "";
+    public string CurrentValue { get; set; } = "";
+    public bool Applies => Action == "apply" && CurrentValue == OldValue && CurrentValue != NewValue;
+}
+
+public class PersonFix
+{
+    public string Action { get; set; } = "";     // add | update
+    public string Name { get; set; } = "";
+    public int? Birth { get; set; }
+    public int? Death { get; set; }
+    public int? OldBirth { get; set; }
+    public int? OldDeath { get; set; }
+    public string Source { get; set; } = "";
+    public bool Exists { get; set; }
+    public int? CurBirth { get; set; }
+    public int? CurDeath { get; set; }
+    public bool Applies => Action == "add" ? !Exists
+        : Action == "update" && Exists && CurBirth == OldBirth && CurDeath == OldDeath && (CurBirth != Birth || CurDeath != Death);
+}
+
+public class PersonMerge
+{
+    public int MergeId { get; set; }
+    public string MergeName { get; set; } = "";
+    public int KeepId { get; set; }
+    public string KeepName { get; set; } = "";
+    public string Reason { get; set; } = "";
+    public string? CurMergeName { get; set; }   // null when the variant record is already gone
+    public string? CurKeepName { get; set; }
+    public int Credits { get; set; }            // hymns crediting the variant spelling (author or translator)
+    public int Roles { get; set; }
+    public bool HasProfile { get; set; }
+    public bool Applies => CurMergeName == MergeName && CurKeepName == KeepName && MergeId != KeepId;
+}
+
+public class TuneAuditRow
+{
+    public string Action { get; set; } = "";   // ok | add_primary | set_primary | add_link | remove_link | review
+    public int TextId { get; set; }
+    public string Title { get; set; } = "";
+    public string Tlh { get; set; } = "";
+    public string TlhTune { get; set; } = "";
+    public int TuneId { get; set; }
+    public string TuneName { get; set; } = "";
+    public string FilePrimary { get; set; } = "";   // main tune(s) when the file was made
+    public string Reason { get; set; } = "";
+    public string NowPrimary { get; set; } = "";
+    public bool Linked { get; set; }
+    public bool LinkedAsPrimary { get; set; }
+    public bool Done => Action switch
+    {
+        "add_primary" or "set_primary" => LinkedAsPrimary,
+        "add_link" => Linked,
+        "remove_link" => !Linked,
+        _ => false,
+    };
+    // Applied only when the hymn's main tune is what it was when the file was made.
+    public bool Applies => TuneId > 0 && !Done && Action switch
+    {
+        "add_primary" or "set_primary" => NowPrimary == FilePrimary,
+        "add_link" => true,
+        "remove_link" => Linked && !LinkedAsPrimary,
+        _ => false,
+    };
+}
+
+public class HiddenPerson
+{
+    public int Id { get; set; }
+    public string Name { get; set; } = "";
+    public string Reason { get; set; } = "";
+    public bool Exists { get; set; }     // the record is still there under this name
+    public bool Hidden { get; set; }
+    public int Credits { get; set; }
+    public bool Applies => Exists && !Hidden;
+}
+
+public class RoleResync
+{
+    public List<(string Person, int Count)> Removals { get; set; } = new();   // author roles on hymns the person didn't write
+    public List<(string Person, int Count)> Additions { get; set; } = new();  // hymns credited to a person with no author role yet
+    public int RemoveCount => Removals.Sum(r => r.Count);
+    public int AddCount => Additions.Sum(r => r.Count);
+}
+
 public class NumberFix
 {
     public string Title { get; set; } = "";
@@ -39,6 +157,19 @@ public class NumberFix
     public string Number { get; set; } = "";
     public string Reason { get; set; } = "";
     public List<int> TextIds { get; set; } = new();   // texts with this title that carry the wrong number
+    public string NewNumber { get; set; } = "";       // the right number in the same hymnal, put in its place ("" = just remove)
+}
+
+public class NumberAdd
+{
+    public string Title { get; set; } = "";
+    public string AnchorCode { get; set; } = "";      // the hymn is found by a number it already has (e.g. TLH 319)
+    public string AnchorNumber { get; set; } = "";
+    public string Code { get; set; } = "";            // and gets this number
+    public string Number { get; set; } = "";
+    public string Reason { get; set; } = "";
+    public List<int> TextIds { get; set; } = new();   // texts that will get the number
+    public List<string> Skipped { get; set; } = new(); // texts left alone, and why
 }
 
 public class CorrectionRow
@@ -284,12 +415,167 @@ public partial class DatabaseService
         ("O Lord of Heaven and Earth and Sea", "LSB", "834", "LSB 834 is \"O God, O Lord of Heaven and Earth\" (Franzmann)."),
         ("Preach You the Word", "LW", "441", "LW 441 is \"We Sing the Almighty Power of God\"; the LCMS index gives LW 259 for this hymn."),
         ("O Lord of Heaven and Earth and Sea", "LW", "319", "LW 319 is \"O God, O Lord of Heaven and Earth\" (Franzmann); Wordsworth's hymn is not in LW."),
+        ("Abide with Me", "WOV", "743", "WOV 743 is \"Stay with Us\" (Brokering); the index line was read with Abide with Me's LSB number."),
+        ("Holy Spirit Truth Divine", "TLH", "234", "TLH 234 is Andrew Reed's \"Holy Ghost, with Light Divine\"; Longfellow's hymn is not in TLH."),
+        ("Holy Spirit Truth Divine", "LW", "166", "LW 166 is Reed's hymn, not Longfellow's."),
+        ("Holy Spirit Truth Divine", "LSB", "496", "LSB 496 is Reed's hymn (\"Holy Spirit, Light Divine\"), not Longfellow's."),
+        ("Holy Ghost with Light Divine", "LBW", "257", "LBW 257 is Longfellow's \"Holy Spirit, Truth Divine\" (also ELW 398), not Reed's hymn."),
+        ("Holy Spirit Light Divine", "LBW", "257", "LBW 257 is Longfellow's \"Holy Spirit, Truth Divine\" (also ELW 398), not Reed's hymn."),
     };
+
+    // Text fields known to be wrong. Applied only where the field still holds the old value.
+    private static readonly (string Title, string Field, string OldValue, string NewValue, string Reason)[] FieldFixes =
+    {
+        ("We All Believe in One True God Maker", "author", "Tobias Clausnitzer", "Martin Luther", "This is Luther's Nicene Creed hymn (TLH 251, LSB 954); Clausnitzer wrote the Apostles' Creed hymn (TLH 252, LSB 953)."),
+        ("We All Believe in One True God Maker", "author_dates", "1619-1684", "1483-1546", "Luther's dates."),
+        ("We All Believe in One True God Maker", "year", "1668", "1524", "First printed in Johann Walter's Eyn geystlich Gesangk Buchleyn (Wittenberg, 1524)."),
+    };
+
+    public List<FieldFix> PreviewFieldFixes()
+    {
+        var list = new List<FieldFix>();
+        using var conn = GetConnection();
+        foreach (var f in FieldFixes)
+        {
+            var fix = new FieldFix { Title = f.Title, Field = f.Field, OldValue = f.OldValue, NewValue = f.NewValue, Reason = f.Reason };
+            var c = conn.CreateCommand();
+            c.CommandText = $"SELECT id, title, CAST({f.Field} AS TEXT) FROM texts";
+            using var r = c.ExecuteReader();
+            while (r.Read())
+                if (NormTitle(r.IsDBNull(1) ? "" : r.GetString(1)) == NormTitle(f.Title) && (r.IsDBNull(2) ? "" : r.GetString(2)) == f.OldValue)
+                    fix.TextIds.Add(r.GetInt32(0));
+            list.Add(fix);
+        }
+        return list;
+    }
+
+    public int RunFieldFixes()
+    {
+        var fixes = PreviewFieldFixes();
+        using var conn = GetConnection();
+        using var tx = conn.BeginTransaction();
+        int n = 0;
+        foreach (var f in fixes)
+            foreach (var tid in f.TextIds)
+            {
+                var u = conn.CreateCommand();
+                u.Transaction = tx;
+                u.CommandText = $"UPDATE texts SET {f.Field} = $v WHERE id = $t";
+                u.Parameters.AddWithValue("$v", f.Field == "year" && int.TryParse(f.NewValue, out var y) ? y : f.NewValue);
+                u.Parameters.AddWithValue("$t", tid);
+                n += u.ExecuteNonQuery();
+            }
+        tx.Commit();
+        return n;
+    }
+
+    // Numbers that are wrong but have a known right number in the same hymnal (LCMS 2022 index). Each text keeps
+    // one number per hymnal, so the wrong one is taken out and the right one put in its place.
+    private static readonly (string Title, string Code, string Number, string NewNumber, string Reason)[] ReplaceNumbers =
+    {
+        ("Holy, Holy, Holy", "LW", "6", "168", "The LCMS index gives LW 168; LW 6 is not this hymn."),
+        ("O Come, O Come, Emmanuel", "LW", "1", "31", "The LCMS index gives LW 31; LW 1 is not this hymn."),
+        ("The Royal Banners Forward Go", "LW", "2", "103", "The LCMS index gives LW 103 (and 104, a second setting); LW 2 is not this hymn."),
+        ("All You Works of the Lord", "LSB", "930", "931", "LSB 930 is \"All You Works of God, Bless the Lord\", a different canticle setting; this one is LSB 931."),
+        ("Alleluia -- II", "LSB", "951", "952", "LSB 951 is Alleluia\u2014I; this row is Alleluia\u2014II, LSB 952."),
+        ("Come, Holy Ghost, Our Souls Inspire", "LSB", "498", "499", "LSB 498 is \"Come, Holy Ghost, Creator Blest\"; this hymn is LSB 499."),
+        ("Come, Holy Ghost, Our Souls Inspire", "LW", "157", "158", "LW 157 is \"Come, Holy Ghost, Creator Blest\"; this hymn is LW 158."),
+        ("The Saints in Christ Are One", "LSB", "837", "838", "LSB 837 is \"Lift High the Cross\"; this hymn is LSB 838."),
+    };
+
+    // Numbers the LCMS index gives that the hymn is missing, found by a number it already has.
+    private static readonly (string[] Titles, string AnchorCode, string AnchorNumber, string Code, string Number, string Reason)[] MissingNumbers =
+    {
+        (new[] { "I Trust, O Christ", "In Thee Alone, O Christ" }, "TLH", "319", "LSB", "972", "The LCMS index gives LSB 972 (TLH 319, LW 357)."),
+        (new[] { "Sweet Flowerets" }, "TLH", "273", "LSB", "969", "The LCMS index gives LSB 969 (TLH 273)."),
+        (new[] { "I Will Sing My Maker" }, "TLH", "25", "LSB", "977", "The LCMS index gives LSB 977 (TLH 25)."),
+        (new[] { "Thou Whose Almighty Word", "Thou, Whose Almighty Word" }, "TLH", "508", "LSB", "979", "The LCMS index gives LSB 979 (TLH 508)."),
+    };
+
+    private static bool TitleFits(string dbTitle, string want)
+    {
+        var d = NormTitle(dbTitle); var w = NormTitle(want);
+        return w.Length > 0 && d.StartsWith(w);
+    }
+
+    private static List<int> TextsWithNumber(Microsoft.Data.Sqlite.SqliteConnection conn, string code, string number, IEnumerable<string> titles)
+    {
+        var ids = new List<int>();
+        var c = conn.CreateCommand();
+        c.CommandText = @"SELECT t.id, t.title FROM texts t
+                          JOIN text_hymnal_numbers thn ON thn.text_id = t.id
+                          JOIN hymnals h ON h.id = thn.hymnal_id
+                          WHERE UPPER(h.code) = $c AND CAST(thn.number AS TEXT) = $n";
+        c.Parameters.AddWithValue("$c", code);
+        c.Parameters.AddWithValue("$n", number);
+        using var r = c.ExecuteReader();
+        while (r.Read())
+        {
+            var t = r.IsDBNull(1) ? "" : r.GetString(1);
+            if (titles.Any(w => TitleFits(t, w)) && !ids.Contains(r.GetInt32(0))) ids.Add(r.GetInt32(0));
+        }
+        return ids;
+    }
+
+    private static string? NumberIn(Microsoft.Data.Sqlite.SqliteConnection conn, int textId, string code)
+    {
+        var c = conn.CreateCommand();
+        c.CommandText = @"SELECT CAST(thn.number AS TEXT) FROM text_hymnal_numbers thn JOIN hymnals h ON h.id = thn.hymnal_id
+                          WHERE thn.text_id = $t AND UPPER(h.code) = $c LIMIT 1";
+        c.Parameters.AddWithValue("$t", textId);
+        c.Parameters.AddWithValue("$c", code);
+        return c.ExecuteScalar() as string;
+    }
+
+    public List<NumberAdd> PreviewNumberAdds()
+    {
+        var list = new List<NumberAdd>();
+        using var conn = GetConnection();
+        foreach (var m in MissingNumbers)
+        {
+            var a = new NumberAdd { Title = m.Titles[0], AnchorCode = m.AnchorCode, AnchorNumber = m.AnchorNumber,
+                                    Code = m.Code, Number = m.Number, Reason = m.Reason };
+            foreach (var tid in TextsWithNumber(conn, m.AnchorCode, m.AnchorNumber, m.Titles))
+            {
+                var has = NumberIn(conn, tid, m.Code);
+                if (has == null) a.TextIds.Add(tid);
+                else a.Skipped.Add(has == m.Number ? $"#{tid} already has it" : $"#{tid} has {m.Code} {has}");
+            }
+            if (a.TextIds.Count == 0 && a.Skipped.Count == 0) a.Skipped.Add($"no hymn found with {m.AnchorCode} {m.AnchorNumber}");
+            list.Add(a);
+        }
+        return list;
+    }
+
+    public int RunNumberAdds()
+    {
+        var adds = PreviewNumberAdds();
+        using var conn = GetConnection();
+        using var tx = conn.BeginTransaction();
+        int n = 0;
+        foreach (var a in adds)
+            foreach (var tid in a.TextIds)
+            {
+                var ins = conn.CreateCommand();
+                ins.Transaction = tx;
+                ins.CommandText = @"INSERT OR IGNORE INTO text_hymnal_numbers (text_id, hymnal_id, number)
+                                    SELECT $t, id, $n FROM hymnals WHERE UPPER(code) = $c LIMIT 1";
+                ins.Parameters.AddWithValue("$t", tid);
+                ins.Parameters.AddWithValue("$n", a.Number);
+                ins.Parameters.AddWithValue("$c", a.Code);
+                n += ins.ExecuteNonQuery();
+            }
+        tx.Commit();
+        return n;
+    }
 
     public List<NumberFix> PreviewNumberFixes()
     {
         var list = new List<NumberFix>();
         using var conn = GetConnection();
+        foreach (var w in ReplaceNumbers)
+            list.Add(new NumberFix { Title = w.Title, Code = w.Code, Number = w.Number, NewNumber = w.NewNumber, Reason = w.Reason,
+                                     TextIds = TextsWithNumber(conn, w.Code, w.Number, new[] { w.Title }) });
         foreach (var w in WrongNumbers)
         {
             var fix = new NumberFix { Title = w.Title, Code = w.Code, Number = w.Number, Reason = w.Reason };
@@ -325,9 +611,478 @@ public partial class DatabaseService
                 d.Parameters.AddWithValue("$n", f.Number);
                 d.Parameters.AddWithValue("$c", f.Code);
                 n += d.ExecuteNonQuery();
+                if (f.NewNumber.Length > 0)
+                {
+                    var ins = conn.CreateCommand();
+                    ins.Transaction = tx;
+                    ins.CommandText = @"INSERT OR IGNORE INTO text_hymnal_numbers (text_id, hymnal_id, number)
+                                        SELECT $t, id, $n FROM hymnals WHERE UPPER(code) = $c LIMIT 1";
+                    ins.Parameters.AddWithValue("$t", tid);
+                    ins.Parameters.AddWithValue("$n", f.NewNumber);
+                    ins.Parameters.AddWithValue("$c", f.Code);
+                    ins.ExecuteNonQuery();
+                }
             }
         tx.Commit();
         return n;
+    }
+
+    // ── Hymnal-number audit (import-data/hymnal_number_audit.csv) ────────────
+    // Every LSB, TLH, LW, LBW and WOV number in the database was checked against the LCMS 2022 index. Rows marked
+    // "remove" carry a number the index gives to a different hymn that the database already has with that number.
+    // Rows marked "review" are for a person to look at; change their action to "remove" in the file to include them.
+    public List<AuditRow> PreviewAudit(string path)
+    {
+        var list = new List<AuditRow>();
+        if (!File.Exists(path)) return list;
+        using var conn = GetConnection();
+        foreach (var row in ReadCsv(path))
+        {
+            var a = new AuditRow
+            {
+                Code = Csv(row, "hymnal_code"), Number = Csv(row, "number"), Title = Csv(row, "title"),
+                Action = Csv(row, "action").Trim().ToLowerInvariant(), KeptOn = Csv(row, "kept_on"),
+                IndexTitles = Csv(row, "index_titles"), Reason = Csv(row, "reason"),
+                TextId = int.TryParse(Csv(row, "text_id"), out var t) ? t : 0,
+            };
+            if (a.TextId == 0 || a.Code.Length == 0) continue;
+            var c = conn.CreateCommand();
+            c.CommandText = @"SELECT COUNT(*) FROM text_hymnal_numbers thn JOIN hymnals h ON h.id = thn.hymnal_id
+                              WHERE thn.text_id = $t AND h.code = $c AND CAST(thn.number AS TEXT) = $n";
+            c.Parameters.AddWithValue("$t", a.TextId);
+            c.Parameters.AddWithValue("$c", a.Code);
+            c.Parameters.AddWithValue("$n", a.Number);
+            a.StillThere = Convert.ToInt64(c.ExecuteScalar()) > 0;
+            list.Add(a);
+        }
+        return list;
+    }
+
+    public int RunAuditRemovals(string path)
+    {
+        var rows = PreviewAudit(path).Where(a => a.Action == "remove" && a.StillThere).ToList();
+        using var conn = GetConnection();
+        using var tx = conn.BeginTransaction();
+        int n = 0;
+        foreach (var a in rows)
+        {
+            var d = conn.CreateCommand();
+            d.Transaction = tx;
+            d.CommandText = @"DELETE FROM text_hymnal_numbers WHERE text_id = $t AND CAST(number AS TEXT) = $n
+                              AND hymnal_id IN (SELECT id FROM hymnals WHERE code = $c)";
+            d.Parameters.AddWithValue("$t", a.TextId);
+            d.Parameters.AddWithValue("$n", a.Number);
+            d.Parameters.AddWithValue("$c", a.Code);
+            n += d.ExecuteNonQuery();
+        }
+        tx.Commit();
+        return n;
+    }
+
+    // ── Author and date corrections from the TLH credit lines (import-data/text_field_fixes.csv) ──
+    private static readonly HashSet<string> FixableFields = new(StringComparer.OrdinalIgnoreCase) { "author", "author_dates", "year" };
+
+    public List<FileFieldFix> PreviewFileFieldFixes(string path)
+    {
+        var list = new List<FileFieldFix>();
+        if (!File.Exists(path)) return list;
+        using var conn = GetConnection();
+        foreach (var row in ReadCsv(path))
+        {
+            var f = new FileFieldFix
+            {
+                TextId = int.TryParse(Csv(row, "text_id"), out var t) ? t : 0, Tlh = Csv(row, "tlh"), Title = Csv(row, "title"),
+                Field = Csv(row, "field").Trim(), OldValue = Csv(row, "old_value"), NewValue = Csv(row, "new_value"),
+                Action = Csv(row, "action").Trim().ToLowerInvariant(), Reason = Csv(row, "reason"),
+            };
+            if (f.TextId == 0 || !FixableFields.Contains(f.Field)) continue;
+            var c = conn.CreateCommand();
+            c.CommandText = $"SELECT CAST({f.Field.ToLowerInvariant()} AS TEXT) FROM texts WHERE id = $t";
+            c.Parameters.AddWithValue("$t", f.TextId);
+            f.CurrentValue = c.ExecuteScalar() as string ?? "";
+            list.Add(f);
+        }
+        return list;
+    }
+
+    public int RunFileFieldFixes(string path)
+    {
+        var fixes = PreviewFileFieldFixes(path).Where(f => f.Applies).ToList();
+        using var conn = GetConnection();
+        using var tx = conn.BeginTransaction();
+        int n = 0;
+        foreach (var f in fixes)
+        {
+            var u = conn.CreateCommand();
+            u.Transaction = tx;
+            u.CommandText = $"UPDATE texts SET {f.Field.ToLowerInvariant()} = $v WHERE id = $t";
+            object v = f.NewValue;
+            if (f.Field.Equals("year", StringComparison.OrdinalIgnoreCase)) v = int.TryParse(f.NewValue, out var y) ? y : DBNull.Value;
+            u.Parameters.AddWithValue("$v", v);
+            u.Parameters.AddWithValue("$t", f.TextId);
+            n += u.ExecuteNonQuery();
+        }
+        tx.Commit();
+        return n;
+    }
+
+    // ── People: add missing authors, correct dates (import-data/people_fixes.csv) ──
+    private static int? NInt(string v) => int.TryParse(v, out var i) ? i : null;
+
+    public List<PersonFix> PreviewPeopleFixes(string path)
+    {
+        var list = new List<PersonFix>();
+        if (!File.Exists(path)) return list;
+        using var conn = GetConnection();
+        foreach (var row in ReadCsv(path))
+        {
+            var f = new PersonFix
+            {
+                Action = Csv(row, "action").Trim().ToLowerInvariant(), Name = Csv(row, "name").Trim(),
+                Birth = NInt(Csv(row, "birth_year")), Death = NInt(Csv(row, "death_year")),
+                OldBirth = NInt(Csv(row, "old_birth_year")), OldDeath = NInt(Csv(row, "old_death_year")), Source = Csv(row, "source"),
+            };
+            if (f.Name.Length == 0) continue;
+            var c = conn.CreateCommand();
+            c.CommandText = "SELECT birth_year, death_year FROM people WHERE name = $n LIMIT 1";
+            c.Parameters.AddWithValue("$n", f.Name);
+            using var r = c.ExecuteReader();
+            if (r.Read())
+            {
+                f.Exists = true;
+                f.CurBirth = r.IsDBNull(0) ? null : Convert.ToInt32(r.GetValue(0));
+                f.CurDeath = r.IsDBNull(1) ? null : Convert.ToInt32(r.GetValue(1));
+            }
+            list.Add(f);
+        }
+        return list;
+    }
+
+    private static string SortName(string name)
+    {
+        var parts = name.Split(' ', StringSplitOptions.RemoveEmptyEntries);
+        return parts.Length < 2 ? name : parts[^1] + ", " + string.Join(' ', parts[..^1]);
+    }
+
+    public int RunPeopleFixes(string path)
+    {
+        var fixes = PreviewPeopleFixes(path).Where(f => f.Applies).ToList();
+        using var conn = GetConnection();
+        using var tx = conn.BeginTransaction();
+        int n = 0;
+        foreach (var f in fixes)
+        {
+            var c = conn.CreateCommand();
+            c.Transaction = tx;
+            c.CommandText = f.Action == "add"
+                ? "INSERT INTO people (name, sort_name, birth_year, death_year) VALUES ($n, $s, $b, $d)"
+                : "UPDATE people SET birth_year = $b, death_year = $d WHERE name = $n";
+            c.Parameters.AddWithValue("$n", f.Name);
+            c.Parameters.AddWithValue("$s", SortName(f.Name));
+            c.Parameters.AddWithValue("$b", (object?)f.Birth ?? DBNull.Value);
+            c.Parameters.AddWithValue("$d", (object?)f.Death ?? DBNull.Value);
+            n += c.ExecuteNonQuery();
+        }
+        tx.Commit();
+        return n;
+    }
+
+    // ── People: merge duplicate spellings (import-data/people_merges.csv) ─────
+    public List<PersonMerge> PreviewPeopleMerges(string path)
+    {
+        var list = new List<PersonMerge>();
+        if (!File.Exists(path)) return list;
+        using var conn = GetConnection();
+        EnsurePersonProfileTable(conn);
+        string? NameOf(int id)
+        {
+            var c = conn.CreateCommand();
+            c.CommandText = "SELECT name FROM people WHERE id = $id";
+            c.Parameters.AddWithValue("$id", id);
+            return c.ExecuteScalar() as string;
+        }
+        int Count(string sql, object v)
+        {
+            var c = conn.CreateCommand();
+            c.CommandText = sql;
+            c.Parameters.AddWithValue("$v", v);
+            return Convert.ToInt32(c.ExecuteScalar());
+        }
+        foreach (var row in ReadCsv(path))
+        {
+            var m = new PersonMerge
+            {
+                MergeId = NInt(Csv(row, "merge_id")) ?? 0, MergeName = Csv(row, "merge_name"),
+                KeepId = NInt(Csv(row, "keep_id")) ?? 0, KeepName = Csv(row, "keep_name"), Reason = Csv(row, "reason"),
+            };
+            if (m.MergeId == 0 || m.KeepId == 0) continue;
+            m.CurMergeName = NameOf(m.MergeId);
+            m.CurKeepName = NameOf(m.KeepId);
+            m.Credits = Count("SELECT COUNT(*) FROM texts WHERE author = $v OR translator = $v", m.MergeName);
+            m.Roles = Count("SELECT COUNT(*) FROM person_roles WHERE person_id = $v", m.MergeId);
+            m.HasProfile = Count("SELECT COUNT(*) FROM person_profiles WHERE person_id = $v", m.MergeId) > 0;
+            list.Add(m);
+        }
+        return list;
+    }
+
+    // For each merge: hymn credits move to the kept spelling, roles and profile move to the kept record,
+    // the kept record's empty fields are filled from the variant, and the variant record is deleted.
+    public int RunPeopleMerges(string path)
+    {
+        var merges = PreviewPeopleMerges(path).Where(m => m.Applies).ToList();
+        using var conn = GetConnection();
+        EnsurePersonProfileTable(conn);
+        var cols = new List<string>();
+        var pc = conn.CreateCommand();
+        pc.CommandText = "PRAGMA table_info(people)";
+        using (var r = pc.ExecuteReader()) while (r.Read()) cols.Add(r.GetString(1));
+        var fill = cols.Where(c => c is not ("id" or "name" or "sort_name")).ToList();
+
+        using var tx = conn.BeginTransaction();
+        void Exec(string sql, params (string, object)[] ps)
+        {
+            var c = conn.CreateCommand();
+            c.Transaction = tx;
+            c.CommandText = sql;
+            foreach (var (k, v) in ps) c.Parameters.AddWithValue(k, v);
+            c.ExecuteNonQuery();
+        }
+        int n = 0;
+        foreach (var m in merges)
+        {
+            var from = ("$from", (object)m.MergeName); var to = ("$to", (object)m.KeepName);
+            var mid = ("$m", (object)m.MergeId); var kid = ("$k", (object)m.KeepId);
+            Exec("UPDATE texts SET author = $to WHERE author = $from", from, to);
+            Exec("UPDATE texts SET translator = $to WHERE translator = $from", from, to);
+            foreach (var col in fill)
+                Exec($@"UPDATE people SET ""{col}"" = (SELECT ""{col}"" FROM people WHERE id = $m)
+                        WHERE id = $k AND (""{col}"" IS NULL OR ""{col}"" = '')", mid, kid);
+            Exec("UPDATE person_roles SET person_id = $k WHERE person_id = $m", mid, kid);
+            // The kept record's own profile wins; otherwise the variant's profile moves over.
+            Exec("DELETE FROM person_profiles WHERE person_id = $m AND EXISTS (SELECT 1 FROM person_profiles WHERE person_id = $k)", mid, kid);
+            Exec("UPDATE person_profiles SET person_id = $k, name = $to WHERE person_id = $m", mid, kid, to);
+            Exec("DELETE FROM people WHERE id = $m", mid);
+            n++;
+        }
+        Exec(@"DELETE FROM person_roles WHERE rowid NOT IN
+               (SELECT MIN(rowid) FROM person_roles GROUP BY person_id, role, entity_type, entity_id)");
+        tx.Commit();
+        return n;
+    }
+
+    // ── Tunes from TLH (import-data/tune_audit.csv) ──────────────────────────
+    public List<TuneAuditRow> PreviewTuneAudit(string path)
+    {
+        var list = new List<TuneAuditRow>();
+        if (!File.Exists(path)) return list;
+        using var conn = GetConnection();
+        var names = new Dictionary<int, string>();
+        var tn = conn.CreateCommand();
+        tn.CommandText = "SELECT id, tune_name FROM tunes";
+        using (var r = tn.ExecuteReader()) while (r.Read()) names[r.GetInt32(0)] = r.GetString(1);
+        var links = new Dictionary<int, List<(int Tune, bool Primary)>>();
+        var lc = conn.CreateCommand();
+        lc.CommandText = "SELECT text_id, tune_id, is_primary FROM text_tunes";
+        using (var r = lc.ExecuteReader())
+            while (r.Read())
+            {
+                if (!links.TryGetValue(r.GetInt32(0), out var l)) links[r.GetInt32(0)] = l = new();
+                l.Add((r.GetInt32(1), !r.IsDBNull(2) && r.GetInt32(2) == 1));
+            }
+        foreach (var row in ReadCsv(path))
+        {
+            var a = new TuneAuditRow
+            {
+                Action = Csv(row, "action"), TextId = NInt(Csv(row, "text_id")) ?? 0, Title = Csv(row, "title"),
+                Tlh = Csv(row, "tlh"), TlhTune = Csv(row, "tlh_tune"), TuneId = NInt(Csv(row, "tune_id")) ?? 0,
+                TuneName = Csv(row, "tune_name"), FilePrimary = Csv(row, "current_primary"), Reason = Csv(row, "reason"),
+            };
+            if (a.TextId == 0) continue;
+            if (a.TuneId > 0 && !names.ContainsKey(a.TuneId)) a.TuneId = 0;
+            var mine = links.GetValueOrDefault(a.TextId) ?? new();
+            a.NowPrimary = string.Join("; ", mine.Where(l => l.Primary).Select(l => names.GetValueOrDefault(l.Tune, "")));
+            a.Linked = mine.Any(l => l.Tune == a.TuneId);
+            a.LinkedAsPrimary = mine.Any(l => l.Tune == a.TuneId && l.Primary);
+            list.Add(a);
+        }
+        return list;
+    }
+
+    public int RunTuneAudit(string path)
+    {
+        var rows = PreviewTuneAudit(path).Where(a => a.Applies).ToList();
+        using var conn = GetConnection();
+        using var tx = conn.BeginTransaction();
+        int Exec(string sql, int text, int tune)
+        {
+            var c = conn.CreateCommand();
+            c.Transaction = tx;
+            c.CommandText = sql;
+            c.Parameters.AddWithValue("$x", text);
+            c.Parameters.AddWithValue("$t", tune);
+            return c.ExecuteNonQuery();
+        }
+        int n = 0;
+        foreach (var a in rows)
+        {
+            switch (a.Action)
+            {
+                case "add_primary":
+                case "set_primary":
+                    // The old main tune (none, or one in the wrong meter) stays linked as an other tune.
+                    Exec("UPDATE text_tunes SET is_primary = 0 WHERE text_id = $x AND tune_id != $t", a.TextId, a.TuneId);
+                    Exec("INSERT OR IGNORE INTO text_tunes (text_id, tune_id, is_primary) VALUES ($x, $t, 1)", a.TextId, a.TuneId);
+                    n += Exec("UPDATE text_tunes SET is_primary = 1 WHERE text_id = $x AND tune_id = $t", a.TextId, a.TuneId);
+                    break;
+                case "add_link":
+                    n += Exec("INSERT OR IGNORE INTO text_tunes (text_id, tune_id, is_primary) VALUES ($x, $t, 0)", a.TextId, a.TuneId);
+                    break;
+                case "remove_link":
+                    n += Exec("DELETE FROM text_tunes WHERE text_id = $x AND tune_id = $t AND is_primary = 0", a.TextId, a.TuneId);
+                    break;
+            }
+        }
+        tx.Commit();
+        return n;
+    }
+
+    // ── Joint credits: one spelling per pair, so each name links to its person ──
+    public static readonly (string From, string To)[] CreditRenames =
+    {
+        ("Keith A. Getty and Stuart Townend", "Keith Getty and Stuart Townend"),
+        ("Philip Schaff and Henry E. Jacobs", "Philip Schaff and Henry Eyster Jacobs"),
+        ("Phillip Schaff and Henry E. Jacobs", "Philip Schaff and Henry Eyster Jacobs"),
+        ("Phillip Schaff and Henry Jacobs", "Philip Schaff and Henry Eyster Jacobs"),
+    };
+
+    public List<(string From, string To, int Count)> PreviewCreditRenames()
+    {
+        using var conn = GetConnection();
+        var list = new List<(string, string, int)>();
+        foreach (var (from, to) in CreditRenames)
+        {
+            var c = conn.CreateCommand();
+            c.CommandText = "SELECT COUNT(*) FROM texts WHERE author = $f OR translator = $f";
+            c.Parameters.AddWithValue("$f", from);
+            list.Add((from, to, Convert.ToInt32(c.ExecuteScalar())));
+        }
+        return list;
+    }
+
+    public int RunCreditRenames()
+    {
+        using var conn = GetConnection();
+        using var tx = conn.BeginTransaction();
+        int n = 0;
+        foreach (var (from, to) in CreditRenames)
+            foreach (var col in new[] { "author", "translator" })
+            {
+                var c = conn.CreateCommand();
+                c.Transaction = tx;
+                c.CommandText = $"UPDATE texts SET {col} = $t WHERE {col} = $f";
+                c.Parameters.AddWithValue("$t", to);
+                c.Parameters.AddWithValue("$f", from);
+                n += c.ExecuteNonQuery();
+            }
+        tx.Commit();
+        return n;
+    }
+
+    // ── People: hide entries that aren't single people (import-data/people_hidden.csv) ──
+    public List<HiddenPerson> PreviewHiddenPeople(string path)
+    {
+        var list = new List<HiddenPerson>();
+        if (!File.Exists(path)) return list;
+        using var conn = GetConnection();
+        foreach (var row in ReadCsv(path))
+        {
+            var h = new HiddenPerson { Id = NInt(Csv(row, "person_id")) ?? 0, Name = Csv(row, "name"), Reason = Csv(row, "reason") };
+            if (h.Id == 0) continue;
+            var c = conn.CreateCommand();
+            c.CommandText = "SELECT hidden FROM people WHERE id = $id AND name = $n";
+            c.Parameters.AddWithValue("$id", h.Id);
+            c.Parameters.AddWithValue("$n", h.Name);
+            var v = c.ExecuteScalar();
+            h.Exists = v != null;
+            h.Hidden = v != null && Convert.ToInt32(v) == 1;
+            var u = conn.CreateCommand();
+            u.CommandText = "SELECT COUNT(*) FROM texts WHERE author = $n OR translator = $n";
+            u.Parameters.AddWithValue("$n", h.Name);
+            h.Credits = Convert.ToInt32(u.ExecuteScalar());
+            list.Add(h);
+        }
+        return list;
+    }
+
+    // Sets hidden = 1; nothing is deleted, and the hymns keep their credit text.
+    public int RunHidePeople(string path)
+    {
+        var rows = PreviewHiddenPeople(path).Where(h => h.Applies).ToList();
+        using var conn = GetConnection();
+        using var tx = conn.BeginTransaction();
+        int n = 0;
+        foreach (var h in rows)
+        {
+            var c = conn.CreateCommand();
+            c.Transaction = tx;
+            c.CommandText = "UPDATE people SET hidden = 1 WHERE id = $id AND name = $n";
+            c.Parameters.AddWithValue("$id", h.Id);
+            c.Parameters.AddWithValue("$n", h.Name);
+            n += c.ExecuteNonQuery();
+        }
+        tx.Commit();
+        return n;
+    }
+
+    // ── People: resync author roles with the hymns' author credits ──────────
+    private const string AuthorFits = @"(t.author = p.name OR t.author LIKE p.name || ' (%'
+        OR t.author LIKE p.name || ',%' OR t.author LIKE p.name || ';%'
+        OR t.author LIKE p.name || ' and %' OR t.author LIKE '% and ' || p.name)";
+    // "Anonymous", "Unknown" and the like are not people; no new author roles for them.
+    private const string RealPerson = @"p.hidden = 0 AND LOWER(p.name) NOT LIKE '%anonymous%' AND LOWER(p.name) NOT LIKE '%unknown%'";
+
+    public RoleResync PreviewRoleResync()
+    {
+        var res = new RoleResync();
+        using var conn = GetConnection();
+        var c = conn.CreateCommand();
+        c.CommandText = $@"SELECT p.name, COUNT(*) FROM person_roles pr
+            JOIN people p ON p.id = pr.person_id
+            LEFT JOIN texts t ON t.id = pr.entity_id
+            WHERE pr.role = 'author' AND pr.entity_type = 'text' AND NOT (t.id IS NOT NULL AND {AuthorFits})
+            GROUP BY p.name ORDER BY COUNT(*) DESC, p.name";
+        using (var r = c.ExecuteReader()) while (r.Read()) res.Removals.Add((r.GetString(0), r.GetInt32(1)));
+        var a = conn.CreateCommand();
+        a.CommandText = $@"SELECT p.name, COUNT(*) FROM texts t JOIN people p ON {AuthorFits}
+            WHERE {RealPerson} AND NOT EXISTS (SELECT 1 FROM person_roles pr WHERE pr.person_id = p.id AND pr.role = 'author'
+                              AND pr.entity_type = 'text' AND pr.entity_id = t.id)
+            GROUP BY p.name ORDER BY COUNT(*) DESC, p.name";
+        using (var r = a.ExecuteReader()) while (r.Read()) res.Additions.Add((r.GetString(0), r.GetInt32(1)));
+        return res;
+    }
+
+    public (int Removed, int Added) RunRoleResync()
+    {
+        using var conn = GetConnection();
+        using var tx = conn.BeginTransaction();
+        var d = conn.CreateCommand();
+        d.Transaction = tx;
+        d.CommandText = $@"DELETE FROM person_roles WHERE rowid IN (
+            SELECT pr.rowid FROM person_roles pr
+            JOIN people p ON p.id = pr.person_id
+            LEFT JOIN texts t ON t.id = pr.entity_id
+            WHERE pr.role = 'author' AND pr.entity_type = 'text' AND NOT (t.id IS NOT NULL AND {AuthorFits}))";
+        int removed = d.ExecuteNonQuery();
+        var i = conn.CreateCommand();
+        i.Transaction = tx;
+        i.CommandText = $@"INSERT INTO person_roles (person_id, role, entity_type, entity_id)
+            SELECT DISTINCT p.id, 'author', 'text', t.id FROM texts t JOIN people p ON {AuthorFits}
+            WHERE {RealPerson} AND NOT EXISTS (SELECT 1 FROM person_roles pr WHERE pr.person_id = p.id AND pr.role = 'author'
+                              AND pr.entity_type = 'text' AND pr.entity_id = t.id)";
+        int added = i.ExecuteNonQuery();
+        tx.Commit();
+        return (removed, added);
     }
 
     // ── TLH index corrections ────────────────────────────────────────────────

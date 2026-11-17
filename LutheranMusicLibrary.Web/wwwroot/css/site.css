@@ -1110,3 +1110,6 @@ p { margin-bottom: 1rem; max-width: 68ch; }
 
 /* ── HYMN DETAIL: THEME BADGES ─────────────────────────────────────────── */
 a.badge:hover { border-color: var(--gold); color: var(--oxblood); background: var(--parchment-panel); }
+
+/* Small grey text inside hymn pages */
+.wiki-article .muted { color: var(--ink-muted); }

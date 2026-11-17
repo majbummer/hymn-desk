@@ -7,34 +7,130 @@
     var cxMatched = cx.Rows.Where(r => Matched(r.Status)).ToList();
     var cxUnmatched = cx.Rows.Where(r => !Matched(r.Status)).ToList();
     var fixCount = Model.Fixes.Sum(f => f.TextIds.Count);
+    var addCount = Model.Adds.Sum(a => a.TextIds.Count);
+    var fieldCount = Model.FieldFixes.Sum(f => f.TextIds.Count);
     var applicable = Model.Corrections.Where(c => c.NewYear > 0).ToList();
+    var auditRemove = Model.Audit.Where(a => a.Action == "remove" && a.StillThere).ToList();
+    var auditReview = Model.Audit.Where(a => a.Action == "review" && a.StillThere).ToList();
+    var auditKeep = Model.Audit.Count(a => a.Action == "keep");
+    var auditGone = Model.Audit.Count(a => !a.StillThere);
+    var afApply = Model.AuthorFixes.Where(f => f.Applies).ToList();
+    var afReview = Model.AuthorFixes.Where(f => f.Action == "review").ToList();
+    var afDone = Model.AuthorFixes.Count(f => f.Action == "apply" && f.CurrentValue == f.NewValue);
+    var pfApply = Model.PeopleFixes.Where(f => f.Applies).ToList();
+    var mgApply = Model.Merges.Where(m => m.Applies).ToList();
+    var mgDone = Model.Merges.Count(m => m.CurMergeName == null);
+    var hdApply = Model.HiddenPeople.Where(h => h.Applies).ToList();
+    var afChanged = Model.AuthorFixes.Count(f => f.Action == "apply" && f.CurrentValue != f.OldValue && f.CurrentValue != f.NewValue);
 }
 
 <p class="crumbs"><a href="/admin">All tables</a> › hymnal numbers, Scripture and corrections</p>
 <h1>Hymnal numbers, Scripture and corrections</h1>
-<p class="muted">Three steps, best done in this order. Each one saves a safety copy of the database first. Nothing here removes data except step 1, which removes only the numbers listed there.</p>
+<p class="muted">Seven steps, best done in this order. Each one saves a safety copy of the database first. Nothing here removes data except steps 1 and 2, which remove only the numbers listed there.</p>
 
 @if (Model.Error != null) { <div class="err">@Model.Error</div> }
 @if (Model.Message != null) { <div class="ok">@Model.Message They go live when you upload the database and redeploy.</div> }
 
 <h2>1. Hymnal numbers on the wrong hymn</h2>
-<p class="muted">These texts share a tune with a different hymn and picked up that hymn's number. Found by checking against the LCMS 2022 hymn index.</p>
+<p class="muted">Numbers that belong to a different hymn, found by checking against the LCMS 2022 hymn index. Most of these texts share a tune with the other hymn. Where the index gives the right number in the same hymnal, it is put in place of the wrong one.</p>
 <div class="scroll"><table class="grid">
-    <thead><tr><th>Hymn</th><th>Wrong number</th><th>Why</th><th>Found on</th></tr></thead>
+    <thead><tr><th>Hymn</th><th>Wrong number</th><th>Right number</th><th>Why</th><th>Found on</th></tr></thead>
     <tbody>
     @foreach (var f in Model.Fixes)
     {
-        <tr><td>@f.Title</td><td>@f.Code @f.Number</td><td>@f.Reason</td>
+        <tr><td>@f.Title</td><td>@f.Code @f.Number</td><td>@(f.NewNumber.Length > 0 ? f.Code + " " + f.NewNumber : "(remove only)")</td><td>@f.Reason</td>
             <td>@(f.TextIds.Count == 0 ? "already gone" : string.Join(", ", f.TextIds.Select(i => "#" + i)))</td></tr>
     }
     </tbody>
 </table></div>
 @if (fixCount > 0)
 {
-    <form method="post" asp-page-handler="Fixes" class="form-card"><button type="submit" class="btn">Remove these @fixCount numbers</button></form>
+    <form method="post" asp-page-handler="Fixes" class="form-card"><button type="submit" class="btn">Fix these @fixCount numbers</button></form>
 }
 
-<h2>2. Cross-reference from the LCMS hymn index (2022)</h2>
+<h3>Wrong author details</h3>
+<div class="scroll"><table class="grid">
+    <thead><tr><th>Hymn</th><th>Field</th><th>Now</th><th>Corrected</th><th>Why</th><th>Found on</th></tr></thead>
+    <tbody>
+    @foreach (var f in Model.FieldFixes)
+    {
+        <tr><td>@f.Title</td><td>@f.Field</td><td>@f.OldValue</td><td>@f.NewValue</td><td>@f.Reason</td>
+            <td>@(f.TextIds.Count == 0 ? "already done" : string.Join(", ", f.TextIds.Select(i => "#" + i)))</td></tr>
+    }
+    </tbody>
+</table></div>
+@if (fieldCount > 0)
+{
+    <form method="post" asp-page-handler="Fields" class="form-card"><button type="submit" class="btn">Correct these @fieldCount fields</button></form>
+}
+
+<h3>Missing numbers</h3>
+<p class="muted">Numbers the LCMS index gives that these hymns don't have yet. Each hymn is found by a number it already has. A hymn that already has a number in that hymnal is left alone.</p>
+<div class="scroll"><table class="grid">
+    <thead><tr><th>Hymn</th><th>Found by</th><th>Add</th><th>Why</th><th>Will add to</th><th>Left alone</th></tr></thead>
+    <tbody>
+    @foreach (var a in Model.Adds)
+    {
+        <tr><td>@a.Title</td><td>@a.AnchorCode @a.AnchorNumber</td><td>@a.Code @a.Number</td><td>@a.Reason</td>
+            <td>@(a.TextIds.Count == 0 ? "none" : string.Join(", ", a.TextIds.Select(i => "#" + i)))</td>
+            <td>@string.Join("; ", a.Skipped)</td></tr>
+    }
+    </tbody>
+</table></div>
+@if (addCount > 0)
+{
+    <form method="post" asp-page-handler="Adds" class="form-card"><button type="submit" class="btn">Add these @addCount numbers</button></form>
+}
+
+<h2>2. Numbers that belong to other hymns (full audit)</h2>
+<p class="muted">Every LSB, TLH, LW, LBW and WOV number in the database checked against the LCMS 2022 index
+    (<code>import-data/hymnal_number_audit.csv</code>). Many numbers had been copied onto several hymns.
+    <strong>Remove</strong> rows carry a number the index gives to a different hymn. <strong>Keep</strong> rows were checked and the
+    number is right (for a hymn dated after its hymnal, the date or author in the database is what's wrong). <strong>Review</strong> rows are for you to look over: to include one, change its <code>action</code>
+    to <code>remove</code> in the file and reload this page. After removing, run step 3 to fill in any right numbers that were missing.
+    ELW, ELH, CW and the non-Lutheran hymnals are not covered.</p>
+@if (Model.Audit.Count == 0)
+{
+    <div class="note">No audit file found at <code>@Model.AuditFile</code>.</div>
+}
+else
+{
+    <div class="note">
+        To remove: <strong>@auditRemove.Count</strong>
+        (@string.Join(", ", auditRemove.GroupBy(a => a.Code).OrderBy(g => g.Key).Select(g => g.Key.ToUpperInvariant() + " " + g.Count()))).
+        To review: <strong>@auditReview.Count</strong>. Checked and kept: @auditKeep. Already gone from the database: @auditGone.
+    </div>
+    @if (auditRemove.Count > 0)
+    {
+        <form method="post" asp-page-handler="Audit" class="form-card"><button type="submit" class="btn">Remove these @auditRemove.Count numbers</button></form>
+    }
+    <details>
+        <summary>Show the @auditRemove.Count numbers to remove</summary>
+        <div class="scroll"><table class="grid">
+            <thead><tr><th>Number</th><th>On hymn</th><th>Stays on</th><th>LCMS index title</th></tr></thead>
+            <tbody>
+            @foreach (var a in auditRemove)
+            {
+                <tr><td>@a.Code.ToUpperInvariant() @a.Number</td><td><a href="/admin/texts/edit/@a.TextId">#@a.TextId</a> @a.Title</td><td>@a.KeptOn</td><td>@a.IndexTitles</td></tr>
+            }
+            </tbody>
+        </table></div>
+    </details>
+    <details>
+        <summary>Show the @auditReview.Count numbers to review</summary>
+        <div class="scroll"><table class="grid">
+            <thead><tr><th>Number</th><th>On hymn</th><th>LCMS index title</th><th>Why</th></tr></thead>
+            <tbody>
+            @foreach (var a in auditReview)
+            {
+                <tr><td>@a.Code.ToUpperInvariant() @a.Number</td><td><a href="/admin/texts/edit/@a.TextId">#@a.TextId</a> @a.Title</td><td>@a.IndexTitles</td><td>@a.Reason</td></tr>
+            }
+            </tbody>
+        </table></div>
+    </details>
+}
+
+<h2>3. Cross-reference from the LCMS hymn index (2022)</h2>
 @if (!cx.FileFound)
 {
     <div class="err">Couldn't find <code>@cx.FilePath</code>.</div>
@@ -64,7 +160,187 @@ else
     </details>
 }
 
-<h2>3. TLH index corrections</h2>
+<h2>4. Authors and dates from the TLH credit lines</h2>
+<p class="muted">Every hymn carrying a TLH number was compared with TLH's own author and date line (from the background notes,
+    <code>import-data/text_field_fixes.csv</code>). Many hymns had a stand-in author such as "Martin Behm". Changes apply only
+    where the hymn's title matches TLH's title for that number and the field still holds the old value. Run this after steps 1–3.
+    <strong>Review</strong> rows (composite credits, "anonymous Latin", ascriptions, or a title that doesn't match TLH's) are for you:
+    edit the hymn by hand, or set the row's <code>action</code> to <code>apply</code> in the file.</p>
+@if (Model.AuthorFixes.Count == 0)
+{
+    <div class="note">No file found at <code>import-data/text_field_fixes.csv</code>.</div>
+}
+else
+{
+    <div class="note">
+        To apply: <strong>@afApply.Count</strong>
+        (@string.Join(", ", afApply.GroupBy(f => f.Field).OrderBy(g => g.Key).Select(g => g.Key + " " + g.Count()))).
+        To review: <strong>@afReview.Count</strong>. Already done: @afDone. Changed since the file was made (left alone): @afChanged.
+    </div>
+    @if (afApply.Count > 0)
+    {
+        <form method="post" asp-page-handler="Authors" class="form-card"><button type="submit" class="btn">Apply these @afApply.Count corrections</button></form>
+    }
+    <details>
+        <summary>Show the @afApply.Count corrections</summary>
+        <div class="scroll"><table class="grid">
+            <thead><tr><th>TLH</th><th>Hymn</th><th>Field</th><th>Now</th><th>Corrected</th><th>Source</th></tr></thead>
+            <tbody>
+            @foreach (var f in afApply)
+            {
+                <tr><td>@f.Tlh</td><td><a href="/admin/texts/edit/@f.TextId">#@f.TextId</a> @f.Title</td><td>@f.Field</td><td>@f.CurrentValue</td><td>@f.NewValue</td><td>@f.Reason</td></tr>
+            }
+            </tbody>
+        </table></div>
+    </details>
+    <details>
+        <summary>Show the @afReview.Count to review</summary>
+        <div class="scroll"><table class="grid">
+            <thead><tr><th>TLH</th><th>Hymn</th><th>Field</th><th>Now</th><th>Suggested</th><th>Why</th></tr></thead>
+            <tbody>
+            @foreach (var f in afReview)
+            {
+                <tr><td>@f.Tlh</td><td><a href="/admin/texts/edit/@f.TextId">#@f.TextId</a> @f.Title</td><td>@f.Field</td><td>@f.CurrentValue</td><td>@f.NewValue</td><td>@f.Reason</td></tr>
+            }
+            </tbody>
+        </table></div>
+    </details>
+}
+
+<h3>People: missing authors and wrong dates</h3>
+<p class="muted">From <code>import-data/people_fixes.csv</code>. <strong>Add</strong> creates a person record for TLH authors who had none,
+    so their names link to an author page. <strong>Update</strong> corrects birth and death years from the author profiles, only where the
+    record still holds the old years. Do this before or after the corrections above; the order doesn't matter.</p>
+@if (Model.PeopleFixes.Count == 0)
+{
+    <div class="note">No file found at <code>import-data/people_fixes.csv</code>.</div>
+}
+else
+{
+    <div class="note">To add: <strong>@pfApply.Count(f => f.Action == "add")</strong>. To correct: <strong>@pfApply.Count(f => f.Action == "update")</strong>.
+        Already done or changed by hand: @(Model.PeopleFixes.Count - pfApply.Count).</div>
+    @if (pfApply.Count > 0)
+    {
+        <form method="post" asp-page-handler="People" class="form-card"><button type="submit" class="btn">Add and correct these @pfApply.Count people</button></form>
+    }
+    <details>
+        <summary>Show the @pfApply.Count people</summary>
+        <div class="scroll"><table class="grid">
+            <thead><tr><th></th><th>Name</th><th>Now</th><th>Corrected</th><th>Source</th></tr></thead>
+            <tbody>
+            @foreach (var f in pfApply)
+            {
+                <tr><td>@f.Action</td><td>@f.Name</td><td>@(f.Exists ? $"{f.CurBirth}–{f.CurDeath}" : "(no record)")</td><td>@f.Birth–@f.Death</td><td>@f.Source</td></tr>
+            }
+            </tbody>
+        </table></div>
+    </details>
+}
+
+<h3>People: merge duplicate spellings</h3>
+<p class="muted">From <code>import-data/people_merges.csv</code>. Many people are in the table more than once under different spellings
+    (Zinzendorf eight times, Prudentius six). Each merge moves the hymn credits, roles and profile to the kept record, fills in any
+    empty fields on it from the duplicate, and then deletes the duplicate. Do this <strong>after</strong> the two steps above.</p>
+@if (Model.Merges.Count == 0)
+{
+    <div class="note">No file found at <code>import-data/people_merges.csv</code>.</div>
+}
+else
+{
+    <div class="note">To merge: <strong>@mgApply.Count</strong> duplicates into @mgApply.Select(m => m.KeepId).Distinct().Count() people,
+        moving @mgApply.Sum(m => m.Credits) hymn credits. Already merged: @mgDone.
+        Skipped because a name changed by hand: @(Model.Merges.Count - mgApply.Count - mgDone).</div>
+    @if (mgApply.Count > 0)
+    {
+        <form method="post" asp-page-handler="Merges" class="form-card"><button type="submit" class="btn">Merge these @mgApply.Count duplicates</button></form>
+    }
+    <details>
+        <summary>Show the @mgApply.Count merges</summary>
+        <div class="scroll"><table class="grid">
+            <thead><tr><th>Duplicate</th><th>Merged into</th><th>Hymn credits</th><th>Roles</th><th>Profile</th></tr></thead>
+            <tbody>
+            @foreach (var m in mgApply.OrderBy(m => m.KeepName))
+            {
+                <tr><td>@m.MergeName <span class="muted">#@m.MergeId</span></td><td>@m.KeepName <span class="muted">#@m.KeepId</span></td>
+                    <td>@m.Credits</td><td>@m.Roles</td><td>@(m.HasProfile ? "yes" : "")</td></tr>
+            }
+            </tbody>
+        </table></div>
+    </details>
+}
+
+<h3>People: hide entries that aren't people</h3>
+<p class="muted">From <code>import-data/people_hidden.csv</code>. About two hundred records are tune sources ("Welsh folk melody"),
+    hymnals and committees, "Anonymous" and "Unknown", or joint credits ("Keith Getty and Stuart Townend", "composite English translation").
+    This hides them from the people list, the people-by-country page and the sitemap, and hymn pages show such credits as plain text
+    instead of a link. Nothing is deleted. Do this after the merges.</p>
+@if (Model.HiddenPeople.Count == 0)
+{
+    <div class="note">No file found at <code>import-data/people_hidden.csv</code>.</div>
+}
+else
+{
+    <div class="note">To hide: <strong>@hdApply.Count</strong>. Already hidden: @Model.HiddenPeople.Count(h => h.Hidden).
+        Skipped because the record is gone or renamed: @Model.HiddenPeople.Count(h => !h.Exists).</div>
+    @if (hdApply.Count > 0)
+    {
+        <form method="post" asp-page-handler="Hide" class="form-card"><button type="submit" class="btn">Hide these @hdApply.Count entries</button></form>
+    }
+    <details>
+        <summary>Show the @hdApply.Count entries</summary>
+        <div class="scroll"><table class="grid">
+            <thead><tr><th>Entry</th><th>Why</th><th>Hymn credits</th></tr></thead>
+            <tbody>
+            @foreach (var h in hdApply.OrderBy(h => h.Reason).ThenBy(h => h.Name))
+            {
+                <tr><td>@h.Name <span class="muted">#@h.Id</span></td><td>@h.Reason</td><td>@h.Credits</td></tr>
+            }
+            </tbody>
+        </table></div>
+    </details>
+}
+
+<h3>Joint credits: one spelling per pair</h3>
+<p class="muted">Hymn pages now link each name in a credit like "Keith Getty and Stuart Townend" when both are people on the site,
+    and both people's pages list the hymn. This respells the few pairs that use a different form of a name, so they link too.</p>
+@{ var crTodo = Model.CreditRenames.Where(c => c.Count > 0).ToList(); }
+@if (crTodo.Count == 0)
+{
+    <div class="note">Nothing to respell.</div>
+}
+else
+{
+    <div class="scroll"><table class="grid">
+        <thead><tr><th>Now</th><th>Becomes</th><th>Hymns</th></tr></thead>
+        <tbody>@foreach (var c in crTodo) { <tr><td>@c.From</td><td>@c.To</td><td>@c.Count</td></tr> }</tbody>
+    </table></div>
+    <form method="post" asp-page-handler="Credits" class="form-card"><button type="submit" class="btn">Respell these @crTodo.Sum(c => c.Count) credits</button></form>
+}
+
+<h3>People: resync author roles</h3>
+<p class="muted">The people list and its author filter use the role records. Once the author corrections above are in, those records
+    still point at the old authors (Martin Behm is credited with more than a hundred hymns he didn't write). This removes each author
+    role whose hymn now credits someone else and adds one for every hymn credited to a person who has none.
+    Run it <strong>last</strong>, after the corrections and the merges; the counts below change as those steps run.</p>
+<div class="note">To remove: <strong>@Model.Roles.RemoveCount</strong> roles from @Model.Roles.Removals.Count people.
+    To add: <strong>@Model.Roles.AddCount</strong> roles for @Model.Roles.Additions.Count people.</div>
+@if (Model.Roles.RemoveCount + Model.Roles.AddCount > 0)
+{
+    <form method="post" asp-page-handler="Roles" class="form-card"><button type="submit" class="btn">Resync author roles</button></form>
+    <details>
+        <summary>Show who changes</summary>
+        <div class="scroll"><table class="grid">
+            <thead><tr><th>Person</th><th>Roles removed</th></tr></thead>
+            <tbody>@foreach (var r in Model.Roles.Removals.Take(100)) { <tr><td>@r.Person</td><td>@r.Count</td></tr> }</tbody>
+        </table>
+        <table class="grid">
+            <thead><tr><th>Person</th><th>Roles added</th></tr></thead>
+            <tbody>@foreach (var r in Model.Roles.Additions.Take(100)) { <tr><td>@r.Person</td><td>@r.Count</td></tr> }</tbody>
+        </table></div>
+    </details>
+}
+
+<h2>5. TLH index corrections</h2>
 <p class="muted">Errors found in the TLH index while researching background notes (<code>import-data/tlh_index_corrections.csv</code>).
     Confirmed hymn dates whose old value matches your database can be applied below; everything else is for you to look over and edit by hand
     (author dates live on the person's record).</p>
@@ -88,3 +364,131 @@ else
     }
     </tbody>
 </table></div>
+
+<h2>6. Tunes from TLH</h2>
+<p class="muted">From <code>import-data/tune_audit.csv</code>, made from Project Wittenberg's public-domain TLH texts, whose notes name
+    each hymn's tune. Run it after steps 1–3, which settle the TLH numbers.
+    <strong>Main tune</strong>: hymns with no main tune, or one in the wrong meter, get TLH's tune as their main tune (the old one stays as another tune).
+    <strong>Added alongside</strong>: hymns that already have a different main tune (often the LSB tune) keep it, and TLH's tune is added as another tune.
+    <strong>Removed</strong>: "other tune" links in a different meter from the hymn. Main tunes are never removed. Each change is made only where the hymn's
+    main tune is still what it was when the file was made.</p>
+@{
+    var tuApply = Model.TuneAudit.Where(a => a.Applies).ToList();
+    var tuReview = Model.TuneAudit.Where(a => a.Action == "review").ToList();
+}
+@if (Model.TuneAudit.Count == 0)
+{
+    <div class="note">No file found at <code>import-data/tune_audit.csv</code>.</div>
+}
+else
+{
+    <div class="note">Main tune from TLH: <strong>@tuApply.Count(a => a.Action is "add_primary" or "set_primary")</strong>.
+        Added alongside: <strong>@tuApply.Count(a => a.Action == "add_link")</strong>.
+        Removed (other meter): <strong>@tuApply.Count(a => a.Action == "remove_link")</strong>.
+        Already right: @Model.TuneAudit.Count(a => a.Action == "ok"). Already done: @Model.TuneAudit.Count(a => a.Done).
+        Skipped because the main tune changed since the file was made: @Model.TuneAudit.Count(a => !a.Applies && !a.Done && a.Action is "add_primary" or "set_primary").
+        To review by hand: @tuReview.Count.</div>
+    @if (tuApply.Count > 0)
+    {
+        <form method="post" asp-page-handler="Tunes" class="form-card"><button type="submit" class="btn">Apply these @tuApply.Count tune changes</button></form>
+    }
+    <details>
+        <summary>Show the @tuApply.Count changes</summary>
+        <div class="scroll"><table class="grid">
+            <thead><tr><th>Change</th><th>TLH</th><th>Hymn</th><th>Tune</th><th>Main tune now</th><th>Why</th></tr></thead>
+            <tbody>
+            @foreach (var a in tuApply.OrderBy(a => a.Action).ThenBy(a => a.Title))
+            {
+                <tr><td>@(a.Action switch { "add_primary" or "set_primary" => "main tune", "add_link" => "add", "remove_link" => "remove", _ => a.Action })</td>
+                    <td>@a.Tlh</td><td>@a.Title <span class="muted">#@a.TextId</span></td><td>@a.TuneName</td><td>@a.NowPrimary</td><td>@a.Reason</td></tr>
+            }
+            </tbody>
+        </table></div>
+    </details>
+    @if (tuReview.Count > 0)
+    {
+        <details>
+            <summary>Show the @tuReview.Count to review (TLH names a tune the tunes table doesn't have)</summary>
+            <div class="scroll"><table class="grid">
+                <thead><tr><th>TLH</th><th>Hymn</th><th>TLH's tune</th><th>Main tune now</th><th>Why</th></tr></thead>
+                <tbody>
+                @foreach (var a in tuReview.OrderBy(a => a.TlhTune))
+                {
+                    <tr><td>@a.Tlh</td><td>@a.Title <span class="muted">#@a.TextId</span></td><td>@a.TlhTune</td><td>@a.NowPrimary</td><td>@a.Reason</td></tr>
+                }
+                </tbody>
+            </table></div>
+        </details>
+    }
+}
+
+<h2>7. Duplicate hymns</h2>
+<p class="muted">Run this last, after step 6.</p>
+@{
+    var tmApply = Model.TextMerges.Where(m => m.Applies).ToList();
+    var tvApply = Model.TextVersions.Where(v => v.Applies).ToList();
+}
+<h3>The same hymn stored twice</h3>
+<p class="muted">From <code>import-data/text_merges.csv</code>: records that share hymnal numbers and whose titles differ only in wording
+    like thee/you, oh/o or punctuation ("Baptized into Thy Name Most Holy" / "Baptized into Your Name Most Holy"). The duplicate's hymnal
+    numbers, tunes, Scripture, seasons, themes, lectionary suggestions and so on move to the kept record; stanzas, background and study
+    notes move only if the kept record has none. Empty fields on the kept record are filled from the duplicate, the duplicate is deleted,
+    and its old address redirects to the kept page. A few kept records also get a better-punctuated title.</p>
+@if (Model.TextMerges.Count == 0)
+{
+    <div class="note">No file found at <code>import-data/text_merges.csv</code>.</div>
+}
+else
+{
+    <div class="note">To merge: <strong>@tmApply.Count</strong> duplicates into @tmApply.Select(m => m.KeepId).Distinct().Count() hymns.
+        Already merged: @Model.TextMerges.Count(m => m.Done).
+        Skipped because a title changed by hand: @(Model.TextMerges.Count - tmApply.Count - Model.TextMerges.Count(m => m.Done)).</div>
+    @if (tmApply.Count > 0)
+    {
+        <form method="post" asp-page-handler="TextMerges" class="form-card"><button type="submit" class="btn">Merge these @tmApply.Count duplicates</button></form>
+    }
+    <details>
+        <summary>Show the @tmApply.Count merges</summary>
+        <div class="scroll"><table class="grid">
+            <thead><tr><th>Duplicate</th><th>Merged into</th><th>Shared numbers</th></tr></thead>
+            <tbody>
+            @foreach (var m in tmApply.OrderBy(m => m.FinalTitle))
+            {
+                <tr><td>@m.MergeTitle <span class="muted">#@m.MergeId</span></td>
+                    <td>@m.FinalTitle <span class="muted">#@m.KeepId</span>@if (m.NewTitle.Length > 0) {<span class="muted"> (was "@m.KeepTitle")</span>}</td>
+                    <td>@m.Shared</td></tr>
+            }
+            </tbody>
+        </table></div>
+    </details>
+}
+
+<h3>Different translations of the same original</h3>
+<p class="muted">From <code>import-data/text_translations.csv</code>: records that hymnals number as the same hymn but in a different English
+    translation ("Ah, Holy Jesus" / "O Dearest Jesus, What Law Hast Thou Broken"). Each keeps its own page; this links them, and each page
+    lists the others under "Other English Versions". Pairs that name a duplicate follow it to the kept hymn, so this works before or after the merges.</p>
+@if (Model.TextVersions.Count == 0)
+{
+    <div class="note">No file found at <code>import-data/text_translations.csv</code>.</div>
+}
+else
+{
+    <div class="note">To link: <strong>@tvApply.Count</strong> pairs. Already linked: @Model.TextVersions.Count(v => v.Linked).
+        Skipped because a record is gone: @Model.TextVersions.Count(v => !v.BothExist).</div>
+    @if (tvApply.Count > 0)
+    {
+        <form method="post" asp-page-handler="TextVersions" class="form-card"><button type="submit" class="btn">Link these @tvApply.Count pairs</button></form>
+    }
+    <details>
+        <summary>Show the @tvApply.Count pairs</summary>
+        <div class="scroll"><table class="grid">
+            <thead><tr><th>Hymn</th><th>Other version</th><th>Shared numbers</th></tr></thead>
+            <tbody>
+            @foreach (var v in tvApply.OrderBy(v => v.Title))
+            {
+                <tr><td>@v.Title <span class="muted">#@v.TextId</span></td><td>@v.OtherTitle <span class="muted">#@v.OtherId</span></td><td>@v.Shared</td></tr>
+            }
+            </tbody>
+        </table></div>
+    </details>
+}
