@@ -15,6 +15,7 @@ public class HymnalDataModel : PageModel
     public List<NumberAdd> Adds { get; set; } = new();
     public List<FieldFix> FieldFixes { get; set; } = new();
     public List<AuditRow> Audit { get; set; } = new();
+    public List<FileFieldFix> AuthorFixes { get; set; } = new();
     public string AuditFile => AuditPath;
     public List<CorrectionRow> Corrections { get; set; } = new();
     public string? Message { get; set; }
@@ -24,6 +25,7 @@ public class HymnalDataModel : PageModel
     private string CrossrefPath => Data("hymn_crossref_lcms_index_2022.csv");
     private string CorrectionsPath => Data("tlh_index_corrections.csv");
     private string AuditPath => Data("hymnal_number_audit.csv");
+    private string AuthorFixPath => Data("text_field_fixes.csv");
 
     public void OnGet() => Load();
 
@@ -61,6 +63,12 @@ public class HymnalDataModel : PageModel
         return Page();
     }
 
+    public IActionResult OnPostAuthors()
+    {
+        Run(() => Message = $"Corrected {_db.RunFileFieldFixes(AuthorFixPath)} author, date and year fields.");
+        return Page();
+    }
+
     public IActionResult OnPostYears()
     {
         Run(() => Message = $"Updated the year on {_db.ApplyCorrectionYears(CorrectionsPath)} hymn(s).");
@@ -82,5 +90,6 @@ public class HymnalDataModel : PageModel
         try { Crossref = _db.PreviewCrossref(CrossrefPath); } catch (Exception ex) { Error ??= ex.Message; }
         try { Corrections = _db.PreviewCorrections(CorrectionsPath); } catch (Exception ex) { Error ??= ex.Message; }
         try { Audit = _db.PreviewAudit(AuditPath); } catch (Exception ex) { Error ??= ex.Message; }
+        try { AuthorFixes = _db.PreviewFileFieldFixes(AuthorFixPath); } catch (Exception ex) { Error ??= ex.Message; }
     }
 }

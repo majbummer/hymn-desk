@@ -55,6 +55,20 @@ public class FieldFix
     public List<int> TextIds { get; set; } = new();
 }
 
+public class FileFieldFix
+{
+    public int TextId { get; set; }
+    public string Tlh { get; set; } = "";
+    public string Title { get; set; } = "";
+    public string Field { get; set; } = "";
+    public string OldValue { get; set; } = "";
+    public string NewValue { get; set; } = "";
+    public string Action { get; set; } = "";
+    public string Reason { get; set; } = "";
+    public string CurrentValue { get; set; } = "";
+    public bool Applies => Action == "apply" && CurrentValue == OldValue && CurrentValue != NewValue;
+}
+
 public class NumberFix
 {
     public string Title { get; set; } = "";
@@ -579,6 +593,53 @@ public partial class DatabaseService
             d.Parameters.AddWithValue("$n", a.Number);
             d.Parameters.AddWithValue("$c", a.Code);
             n += d.ExecuteNonQuery();
+        }
+        tx.Commit();
+        return n;
+    }
+
+    // ── Author and date corrections from the TLH credit lines (import-data/text_field_fixes.csv) ──
+    private static readonly HashSet<string> FixableFields = new(StringComparer.OrdinalIgnoreCase) { "author", "author_dates", "year" };
+
+    public List<FileFieldFix> PreviewFileFieldFixes(string path)
+    {
+        var list = new List<FileFieldFix>();
+        if (!File.Exists(path)) return list;
+        using var conn = GetConnection();
+        foreach (var row in ReadCsv(path))
+        {
+            var f = new FileFieldFix
+            {
+                TextId = int.TryParse(Csv(row, "text_id"), out var t) ? t : 0, Tlh = Csv(row, "tlh"), Title = Csv(row, "title"),
+                Field = Csv(row, "field").Trim(), OldValue = Csv(row, "old_value"), NewValue = Csv(row, "new_value"),
+                Action = Csv(row, "action").Trim().ToLowerInvariant(), Reason = Csv(row, "reason"),
+            };
+            if (f.TextId == 0 || !FixableFields.Contains(f.Field)) continue;
+            var c = conn.CreateCommand();
+            c.CommandText = $"SELECT CAST({f.Field.ToLowerInvariant()} AS TEXT) FROM texts WHERE id = $t";
+            c.Parameters.AddWithValue("$t", f.TextId);
+            f.CurrentValue = c.ExecuteScalar() as string ?? "";
+            list.Add(f);
+        }
+        return list;
+    }
+
+    public int RunFileFieldFixes(string path)
+    {
+        var fixes = PreviewFileFieldFixes(path).Where(f => f.Applies).ToList();
+        using var conn = GetConnection();
+        using var tx = conn.BeginTransaction();
+        int n = 0;
+        foreach (var f in fixes)
+        {
+            var u = conn.CreateCommand();
+            u.Transaction = tx;
+            u.CommandText = $"UPDATE texts SET {f.Field.ToLowerInvariant()} = $v WHERE id = $t";
+            object v = f.NewValue;
+            if (f.Field.Equals("year", StringComparison.OrdinalIgnoreCase)) v = int.TryParse(f.NewValue, out var y) ? y : DBNull.Value;
+            u.Parameters.AddWithValue("$v", v);
+            u.Parameters.AddWithValue("$t", f.TextId);
+            n += u.ExecuteNonQuery();
         }
         tx.Commit();
         return n;
