@@ -942,12 +942,54 @@ p { margin-bottom: 1rem; max-width: 68ch; }
 }
 .print-btn:hover { border-color: var(--gold); color: var(--oxblood); }
 
+.print-only { display: none; }
+
+/* Choose what goes on paper (hymn pages) */
+.print-options {
+  margin-top: 10px;
+  font-size: 13px;
+  color: var(--ink-muted);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  align-items: center;
+}
+.print-options label { display: inline-flex; gap: 5px; align-items: center; cursor: pointer; }
+.print-options .po-head { font-style: italic; }
+
 @media print {
-  .no-print, .site-header, .site-footer, .theme-toggle { display: none !important; }
-  body { background: #fff; color: #000; }
-  .wiki-layout { display: block; max-width: none; }
+  @page { margin: 1.6cm 1.8cm; }
+  /* Paper is always light, whatever theme is on screen */
+  :root, [data-theme="dark"] {
+    --parchment: #fff; --parchment-panel: #fff; --parchment-dark: #fff;
+    --ink: #000; --ink-soft: #222; --ink-muted: #555;
+    --oxblood: #000; --oxblood-dark: #000; --gold: #555; --gold-light: #777;
+    --rule: #999; --rule-light: #ccc;
+  }
+  .no-print, .site-header, .site-footer, .theme-toggle, .print-options, .breadcrumb { display: none !important; }
+  .print-only { display: block; }
+  body { background: #fff; color: #000; font-size: 11pt; line-height: 1.45; }
   a { color: #000; text-decoration: none; }
   a[href]:after { content: none; }
+
+  /* Facts box first, as a compact bordered table across the page */
+  .wiki-layout { display: flex; flex-direction: column; align-items: stretch; gap: 0; max-width: none; }
+  .wiki-article { display: contents; }
+  .wiki-article > .entry-header { order: -2; }
+  .wiki-infobox { order: -1; width: 100%; position: static; margin: 4pt 0 14pt; font-size: 9.5pt; columns: 2; column-gap: 18pt; border: 1px solid #999; padding: 4pt 0; }
+  .wiki-infobox .infobox-header { display: none; }
+  .infobox-row { border-top: none; padding: 2pt 8pt; break-inside: avoid; grid-template-columns: 70pt 1fr; }
+
+  h1, .entry-title { font-size: 20pt; }
+  h2 { font-size: 13pt; margin-top: 14pt; break-after: avoid; }
+  h3 { break-after: avoid; }
+  p, li { orphans: 3; widows: 3; }
+  .study-stanza, .hymnal-list li, .tr-list li, .bg-notice, .study-notice { break-inside: avoid; }
+  .badge { border: 1px solid #999 !important; background: none !important; color: #000 !important; }
+
+  /* Sections the reader switched off before printing */
+  .pr-off { display: none !important; }
+  .print-source { margin-top: 18pt; padding-top: 6pt; border-top: 1px solid #999; font-size: 9pt; color: #555; }
 }
 
 /* ── PEOPLE: COUNTRY BROWSE ────────────────────────────────────────────── */

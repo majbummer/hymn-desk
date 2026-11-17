@@ -23,6 +23,14 @@
             <p class="entry-firstline">@h.FirstLine</p>
         }
         <button type="button" class="print-btn no-print" onclick="window.print()">🖶 Print this page</button>
+        <div class="print-options no-print" id="print-options">
+            <span class="po-head">On paper:</span>
+            @if (Model.Background != null) { <label><input type="checkbox" data-sec="background" checked /> Background</label> }
+            @if (Model.Translations != null) { <label><input type="checkbox" data-sec="translations" checked /> Translations</label> }
+            @if (Model.ChurchYear.Count > 0) { <label><input type="checkbox" data-sec="churchyear" checked /> Church year</label> }
+            @if (Model.StudyNotes != null) { <label><input type="checkbox" data-sec="study" checked /> Study notes</label> }
+            @if (Model.HymnDevotions.Count > 0) { <label><input type="checkbox" data-sec="devotions" checked /> Devotions</label> }
+        </div>
     </div>
 
     <p class="entry-summary">@Seo.HymnSummary(h)</p>
@@ -122,26 +130,27 @@
 
     @if (Model.Background != null)
     {
-        <partial name="_BackgroundNote" model="Model.Background" />
+        <div class="pr-sec" data-sec="background"><partial name="_BackgroundNote" model="Model.Background" /></div>
     }
 
     @if (Model.Translations != null)
     {
-        <partial name="_Translations" model="Model.Translations" />
+        <div class="pr-sec" data-sec="translations"><partial name="_Translations" model="Model.Translations" /></div>
     }
 
     @if (Model.ChurchYear.Count > 0)
     {
-        <partial name="_ChurchYear" model="Model.ChurchYear" />
+        <div class="pr-sec" data-sec="churchyear"><partial name="_ChurchYear" model="Model.ChurchYear" /></div>
     }
 
     @if (Model.StudyNotes != null)
     {
-        <partial name="_StudyNotes" model="Model.StudyNotes" />
+        <div class="pr-sec" data-sec="study"><partial name="_StudyNotes" model="Model.StudyNotes" /></div>
     }
 
     @if (Model.HymnDevotions.Count > 0)
     {
+        <div class="pr-sec" data-sec="devotions">
         <h2>Devotions</h2>
         <ul class="plain-list">
             @foreach (var dev in Model.HymnDevotions)
@@ -155,6 +164,7 @@
                 </li>
             }
         </ul>
+        </div>
     }
 
     @if (h.Themes.Count > 0)
@@ -176,6 +186,8 @@
             <li><a href="https://imslp.org/index.php?title=Special:Search&search=@Uri.EscapeDataString(h.Tunes[0].TuneName)" target="_blank" rel="noopener">Search IMSLP for public-domain scores of "@h.Tunes[0].TuneName" ↗</a></li>
         }
     </ul>
+
+    <p class="print-only print-source">From Hymn Desk · @(Seo.BaseUrl.Replace("https://", ""))/hymns/@h.Slug · printed @DateTime.Today.ToString("d MMMM yyyy")</p>
 
 </article>
 
@@ -274,3 +286,36 @@
 </aside>
 
 </div>
+
+<script>
+(function () {
+    // Remember which sections the reader wants on paper; storage may be unavailable, so every access is guarded.
+    var key = 'hd-print-sections';
+    var boxes = document.querySelectorAll('#print-options input[data-sec]');
+    var saved = {};
+    try { saved = JSON.parse(localStorage.getItem(key) || '{}'); } catch (e) { saved = {}; }
+    function apply() {
+        boxes.forEach(function (b) {
+            document.querySelectorAll('.pr-sec[data-sec="' + b.dataset.sec + '"]').forEach(function (el) {
+                el.classList.toggle('pr-off', !b.checked);
+            });
+        });
+    }
+    boxes.forEach(function (b) {
+        if (saved[b.dataset.sec] === false) b.checked = false;
+        b.addEventListener('change', function () {
+            saved[b.dataset.sec] = b.checked;
+            try { localStorage.setItem(key, JSON.stringify(saved)); } catch (e) { }
+            apply();
+        });
+    });
+    apply();
+    // Folded lists (e.g. "Show 12 more" translations) print in full, then fold back.
+    var opened = [];
+    window.addEventListener('beforeprint', function () {
+        opened = [];
+        document.querySelectorAll('details:not([open])').forEach(function (d) { d.open = true; opened.push(d); });
+    });
+    window.addEventListener('afterprint', function () { opened.forEach(function (d) { d.open = false; }); });
+})();
+</script>
