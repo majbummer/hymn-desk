@@ -7,6 +7,7 @@
     var cxMatched = cx.Rows.Where(r => Matched(r.Status)).ToList();
     var cxUnmatched = cx.Rows.Where(r => !Matched(r.Status)).ToList();
     var fixCount = Model.Fixes.Sum(f => f.TextIds.Count);
+    var addCount = Model.Adds.Sum(a => a.TextIds.Count);
     var applicable = Model.Corrections.Where(c => c.NewYear > 0).ToList();
 }
 
@@ -18,20 +19,38 @@
 @if (Model.Message != null) { <div class="ok">@Model.Message They go live when you upload the database and redeploy.</div> }
 
 <h2>1. Hymnal numbers on the wrong hymn</h2>
-<p class="muted">These texts share a tune with a different hymn and picked up that hymn's number. Found by checking against the LCMS 2022 hymn index.</p>
+<p class="muted">Numbers that belong to a different hymn, found by checking against the LCMS 2022 hymn index. Most of these texts share a tune with the other hymn. Where the index gives the right number in the same hymnal, it is put in place of the wrong one.</p>
 <div class="scroll"><table class="grid">
-    <thead><tr><th>Hymn</th><th>Wrong number</th><th>Why</th><th>Found on</th></tr></thead>
+    <thead><tr><th>Hymn</th><th>Wrong number</th><th>Right number</th><th>Why</th><th>Found on</th></tr></thead>
     <tbody>
     @foreach (var f in Model.Fixes)
     {
-        <tr><td>@f.Title</td><td>@f.Code @f.Number</td><td>@f.Reason</td>
+        <tr><td>@f.Title</td><td>@f.Code @f.Number</td><td>@(f.NewNumber.Length > 0 ? f.Code + " " + f.NewNumber : "(remove only)")</td><td>@f.Reason</td>
             <td>@(f.TextIds.Count == 0 ? "already gone" : string.Join(", ", f.TextIds.Select(i => "#" + i)))</td></tr>
     }
     </tbody>
 </table></div>
 @if (fixCount > 0)
 {
-    <form method="post" asp-page-handler="Fixes" class="form-card"><button type="submit" class="btn">Remove these @fixCount numbers</button></form>
+    <form method="post" asp-page-handler="Fixes" class="form-card"><button type="submit" class="btn">Fix these @fixCount numbers</button></form>
+}
+
+<h3>Missing numbers</h3>
+<p class="muted">Numbers the LCMS index gives that these hymns don't have yet. Each hymn is found by a number it already has. A hymn that already has a number in that hymnal is left alone.</p>
+<div class="scroll"><table class="grid">
+    <thead><tr><th>Hymn</th><th>Found by</th><th>Add</th><th>Why</th><th>Will add to</th><th>Left alone</th></tr></thead>
+    <tbody>
+    @foreach (var a in Model.Adds)
+    {
+        <tr><td>@a.Title</td><td>@a.AnchorCode @a.AnchorNumber</td><td>@a.Code @a.Number</td><td>@a.Reason</td>
+            <td>@(a.TextIds.Count == 0 ? "none" : string.Join(", ", a.TextIds.Select(i => "#" + i)))</td>
+            <td>@string.Join("; ", a.Skipped)</td></tr>
+    }
+    </tbody>
+</table></div>
+@if (addCount > 0)
+{
+    <form method="post" asp-page-handler="Adds" class="form-card"><button type="submit" class="btn">Add these @addCount numbers</button></form>
 }
 
 <h2>2. Cross-reference from the LCMS hymn index (2022)</h2>

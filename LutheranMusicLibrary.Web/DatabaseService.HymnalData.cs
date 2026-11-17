@@ -39,6 +39,19 @@ public class NumberFix
     public string Number { get; set; } = "";
     public string Reason { get; set; } = "";
     public List<int> TextIds { get; set; } = new();   // texts with this title that carry the wrong number
+    public string NewNumber { get; set; } = "";       // the right number in the same hymnal, put in its place ("" = just remove)
+}
+
+public class NumberAdd
+{
+    public string Title { get; set; } = "";
+    public string AnchorCode { get; set; } = "";      // the hymn is found by a number it already has (e.g. TLH 319)
+    public string AnchorNumber { get; set; } = "";
+    public string Code { get; set; } = "";            // and gets this number
+    public string Number { get; set; } = "";
+    public string Reason { get; set; } = "";
+    public List<int> TextIds { get; set; } = new();   // texts that will get the number
+    public List<string> Skipped { get; set; } = new(); // texts left alone, and why
 }
 
 public class CorrectionRow
@@ -284,12 +297,116 @@ public partial class DatabaseService
         ("O Lord of Heaven and Earth and Sea", "LSB", "834", "LSB 834 is \"O God, O Lord of Heaven and Earth\" (Franzmann)."),
         ("Preach You the Word", "LW", "441", "LW 441 is \"We Sing the Almighty Power of God\"; the LCMS index gives LW 259 for this hymn."),
         ("O Lord of Heaven and Earth and Sea", "LW", "319", "LW 319 is \"O God, O Lord of Heaven and Earth\" (Franzmann); Wordsworth's hymn is not in LW."),
+        ("Abide with Me", "WOV", "743", "WOV 743 is \"Stay with Us\" (Brokering); the index line was read with Abide with Me's LSB number."),
     };
+
+    // Numbers that are wrong but have a known right number in the same hymnal (LCMS 2022 index). Each text keeps
+    // one number per hymnal, so the wrong one is taken out and the right one put in its place.
+    private static readonly (string Title, string Code, string Number, string NewNumber, string Reason)[] ReplaceNumbers =
+    {
+        ("Holy, Holy, Holy", "LW", "6", "168", "The LCMS index gives LW 168; LW 6 is not this hymn."),
+        ("O Come, O Come, Emmanuel", "LW", "1", "31", "The LCMS index gives LW 31; LW 1 is not this hymn."),
+        ("The Royal Banners Forward Go", "LW", "2", "103", "The LCMS index gives LW 103 (and 104, a second setting); LW 2 is not this hymn."),
+        ("All You Works of the Lord", "LSB", "930", "931", "LSB 930 is \"All You Works of God, Bless the Lord\", a different canticle setting; this one is LSB 931."),
+        ("Alleluia -- II", "LSB", "951", "952", "LSB 951 is Alleluia\u2014I; this row is Alleluia\u2014II, LSB 952."),
+        ("Come, Holy Ghost, Our Souls Inspire", "LSB", "498", "499", "LSB 498 is \"Come, Holy Ghost, Creator Blest\"; this hymn is LSB 499."),
+        ("Come, Holy Ghost, Our Souls Inspire", "LW", "157", "158", "LW 157 is \"Come, Holy Ghost, Creator Blest\"; this hymn is LW 158."),
+        ("The Saints in Christ Are One", "LSB", "837", "838", "LSB 837 is \"Lift High the Cross\"; this hymn is LSB 838."),
+    };
+
+    // Numbers the LCMS index gives that the hymn is missing, found by a number it already has.
+    private static readonly (string[] Titles, string AnchorCode, string AnchorNumber, string Code, string Number, string Reason)[] MissingNumbers =
+    {
+        (new[] { "I Trust, O Christ", "In Thee Alone, O Christ" }, "TLH", "319", "LSB", "972", "The LCMS index gives LSB 972 (TLH 319, LW 357)."),
+        (new[] { "Sweet Flowerets" }, "TLH", "273", "LSB", "969", "The LCMS index gives LSB 969 (TLH 273)."),
+        (new[] { "I Will Sing My Maker" }, "TLH", "25", "LSB", "977", "The LCMS index gives LSB 977 (TLH 25)."),
+        (new[] { "Thou Whose Almighty Word", "Thou, Whose Almighty Word" }, "TLH", "508", "LSB", "979", "The LCMS index gives LSB 979 (TLH 508)."),
+    };
+
+    private static bool TitleFits(string dbTitle, string want)
+    {
+        var d = NormTitle(dbTitle); var w = NormTitle(want);
+        return w.Length > 0 && d.StartsWith(w);
+    }
+
+    private static List<int> TextsWithNumber(Microsoft.Data.Sqlite.SqliteConnection conn, string code, string number, IEnumerable<string> titles)
+    {
+        var ids = new List<int>();
+        var c = conn.CreateCommand();
+        c.CommandText = @"SELECT t.id, t.title FROM texts t
+                          JOIN text_hymnal_numbers thn ON thn.text_id = t.id
+                          JOIN hymnals h ON h.id = thn.hymnal_id
+                          WHERE UPPER(h.code) = $c AND CAST(thn.number AS TEXT) = $n";
+        c.Parameters.AddWithValue("$c", code);
+        c.Parameters.AddWithValue("$n", number);
+        using var r = c.ExecuteReader();
+        while (r.Read())
+        {
+            var t = r.IsDBNull(1) ? "" : r.GetString(1);
+            if (titles.Any(w => TitleFits(t, w)) && !ids.Contains(r.GetInt32(0))) ids.Add(r.GetInt32(0));
+        }
+        return ids;
+    }
+
+    private static string? NumberIn(Microsoft.Data.Sqlite.SqliteConnection conn, int textId, string code)
+    {
+        var c = conn.CreateCommand();
+        c.CommandText = @"SELECT CAST(thn.number AS TEXT) FROM text_hymnal_numbers thn JOIN hymnals h ON h.id = thn.hymnal_id
+                          WHERE thn.text_id = $t AND UPPER(h.code) = $c LIMIT 1";
+        c.Parameters.AddWithValue("$t", textId);
+        c.Parameters.AddWithValue("$c", code);
+        return c.ExecuteScalar() as string;
+    }
+
+    public List<NumberAdd> PreviewNumberAdds()
+    {
+        var list = new List<NumberAdd>();
+        using var conn = GetConnection();
+        foreach (var m in MissingNumbers)
+        {
+            var a = new NumberAdd { Title = m.Titles[0], AnchorCode = m.AnchorCode, AnchorNumber = m.AnchorNumber,
+                                    Code = m.Code, Number = m.Number, Reason = m.Reason };
+            foreach (var tid in TextsWithNumber(conn, m.AnchorCode, m.AnchorNumber, m.Titles))
+            {
+                var has = NumberIn(conn, tid, m.Code);
+                if (has == null) a.TextIds.Add(tid);
+                else a.Skipped.Add(has == m.Number ? $"#{tid} already has it" : $"#{tid} has {m.Code} {has}");
+            }
+            if (a.TextIds.Count == 0 && a.Skipped.Count == 0) a.Skipped.Add($"no hymn found with {m.AnchorCode} {m.AnchorNumber}");
+            list.Add(a);
+        }
+        return list;
+    }
+
+    public int RunNumberAdds()
+    {
+        var adds = PreviewNumberAdds();
+        using var conn = GetConnection();
+        using var tx = conn.BeginTransaction();
+        int n = 0;
+        foreach (var a in adds)
+            foreach (var tid in a.TextIds)
+            {
+                var ins = conn.CreateCommand();
+                ins.Transaction = tx;
+                ins.CommandText = @"INSERT OR IGNORE INTO text_hymnal_numbers (text_id, hymnal_id, number)
+                                    SELECT $t, id, $n FROM hymnals WHERE UPPER(code) = $c LIMIT 1";
+                ins.Parameters.AddWithValue("$t", tid);
+                ins.Parameters.AddWithValue("$n", a.Number);
+                ins.Parameters.AddWithValue("$c", a.Code);
+                n += ins.ExecuteNonQuery();
+            }
+        tx.Commit();
+        return n;
+    }
 
     public List<NumberFix> PreviewNumberFixes()
     {
         var list = new List<NumberFix>();
         using var conn = GetConnection();
+        foreach (var w in ReplaceNumbers)
+            list.Add(new NumberFix { Title = w.Title, Code = w.Code, Number = w.Number, NewNumber = w.NewNumber, Reason = w.Reason,
+                                     TextIds = TextsWithNumber(conn, w.Code, w.Number, new[] { w.Title }) });
         foreach (var w in WrongNumbers)
         {
             var fix = new NumberFix { Title = w.Title, Code = w.Code, Number = w.Number, Reason = w.Reason };
@@ -325,6 +442,17 @@ public partial class DatabaseService
                 d.Parameters.AddWithValue("$n", f.Number);
                 d.Parameters.AddWithValue("$c", f.Code);
                 n += d.ExecuteNonQuery();
+                if (f.NewNumber.Length > 0)
+                {
+                    var ins = conn.CreateCommand();
+                    ins.Transaction = tx;
+                    ins.CommandText = @"INSERT OR IGNORE INTO text_hymnal_numbers (text_id, hymnal_id, number)
+                                        SELECT $t, id, $n FROM hymnals WHERE UPPER(code) = $c LIMIT 1";
+                    ins.Parameters.AddWithValue("$t", tid);
+                    ins.Parameters.AddWithValue("$n", f.NewNumber);
+                    ins.Parameters.AddWithValue("$c", f.Code);
+                    ins.ExecuteNonQuery();
+                }
             }
         tx.Commit();
         return n;

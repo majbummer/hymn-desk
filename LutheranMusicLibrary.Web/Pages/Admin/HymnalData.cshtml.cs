@@ -12,6 +12,7 @@ public class HymnalDataModel : PageModel
 
     public CrossrefPreview Crossref { get; set; } = new();
     public List<NumberFix> Fixes { get; set; } = new();
+    public List<NumberAdd> Adds { get; set; } = new();
     public List<CorrectionRow> Corrections { get; set; } = new();
     public string? Message { get; set; }
     public string? Error { get; set; }
@@ -24,7 +25,13 @@ public class HymnalDataModel : PageModel
 
     public IActionResult OnPostFixes()
     {
-        Run(() => Message = $"Removed {_db.RunNumberFixes()} wrong hymnal numbers.");
+        Run(() => Message = $"Removed or replaced {_db.RunNumberFixes()} wrong hymnal numbers.");
+        return Page();
+    }
+
+    public IActionResult OnPostAdds()
+    {
+        Run(() => Message = $"Added {_db.RunNumberAdds()} missing hymnal numbers.");
         return Page();
     }
 
@@ -54,6 +61,7 @@ public class HymnalDataModel : PageModel
     private void Load()
     {
         try { Fixes = _db.PreviewNumberFixes(); } catch (Exception ex) { Error ??= ex.Message; }
+        try { Adds = _db.PreviewNumberAdds(); } catch (Exception ex) { Error ??= ex.Message; }
         try { Crossref = _db.PreviewCrossref(CrossrefPath); } catch (Exception ex) { Error ??= ex.Message; }
         try { Corrections = _db.PreviewCorrections(CorrectionsPath); } catch (Exception ex) { Error ??= ex.Message; }
     }
