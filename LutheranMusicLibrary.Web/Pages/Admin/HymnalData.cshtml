@@ -11,7 +11,8 @@
     var fieldCount = Model.FieldFixes.Sum(f => f.TextIds.Count);
     var applicable = Model.Corrections.Where(c => c.NewYear > 0).ToList();
     var auditRemove = Model.Audit.Where(a => a.Action == "remove" && a.StillThere).ToList();
-    var auditReview = Model.Audit.Where(a => a.Action != "remove" && a.StillThere).ToList();
+    var auditReview = Model.Audit.Where(a => a.Action == "review" && a.StillThere).ToList();
+    var auditKeep = Model.Audit.Count(a => a.Action == "keep");
     var auditGone = Model.Audit.Count(a => !a.StillThere);
 }
 
@@ -76,8 +77,8 @@
 <h2>2. Numbers that belong to other hymns (full audit)</h2>
 <p class="muted">Every LSB, TLH, LW, LBW and WOV number in the database checked against the LCMS 2022 index
     (<code>import-data/hymnal_number_audit.csv</code>). Many numbers had been copied onto several hymns.
-    <strong>Remove</strong> rows carry a number the index gives to a different hymn, which your database already has with that number,
-    so the right hymn keeps it. <strong>Review</strong> rows are for you to look over: to include one, change its <code>action</code>
+    <strong>Remove</strong> rows carry a number the index gives to a different hymn. <strong>Keep</strong> rows were checked and the
+    number is right (for a hymn dated after its hymnal, the date or author in the database is what's wrong). <strong>Review</strong> rows are for you to look over: to include one, change its <code>action</code>
     to <code>remove</code> in the file and reload this page. After removing, run step 3 to fill in any right numbers that were missing.
     ELW, ELH, CW and the non-Lutheran hymnals are not covered.</p>
 @if (Model.Audit.Count == 0)
@@ -89,7 +90,7 @@ else
     <div class="note">
         To remove: <strong>@auditRemove.Count</strong>
         (@string.Join(", ", auditRemove.GroupBy(a => a.Code).OrderBy(g => g.Key).Select(g => g.Key.ToUpperInvariant() + " " + g.Count()))).
-        To review: <strong>@auditReview.Count</strong>. Already gone from the database: @auditGone.
+        To review: <strong>@auditReview.Count</strong>. Checked and kept: @auditKeep. Already gone from the database: @auditGone.
     </div>
     @if (auditRemove.Count > 0)
     {
