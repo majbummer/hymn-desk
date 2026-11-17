@@ -8,6 +8,7 @@
     var cxUnmatched = cx.Rows.Where(r => !Matched(r.Status)).ToList();
     var fixCount = Model.Fixes.Sum(f => f.TextIds.Count);
     var addCount = Model.Adds.Sum(a => a.TextIds.Count);
+    var fieldCount = Model.FieldFixes.Sum(f => f.TextIds.Count);
     var applicable = Model.Corrections.Where(c => c.NewYear > 0).ToList();
     var auditRemove = Model.Audit.Where(a => a.Action == "remove" && a.StillThere).ToList();
     var auditReview = Model.Audit.Where(a => a.Action != "remove" && a.StillThere).ToList();
@@ -36,6 +37,22 @@
 @if (fixCount > 0)
 {
     <form method="post" asp-page-handler="Fixes" class="form-card"><button type="submit" class="btn">Fix these @fixCount numbers</button></form>
+}
+
+<h3>Wrong author details</h3>
+<div class="scroll"><table class="grid">
+    <thead><tr><th>Hymn</th><th>Field</th><th>Now</th><th>Corrected</th><th>Why</th><th>Found on</th></tr></thead>
+    <tbody>
+    @foreach (var f in Model.FieldFixes)
+    {
+        <tr><td>@f.Title</td><td>@f.Field</td><td>@f.OldValue</td><td>@f.NewValue</td><td>@f.Reason</td>
+            <td>@(f.TextIds.Count == 0 ? "already done" : string.Join(", ", f.TextIds.Select(i => "#" + i)))</td></tr>
+    }
+    </tbody>
+</table></div>
+@if (fieldCount > 0)
+{
+    <form method="post" asp-page-handler="Fields" class="form-card"><button type="submit" class="btn">Correct these @fieldCount fields</button></form>
 }
 
 <h3>Missing numbers</h3>

@@ -45,6 +45,16 @@ public class AuditRow
     public bool StillThere { get; set; }
 }
 
+public class FieldFix
+{
+    public string Title { get; set; } = "";
+    public string Field { get; set; } = "";       // author, author_dates or year (fixed list in code, never user input)
+    public string OldValue { get; set; } = "";
+    public string NewValue { get; set; } = "";
+    public string Reason { get; set; } = "";
+    public List<int> TextIds { get; set; } = new();
+}
+
 public class NumberFix
 {
     public string Title { get; set; } = "";
@@ -311,7 +321,58 @@ public partial class DatabaseService
         ("Preach You the Word", "LW", "441", "LW 441 is \"We Sing the Almighty Power of God\"; the LCMS index gives LW 259 for this hymn."),
         ("O Lord of Heaven and Earth and Sea", "LW", "319", "LW 319 is \"O God, O Lord of Heaven and Earth\" (Franzmann); Wordsworth's hymn is not in LW."),
         ("Abide with Me", "WOV", "743", "WOV 743 is \"Stay with Us\" (Brokering); the index line was read with Abide with Me's LSB number."),
+        ("Holy Spirit Truth Divine", "TLH", "234", "TLH 234 is Andrew Reed's \"Holy Ghost, with Light Divine\"; Longfellow's hymn is not in TLH."),
+        ("Holy Spirit Truth Divine", "LW", "166", "LW 166 is Reed's hymn, not Longfellow's."),
+        ("Holy Spirit Truth Divine", "LSB", "496", "LSB 496 is Reed's hymn (\"Holy Spirit, Light Divine\"), not Longfellow's."),
+        ("Holy Ghost with Light Divine", "LBW", "257", "LBW 257 is Longfellow's \"Holy Spirit, Truth Divine\" (also ELW 398), not Reed's hymn."),
+        ("Holy Spirit Light Divine", "LBW", "257", "LBW 257 is Longfellow's \"Holy Spirit, Truth Divine\" (also ELW 398), not Reed's hymn."),
     };
+
+    // Text fields known to be wrong. Applied only where the field still holds the old value.
+    private static readonly (string Title, string Field, string OldValue, string NewValue, string Reason)[] FieldFixes =
+    {
+        ("We All Believe in One True God Maker", "author", "Tobias Clausnitzer", "Martin Luther", "This is Luther's Nicene Creed hymn (TLH 251, LSB 954); Clausnitzer wrote the Apostles' Creed hymn (TLH 252, LSB 953)."),
+        ("We All Believe in One True God Maker", "author_dates", "1619-1684", "1483-1546", "Luther's dates."),
+        ("We All Believe in One True God Maker", "year", "1668", "1524", "First printed in Johann Walter's Eyn geystlich Gesangk Buchleyn (Wittenberg, 1524)."),
+    };
+
+    public List<FieldFix> PreviewFieldFixes()
+    {
+        var list = new List<FieldFix>();
+        using var conn = GetConnection();
+        foreach (var f in FieldFixes)
+        {
+            var fix = new FieldFix { Title = f.Title, Field = f.Field, OldValue = f.OldValue, NewValue = f.NewValue, Reason = f.Reason };
+            var c = conn.CreateCommand();
+            c.CommandText = $"SELECT id, title, CAST({f.Field} AS TEXT) FROM texts";
+            using var r = c.ExecuteReader();
+            while (r.Read())
+                if (NormTitle(r.IsDBNull(1) ? "" : r.GetString(1)) == NormTitle(f.Title) && (r.IsDBNull(2) ? "" : r.GetString(2)) == f.OldValue)
+                    fix.TextIds.Add(r.GetInt32(0));
+            list.Add(fix);
+        }
+        return list;
+    }
+
+    public int RunFieldFixes()
+    {
+        var fixes = PreviewFieldFixes();
+        using var conn = GetConnection();
+        using var tx = conn.BeginTransaction();
+        int n = 0;
+        foreach (var f in fixes)
+            foreach (var tid in f.TextIds)
+            {
+                var u = conn.CreateCommand();
+                u.Transaction = tx;
+                u.CommandText = $"UPDATE texts SET {f.Field} = $v WHERE id = $t";
+                u.Parameters.AddWithValue("$v", f.Field == "year" && int.TryParse(f.NewValue, out var y) ? y : f.NewValue);
+                u.Parameters.AddWithValue("$t", tid);
+                n += u.ExecuteNonQuery();
+            }
+        tx.Commit();
+        return n;
+    }
 
     // Numbers that are wrong but have a known right number in the same hymnal (LCMS 2022 index). Each text keeps
     // one number per hymnal, so the wrong one is taken out and the right one put in its place.

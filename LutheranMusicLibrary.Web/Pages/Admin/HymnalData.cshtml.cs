@@ -13,6 +13,7 @@ public class HymnalDataModel : PageModel
     public CrossrefPreview Crossref { get; set; } = new();
     public List<NumberFix> Fixes { get; set; } = new();
     public List<NumberAdd> Adds { get; set; } = new();
+    public List<FieldFix> FieldFixes { get; set; } = new();
     public List<AuditRow> Audit { get; set; } = new();
     public string AuditFile => AuditPath;
     public List<CorrectionRow> Corrections { get; set; } = new();
@@ -29,6 +30,12 @@ public class HymnalDataModel : PageModel
     public IActionResult OnPostFixes()
     {
         Run(() => Message = $"Removed or replaced {_db.RunNumberFixes()} wrong hymnal numbers.");
+        return Page();
+    }
+
+    public IActionResult OnPostFields()
+    {
+        Run(() => Message = $"Corrected {_db.RunFieldFixes()} fields.");
         return Page();
     }
 
@@ -71,6 +78,7 @@ public class HymnalDataModel : PageModel
     {
         try { Fixes = _db.PreviewNumberFixes(); } catch (Exception ex) { Error ??= ex.Message; }
         try { Adds = _db.PreviewNumberAdds(); } catch (Exception ex) { Error ??= ex.Message; }
+        try { FieldFixes = _db.PreviewFieldFixes(); } catch (Exception ex) { Error ??= ex.Message; }
         try { Crossref = _db.PreviewCrossref(CrossrefPath); } catch (Exception ex) { Error ??= ex.Message; }
         try { Corrections = _db.PreviewCorrections(CorrectionsPath); } catch (Exception ex) { Error ??= ex.Message; }
         try { Audit = _db.PreviewAudit(AuditPath); } catch (Exception ex) { Error ??= ex.Message; }
