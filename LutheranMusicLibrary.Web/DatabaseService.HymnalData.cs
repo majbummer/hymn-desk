@@ -85,6 +85,29 @@ public class PersonFix
         : Action == "update" && Exists && CurBirth == OldBirth && CurDeath == OldDeath && (CurBirth != Birth || CurDeath != Death);
 }
 
+public class PersonMerge
+{
+    public int MergeId { get; set; }
+    public string MergeName { get; set; } = "";
+    public int KeepId { get; set; }
+    public string KeepName { get; set; } = "";
+    public string Reason { get; set; } = "";
+    public string? CurMergeName { get; set; }   // null when the variant record is already gone
+    public string? CurKeepName { get; set; }
+    public int Credits { get; set; }            // hymns crediting the variant spelling (author or translator)
+    public int Roles { get; set; }
+    public bool HasProfile { get; set; }
+    public bool Applies => CurMergeName == MergeName && CurKeepName == KeepName && MergeId != KeepId;
+}
+
+public class RoleResync
+{
+    public List<(string Person, int Count)> Removals { get; set; } = new();   // author roles on hymns the person didn't write
+    public List<(string Person, int Count)> Additions { get; set; } = new();  // hymns credited to a person with no author role yet
+    public int RemoveCount => Removals.Sum(r => r.Count);
+    public int AddCount => Additions.Sum(r => r.Count);
+}
+
 public class NumberFix
 {
     public string Title { get; set; } = "";
@@ -720,6 +743,139 @@ public partial class DatabaseService
         }
         tx.Commit();
         return n;
+    }
+
+    // ── People: merge duplicate spellings (import-data/people_merges.csv) ─────
+    public List<PersonMerge> PreviewPeopleMerges(string path)
+    {
+        var list = new List<PersonMerge>();
+        if (!File.Exists(path)) return list;
+        using var conn = GetConnection();
+        EnsurePersonProfileTable(conn);
+        string? NameOf(int id)
+        {
+            var c = conn.CreateCommand();
+            c.CommandText = "SELECT name FROM people WHERE id = $id";
+            c.Parameters.AddWithValue("$id", id);
+            return c.ExecuteScalar() as string;
+        }
+        int Count(string sql, object v)
+        {
+            var c = conn.CreateCommand();
+            c.CommandText = sql;
+            c.Parameters.AddWithValue("$v", v);
+            return Convert.ToInt32(c.ExecuteScalar());
+        }
+        foreach (var row in ReadCsv(path))
+        {
+            var m = new PersonMerge
+            {
+                MergeId = NInt(Csv(row, "merge_id")) ?? 0, MergeName = Csv(row, "merge_name"),
+                KeepId = NInt(Csv(row, "keep_id")) ?? 0, KeepName = Csv(row, "keep_name"), Reason = Csv(row, "reason"),
+            };
+            if (m.MergeId == 0 || m.KeepId == 0) continue;
+            m.CurMergeName = NameOf(m.MergeId);
+            m.CurKeepName = NameOf(m.KeepId);
+            m.Credits = Count("SELECT COUNT(*) FROM texts WHERE author = $v OR translator = $v", m.MergeName);
+            m.Roles = Count("SELECT COUNT(*) FROM person_roles WHERE person_id = $v", m.MergeId);
+            m.HasProfile = Count("SELECT COUNT(*) FROM person_profiles WHERE person_id = $v", m.MergeId) > 0;
+            list.Add(m);
+        }
+        return list;
+    }
+
+    // For each merge: hymn credits move to the kept spelling, roles and profile move to the kept record,
+    // the kept record's empty fields are filled from the variant, and the variant record is deleted.
+    public int RunPeopleMerges(string path)
+    {
+        var merges = PreviewPeopleMerges(path).Where(m => m.Applies).ToList();
+        using var conn = GetConnection();
+        EnsurePersonProfileTable(conn);
+        var cols = new List<string>();
+        var pc = conn.CreateCommand();
+        pc.CommandText = "PRAGMA table_info(people)";
+        using (var r = pc.ExecuteReader()) while (r.Read()) cols.Add(r.GetString(1));
+        var fill = cols.Where(c => c is not ("id" or "name" or "sort_name")).ToList();
+
+        using var tx = conn.BeginTransaction();
+        void Exec(string sql, params (string, object)[] ps)
+        {
+            var c = conn.CreateCommand();
+            c.Transaction = tx;
+            c.CommandText = sql;
+            foreach (var (k, v) in ps) c.Parameters.AddWithValue(k, v);
+            c.ExecuteNonQuery();
+        }
+        int n = 0;
+        foreach (var m in merges)
+        {
+            var from = ("$from", (object)m.MergeName); var to = ("$to", (object)m.KeepName);
+            var mid = ("$m", (object)m.MergeId); var kid = ("$k", (object)m.KeepId);
+            Exec("UPDATE texts SET author = $to WHERE author = $from", from, to);
+            Exec("UPDATE texts SET translator = $to WHERE translator = $from", from, to);
+            foreach (var col in fill)
+                Exec($@"UPDATE people SET ""{col}"" = (SELECT ""{col}"" FROM people WHERE id = $m)
+                        WHERE id = $k AND (""{col}"" IS NULL OR ""{col}"" = '')", mid, kid);
+            Exec("UPDATE person_roles SET person_id = $k WHERE person_id = $m", mid, kid);
+            // The kept record's own profile wins; otherwise the variant's profile moves over.
+            Exec("DELETE FROM person_profiles WHERE person_id = $m AND EXISTS (SELECT 1 FROM person_profiles WHERE person_id = $k)", mid, kid);
+            Exec("UPDATE person_profiles SET person_id = $k, name = $to WHERE person_id = $m", mid, kid, to);
+            Exec("DELETE FROM people WHERE id = $m", mid);
+            n++;
+        }
+        Exec(@"DELETE FROM person_roles WHERE rowid NOT IN
+               (SELECT MIN(rowid) FROM person_roles GROUP BY person_id, role, entity_type, entity_id)");
+        tx.Commit();
+        return n;
+    }
+
+    // ── People: resync author roles with the hymns' author credits ──────────
+    private const string AuthorFits = @"(t.author = p.name OR t.author LIKE p.name || ' (%'
+        OR t.author LIKE p.name || ',%' OR t.author LIKE p.name || ';%')";
+    // "Anonymous", "Unknown" and the like are not people; no new author roles for them.
+    private const string RealPerson = @"LOWER(p.name) NOT LIKE '%anonymous%' AND LOWER(p.name) NOT LIKE '%unknown%'";
+
+    public RoleResync PreviewRoleResync()
+    {
+        var res = new RoleResync();
+        using var conn = GetConnection();
+        var c = conn.CreateCommand();
+        c.CommandText = $@"SELECT p.name, COUNT(*) FROM person_roles pr
+            JOIN people p ON p.id = pr.person_id
+            LEFT JOIN texts t ON t.id = pr.entity_id
+            WHERE pr.role = 'author' AND pr.entity_type = 'text' AND NOT (t.id IS NOT NULL AND {AuthorFits})
+            GROUP BY p.name ORDER BY COUNT(*) DESC, p.name";
+        using (var r = c.ExecuteReader()) while (r.Read()) res.Removals.Add((r.GetString(0), r.GetInt32(1)));
+        var a = conn.CreateCommand();
+        a.CommandText = $@"SELECT p.name, COUNT(*) FROM texts t JOIN people p ON {AuthorFits}
+            WHERE {RealPerson} AND NOT EXISTS (SELECT 1 FROM person_roles pr WHERE pr.person_id = p.id AND pr.role = 'author'
+                              AND pr.entity_type = 'text' AND pr.entity_id = t.id)
+            GROUP BY p.name ORDER BY COUNT(*) DESC, p.name";
+        using (var r = a.ExecuteReader()) while (r.Read()) res.Additions.Add((r.GetString(0), r.GetInt32(1)));
+        return res;
+    }
+
+    public (int Removed, int Added) RunRoleResync()
+    {
+        using var conn = GetConnection();
+        using var tx = conn.BeginTransaction();
+        var d = conn.CreateCommand();
+        d.Transaction = tx;
+        d.CommandText = $@"DELETE FROM person_roles WHERE rowid IN (
+            SELECT pr.rowid FROM person_roles pr
+            JOIN people p ON p.id = pr.person_id
+            LEFT JOIN texts t ON t.id = pr.entity_id
+            WHERE pr.role = 'author' AND pr.entity_type = 'text' AND NOT (t.id IS NOT NULL AND {AuthorFits}))";
+        int removed = d.ExecuteNonQuery();
+        var i = conn.CreateCommand();
+        i.Transaction = tx;
+        i.CommandText = $@"INSERT INTO person_roles (person_id, role, entity_type, entity_id)
+            SELECT DISTINCT p.id, 'author', 'text', t.id FROM texts t JOIN people p ON {AuthorFits}
+            WHERE {RealPerson} AND NOT EXISTS (SELECT 1 FROM person_roles pr WHERE pr.person_id = p.id AND pr.role = 'author'
+                              AND pr.entity_type = 'text' AND pr.entity_id = t.id)";
+        int added = i.ExecuteNonQuery();
+        tx.Commit();
+        return (removed, added);
     }
 
     // ── TLH index corrections ────────────────────────────────────────────────

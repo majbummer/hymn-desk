@@ -17,6 +17,8 @@ public class HymnalDataModel : PageModel
     public List<AuditRow> Audit { get; set; } = new();
     public List<FileFieldFix> AuthorFixes { get; set; } = new();
     public List<PersonFix> PeopleFixes { get; set; } = new();
+    public List<PersonMerge> Merges { get; set; } = new();
+    public RoleResync Roles { get; set; } = new();
     public string AuditFile => AuditPath;
     public List<CorrectionRow> Corrections { get; set; } = new();
     public string? Message { get; set; }
@@ -28,6 +30,7 @@ public class HymnalDataModel : PageModel
     private string AuditPath => Data("hymnal_number_audit.csv");
     private string AuthorFixPath => Data("text_field_fixes.csv");
     private string PeopleFixPath => Data("people_fixes.csv");
+    private string MergePath => Data("people_merges.csv");
 
     public void OnGet() => Load();
 
@@ -77,6 +80,22 @@ public class HymnalDataModel : PageModel
         return Page();
     }
 
+    public IActionResult OnPostMerges()
+    {
+        Run(() => Message = $"Merged {_db.RunPeopleMerges(MergePath)} duplicate people into their usual spelling. Now resync the author roles below.");
+        return Page();
+    }
+
+    public IActionResult OnPostRoles()
+    {
+        Run(() =>
+        {
+            var (removed, added) = _db.RunRoleResync();
+            Message = $"Removed {removed} author roles on hymns the person didn't write and added {added} missing ones.";
+        });
+        return Page();
+    }
+
     public IActionResult OnPostYears()
     {
         Run(() => Message = $"Updated the year on {_db.ApplyCorrectionYears(CorrectionsPath)} hymn(s).");
@@ -100,5 +119,7 @@ public class HymnalDataModel : PageModel
         try { Audit = _db.PreviewAudit(AuditPath); } catch (Exception ex) { Error ??= ex.Message; }
         try { AuthorFixes = _db.PreviewFileFieldFixes(AuthorFixPath); } catch (Exception ex) { Error ??= ex.Message; }
         try { PeopleFixes = _db.PreviewPeopleFixes(PeopleFixPath); } catch (Exception ex) { Error ??= ex.Message; }
+        try { Merges = _db.PreviewPeopleMerges(MergePath); } catch (Exception ex) { Error ??= ex.Message; }
+        try { Roles = _db.PreviewRoleResync(); } catch (Exception ex) { Error ??= ex.Message; }
     }
 }

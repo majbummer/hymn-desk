@@ -18,6 +18,8 @@
     var afReview = Model.AuthorFixes.Where(f => f.Action == "review").ToList();
     var afDone = Model.AuthorFixes.Count(f => f.Action == "apply" && f.CurrentValue == f.NewValue);
     var pfApply = Model.PeopleFixes.Where(f => f.Applies).ToList();
+    var mgApply = Model.Merges.Where(m => m.Applies).ToList();
+    var mgDone = Model.Merges.Count(m => m.CurMergeName == null);
     var afChanged = Model.AuthorFixes.Count(f => f.Action == "apply" && f.CurrentValue != f.OldValue && f.CurrentValue != f.NewValue);
 }
 
@@ -230,6 +232,61 @@ else
                 <tr><td>@f.Action</td><td>@f.Name</td><td>@(f.Exists ? $"{f.CurBirth}–{f.CurDeath}" : "(no record)")</td><td>@f.Birth–@f.Death</td><td>@f.Source</td></tr>
             }
             </tbody>
+        </table></div>
+    </details>
+}
+
+<h3>People: merge duplicate spellings</h3>
+<p class="muted">From <code>import-data/people_merges.csv</code>. Many people are in the table more than once under different spellings
+    (Zinzendorf eight times, Prudentius six). Each merge moves the hymn credits, roles and profile to the kept record, fills in any
+    empty fields on it from the duplicate, and then deletes the duplicate. Do this <strong>after</strong> the two steps above.</p>
+@if (Model.Merges.Count == 0)
+{
+    <div class="note">No file found at <code>import-data/people_merges.csv</code>.</div>
+}
+else
+{
+    <div class="note">To merge: <strong>@mgApply.Count</strong> duplicates into @mgApply.Select(m => m.KeepId).Distinct().Count() people,
+        moving @mgApply.Sum(m => m.Credits) hymn credits. Already merged: @mgDone.
+        Skipped because a name changed by hand: @(Model.Merges.Count - mgApply.Count - mgDone).</div>
+    @if (mgApply.Count > 0)
+    {
+        <form method="post" asp-page-handler="Merges" class="form-card"><button type="submit" class="btn">Merge these @mgApply.Count duplicates</button></form>
+    }
+    <details>
+        <summary>Show the @mgApply.Count merges</summary>
+        <div class="scroll"><table class="grid">
+            <thead><tr><th>Duplicate</th><th>Merged into</th><th>Hymn credits</th><th>Roles</th><th>Profile</th></tr></thead>
+            <tbody>
+            @foreach (var m in mgApply.OrderBy(m => m.KeepName))
+            {
+                <tr><td>@m.MergeName <span class="muted">#@m.MergeId</span></td><td>@m.KeepName <span class="muted">#@m.KeepId</span></td>
+                    <td>@m.Credits</td><td>@m.Roles</td><td>@(m.HasProfile ? "yes" : "")</td></tr>
+            }
+            </tbody>
+        </table></div>
+    </details>
+}
+
+<h3>People: resync author roles</h3>
+<p class="muted">The people list and its author filter use the role records. Once the author corrections above are in, those records
+    still point at the old authors (Martin Behm is credited with more than a hundred hymns he didn't write). This removes each author
+    role whose hymn now credits someone else and adds one for every hymn credited to a person who has none.
+    Run it <strong>last</strong>, after the corrections and the merges; the counts below change as those steps run.</p>
+<div class="note">To remove: <strong>@Model.Roles.RemoveCount</strong> roles from @Model.Roles.Removals.Count people.
+    To add: <strong>@Model.Roles.AddCount</strong> roles for @Model.Roles.Additions.Count people.</div>
+@if (Model.Roles.RemoveCount + Model.Roles.AddCount > 0)
+{
+    <form method="post" asp-page-handler="Roles" class="form-card"><button type="submit" class="btn">Resync author roles</button></form>
+    <details>
+        <summary>Show who changes</summary>
+        <div class="scroll"><table class="grid">
+            <thead><tr><th>Person</th><th>Roles removed</th></tr></thead>
+            <tbody>@foreach (var r in Model.Roles.Removals.Take(100)) { <tr><td>@r.Person</td><td>@r.Count</td></tr> }</tbody>
+        </table>
+        <table class="grid">
+            <thead><tr><th>Person</th><th>Roles added</th></tr></thead>
+            <tbody>@foreach (var r in Model.Roles.Additions.Take(100)) { <tr><td>@r.Person</td><td>@r.Count</td></tr> }</tbody>
         </table></div>
     </details>
 }
