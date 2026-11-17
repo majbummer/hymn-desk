@@ -233,6 +233,8 @@ public partial class DatabaseService
             while (bcr.Read()) d.BachCantatas.Add($"{bcr.GetString(0)}: {(bcr.IsDBNull(1) ? "" : bcr.GetString(1))}{(bcr.IsDBNull(2) || bcr.GetInt32(2) == 0 ? "" : " (" + bcr.GetInt32(2) + ")")}");
         }
 
+        d.Related = GetRelated(conn, d);
+
         return d;
     }
 
@@ -1521,6 +1523,7 @@ public class HymnDetail
     public string AuthorSlug => DatabaseService.Slugify(Author);
     public List<CreditPart> AuthorParts { get; set; } = new();
     public List<CreditPart> TranslatorParts { get; set; } = new();
+    public RelatedHymns Related { get; set; } = new();
     public List<HymnalRef> HymnalNumbers { get; set; } = new();
     public List<TuneRef> Tunes { get; set; } = new();
     public List<string> ScriptureRefs { get; set; } = new();
