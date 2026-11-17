@@ -9,11 +9,14 @@
     var fixCount = Model.Fixes.Sum(f => f.TextIds.Count);
     var addCount = Model.Adds.Sum(a => a.TextIds.Count);
     var applicable = Model.Corrections.Where(c => c.NewYear > 0).ToList();
+    var auditRemove = Model.Audit.Where(a => a.Action == "remove" && a.StillThere).ToList();
+    var auditReview = Model.Audit.Where(a => a.Action != "remove" && a.StillThere).ToList();
+    var auditGone = Model.Audit.Count(a => !a.StillThere);
 }
 
 <p class="crumbs"><a href="/admin">All tables</a> › hymnal numbers, Scripture and corrections</p>
 <h1>Hymnal numbers, Scripture and corrections</h1>
-<p class="muted">Three steps, best done in this order. Each one saves a safety copy of the database first. Nothing here removes data except step 1, which removes only the numbers listed there.</p>
+<p class="muted">Four steps, best done in this order. Each one saves a safety copy of the database first. Nothing here removes data except steps 1 and 2, which remove only the numbers listed there.</p>
 
 @if (Model.Error != null) { <div class="err">@Model.Error</div> }
 @if (Model.Message != null) { <div class="ok">@Model.Message They go live when you upload the database and redeploy.</div> }
@@ -53,7 +56,55 @@
     <form method="post" asp-page-handler="Adds" class="form-card"><button type="submit" class="btn">Add these @addCount numbers</button></form>
 }
 
-<h2>2. Cross-reference from the LCMS hymn index (2022)</h2>
+<h2>2. Numbers that belong to other hymns (full audit)</h2>
+<p class="muted">Every LSB, TLH, LW, LBW and WOV number in the database checked against the LCMS 2022 index
+    (<code>import-data/hymnal_number_audit.csv</code>). Many numbers had been copied onto several hymns.
+    <strong>Remove</strong> rows carry a number the index gives to a different hymn, which your database already has with that number,
+    so the right hymn keeps it. <strong>Review</strong> rows are for you to look over: to include one, change its <code>action</code>
+    to <code>remove</code> in the file and reload this page. After removing, run step 3 to fill in any right numbers that were missing.
+    ELW, ELH, CW and the non-Lutheran hymnals are not covered.</p>
+@if (Model.Audit.Count == 0)
+{
+    <div class="note">No audit file found at <code>@Model.AuditFile</code>.</div>
+}
+else
+{
+    <div class="note">
+        To remove: <strong>@auditRemove.Count</strong>
+        (@string.Join(", ", auditRemove.GroupBy(a => a.Code).OrderBy(g => g.Key).Select(g => g.Key.ToUpperInvariant() + " " + g.Count()))).
+        To review: <strong>@auditReview.Count</strong>. Already gone from the database: @auditGone.
+    </div>
+    @if (auditRemove.Count > 0)
+    {
+        <form method="post" asp-page-handler="Audit" class="form-card"><button type="submit" class="btn">Remove these @auditRemove.Count numbers</button></form>
+    }
+    <details>
+        <summary>Show the @auditRemove.Count numbers to remove</summary>
+        <div class="scroll"><table class="grid">
+            <thead><tr><th>Number</th><th>On hymn</th><th>Stays on</th><th>LCMS index title</th></tr></thead>
+            <tbody>
+            @foreach (var a in auditRemove)
+            {
+                <tr><td>@a.Code.ToUpperInvariant() @a.Number</td><td><a href="/admin/texts/edit/@a.TextId">#@a.TextId</a> @a.Title</td><td>@a.KeptOn</td><td>@a.IndexTitles</td></tr>
+            }
+            </tbody>
+        </table></div>
+    </details>
+    <details>
+        <summary>Show the @auditReview.Count numbers to review</summary>
+        <div class="scroll"><table class="grid">
+            <thead><tr><th>Number</th><th>On hymn</th><th>LCMS index title</th><th>Why</th></tr></thead>
+            <tbody>
+            @foreach (var a in auditReview)
+            {
+                <tr><td>@a.Code.ToUpperInvariant() @a.Number</td><td><a href="/admin/texts/edit/@a.TextId">#@a.TextId</a> @a.Title</td><td>@a.IndexTitles</td><td>@a.Reason</td></tr>
+            }
+            </tbody>
+        </table></div>
+    </details>
+}
+
+<h2>3. Cross-reference from the LCMS hymn index (2022)</h2>
 @if (!cx.FileFound)
 {
     <div class="err">Couldn't find <code>@cx.FilePath</code>.</div>
@@ -83,7 +134,7 @@ else
     </details>
 }
 
-<h2>3. TLH index corrections</h2>
+<h2>4. TLH index corrections</h2>
 <p class="muted">Errors found in the TLH index while researching background notes (<code>import-data/tlh_index_corrections.csv</code>).
     Confirmed hymn dates whose old value matches your database can be applied below; everything else is for you to look over and edit by hand
     (author dates live on the person's record).</p>

@@ -32,6 +32,19 @@ public class CrossrefPreview
     public int ScriptureToAdd => Rows.Count(r => r.AddScripture.Length > 0);
 }
 
+public class AuditRow
+{
+    public string Code { get; set; } = "";
+    public string Number { get; set; } = "";
+    public int TextId { get; set; }
+    public string Title { get; set; } = "";
+    public string Action { get; set; } = "";       // remove | review
+    public string KeptOn { get; set; } = "";
+    public string IndexTitles { get; set; } = "";
+    public string Reason { get; set; } = "";
+    public bool StillThere { get; set; }
+}
+
 public class NumberFix
 {
     public string Title { get; set; } = "";
@@ -454,6 +467,58 @@ public partial class DatabaseService
                     ins.ExecuteNonQuery();
                 }
             }
+        tx.Commit();
+        return n;
+    }
+
+    // ── Hymnal-number audit (import-data/hymnal_number_audit.csv) ────────────
+    // Every LSB, TLH, LW, LBW and WOV number in the database was checked against the LCMS 2022 index. Rows marked
+    // "remove" carry a number the index gives to a different hymn that the database already has with that number.
+    // Rows marked "review" are for a person to look at; change their action to "remove" in the file to include them.
+    public List<AuditRow> PreviewAudit(string path)
+    {
+        var list = new List<AuditRow>();
+        if (!File.Exists(path)) return list;
+        using var conn = GetConnection();
+        foreach (var row in ReadCsv(path))
+        {
+            var a = new AuditRow
+            {
+                Code = Csv(row, "hymnal_code"), Number = Csv(row, "number"), Title = Csv(row, "title"),
+                Action = Csv(row, "action").Trim().ToLowerInvariant(), KeptOn = Csv(row, "kept_on"),
+                IndexTitles = Csv(row, "index_titles"), Reason = Csv(row, "reason"),
+                TextId = int.TryParse(Csv(row, "text_id"), out var t) ? t : 0,
+            };
+            if (a.TextId == 0 || a.Code.Length == 0) continue;
+            var c = conn.CreateCommand();
+            c.CommandText = @"SELECT COUNT(*) FROM text_hymnal_numbers thn JOIN hymnals h ON h.id = thn.hymnal_id
+                              WHERE thn.text_id = $t AND h.code = $c AND CAST(thn.number AS TEXT) = $n";
+            c.Parameters.AddWithValue("$t", a.TextId);
+            c.Parameters.AddWithValue("$c", a.Code);
+            c.Parameters.AddWithValue("$n", a.Number);
+            a.StillThere = Convert.ToInt64(c.ExecuteScalar()) > 0;
+            list.Add(a);
+        }
+        return list;
+    }
+
+    public int RunAuditRemovals(string path)
+    {
+        var rows = PreviewAudit(path).Where(a => a.Action == "remove" && a.StillThere).ToList();
+        using var conn = GetConnection();
+        using var tx = conn.BeginTransaction();
+        int n = 0;
+        foreach (var a in rows)
+        {
+            var d = conn.CreateCommand();
+            d.Transaction = tx;
+            d.CommandText = @"DELETE FROM text_hymnal_numbers WHERE text_id = $t AND CAST(number AS TEXT) = $n
+                              AND hymnal_id IN (SELECT id FROM hymnals WHERE code = $c)";
+            d.Parameters.AddWithValue("$t", a.TextId);
+            d.Parameters.AddWithValue("$n", a.Number);
+            d.Parameters.AddWithValue("$c", a.Code);
+            n += d.ExecuteNonQuery();
+        }
         tx.Commit();
         return n;
     }

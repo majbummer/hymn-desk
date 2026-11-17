@@ -13,6 +13,8 @@ public class HymnalDataModel : PageModel
     public CrossrefPreview Crossref { get; set; } = new();
     public List<NumberFix> Fixes { get; set; } = new();
     public List<NumberAdd> Adds { get; set; } = new();
+    public List<AuditRow> Audit { get; set; } = new();
+    public string AuditFile => AuditPath;
     public List<CorrectionRow> Corrections { get; set; } = new();
     public string? Message { get; set; }
     public string? Error { get; set; }
@@ -20,6 +22,7 @@ public class HymnalDataModel : PageModel
     private string Data(string file) => Path.GetFullPath(Path.Combine(_env.ContentRootPath, "..", "import-data", file));
     private string CrossrefPath => Data("hymn_crossref_lcms_index_2022.csv");
     private string CorrectionsPath => Data("tlh_index_corrections.csv");
+    private string AuditPath => Data("hymnal_number_audit.csv");
 
     public void OnGet() => Load();
 
@@ -45,6 +48,12 @@ public class HymnalDataModel : PageModel
         return Page();
     }
 
+    public IActionResult OnPostAudit()
+    {
+        Run(() => Message = $"Removed {_db.RunAuditRemovals(AuditPath)} hymnal numbers that belong to other hymns. Now run step 3 to fill in the right numbers.");
+        return Page();
+    }
+
     public IActionResult OnPostYears()
     {
         Run(() => Message = $"Updated the year on {_db.ApplyCorrectionYears(CorrectionsPath)} hymn(s).");
@@ -64,5 +73,6 @@ public class HymnalDataModel : PageModel
         try { Adds = _db.PreviewNumberAdds(); } catch (Exception ex) { Error ??= ex.Message; }
         try { Crossref = _db.PreviewCrossref(CrossrefPath); } catch (Exception ex) { Error ??= ex.Message; }
         try { Corrections = _db.PreviewCorrections(CorrectionsPath); } catch (Exception ex) { Error ??= ex.Message; }
+        try { Audit = _db.PreviewAudit(AuditPath); } catch (Exception ex) { Error ??= ex.Message; }
     }
 }
