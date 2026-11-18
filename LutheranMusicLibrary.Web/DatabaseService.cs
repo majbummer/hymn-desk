@@ -123,7 +123,7 @@ public partial class DatabaseService
                 Year = SafeInt(r, "year"), Meter = Safe(r, "meter"),
                 FirstLine = Safe(r, "first_line"), Language = Safe(r, "language"),
                 HymnalRefs = Safe(r, "hymnal_refs"),
-                Slug = Slugify(Safe(r, "title")),
+                Slug = HymnSlug(r.GetInt32(0), Safe(r, "title")),
             });
         return result;
     }
@@ -132,24 +132,27 @@ public partial class DatabaseService
     {
         using var conn = GetConnection();
         var cmd = conn.CreateCommand();
-        cmd.CommandText = "SELECT title FROM texts ORDER BY RANDOM() LIMIT 1";
-        var title = cmd.ExecuteScalar() as string;
-        return title == null ? null : Slugify(title);
+        cmd.CommandText = "SELECT id, title FROM texts ORDER BY RANDOM() LIMIT 1";
+        using var r = cmd.ExecuteReader();
+        return r.Read() ? HymnSlug(r.GetInt32(0), r.GetString(1)) : null;
     }
 
     public HymnDetail? GetHymnBySlug(string slug)
     {
-        // Find by matching slugified title
-        using var conn = GetConnection();
-        var cmd = conn.CreateCommand();
-        cmd.CommandText = "SELECT id, title FROM texts ORDER BY title";
-        using var r = cmd.ExecuteReader();
-        int id = 0;
-        while (r.Read())
+        // Find by matching slugified title; a title two hymns share goes to the main one,
+        // and the others are reached by the title with their id on the end (see DatabaseService.Slugs.cs).
+        var id = HymnIdForSlug(slug);
+        if (id == 0)
         {
-            if (Slugify(r.GetString(1)) == slug) { id = r.GetInt32(0); break; }
+            using var conn = GetConnection();
+            var cmd = conn.CreateCommand();
+            cmd.CommandText = "SELECT id, title FROM texts ORDER BY title";
+            using var r = cmd.ExecuteReader();
+            while (r.Read())
+            {
+                if (Slugify(r.GetString(1)) == slug) { id = r.GetInt32(0); break; }
+            }
         }
-        r.Close();
         if (id == 0) return null;
         return GetHymnById(id);
     }
@@ -173,10 +176,11 @@ public partial class DatabaseService
             TheologicalAnalysis = Safe(r, "theological_analysis"),
             LawGospel = Safe(r, "law_gospel"), BulletinNote = Safe(r, "bulletin_note"),
             PreachingHook = Safe(r, "preaching_hook"), CcliNumber = Safe(r, "ccli_number"),
-            Slug = Slugify(Safe(r, "title")),
+            Slug = HymnSlug(id, Safe(r, "title")),
         };
         r.Close();
         d.OtherVersions = OtherVersions(conn, id);
+        d.SameTitle = SameTitleHymns(id, d.Title);
         d.AuthorParts = CreditParts(conn, d.Author);
         d.TranslatorParts = CreditParts(conn, d.Translator);
 
@@ -315,7 +319,7 @@ public partial class DatabaseService
         tn.Parameters.AddWithValue("$id", id);
         using var tnr = tn.ExecuteReader();
         while (tnr.Read())
-            d.LinkedTexts.Add(new HymnSummary { Id = tnr.GetInt32(0), Title = tnr.GetString(1), Author = tnr.IsDBNull(2) ? "" : tnr.GetString(2), Year = tnr.IsDBNull(3) ? 0 : tnr.GetInt32(3), Slug = Slugify(tnr.GetString(1)) });
+            d.LinkedTexts.Add(new HymnSummary { Id = tnr.GetInt32(0), Title = tnr.GetString(1), Author = tnr.IsDBNull(2) ? "" : tnr.GetString(2), Year = tnr.IsDBNull(3) ? 0 : tnr.GetInt32(3), Slug = HymnSlug(tnr.GetInt32(0), tnr.GetString(1)) });
 
         // Bach cantatas — match by chorale tune name, since bach_cantatas.tune_id is populated for only 8 of 58 rows
         var bc = conn.CreateCommand();
@@ -480,7 +484,7 @@ public partial class DatabaseService
         ta.Parameters.AddWithValue("$n", d.Name);
         using var tar = ta.ExecuteReader();
         while (tar.Read())
-            d.TextsAuthored.Add(new HymnSummary { Id = tar.GetInt32(0), Title = tar.GetString(1), Year = tar.IsDBNull(2) ? 0 : tar.GetInt32(2), Meter = tar.IsDBNull(3) ? "" : tar.GetString(3), Slug = Slugify(tar.GetString(1)) });
+            d.TextsAuthored.Add(new HymnSummary { Id = tar.GetInt32(0), Title = tar.GetString(1), Year = tar.IsDBNull(2) ? 0 : tar.GetInt32(2), Meter = tar.IsDBNull(3) ? "" : tar.GetString(3), Slug = HymnSlug(tar.GetInt32(0), tar.GetString(1)) });
 
         // Roles (author/composer, from person_roles)
         var rc = conn.CreateCommand();
@@ -513,7 +517,7 @@ public partial class DatabaseService
         tr.Parameters.AddWithValue("$n", d.Name);
         using var trr = tr.ExecuteReader();
         while (trr.Read())
-            d.Translations.Add(new HymnSummary { Id = trr.GetInt32(0), Title = trr.GetString(1), Year = trr.IsDBNull(2) ? 0 : trr.GetInt32(2), Meter = trr.IsDBNull(3) ? "" : trr.GetString(3), Slug = Slugify(trr.GetString(1)) });
+            d.Translations.Add(new HymnSummary { Id = trr.GetInt32(0), Title = trr.GetString(1), Year = trr.IsDBNull(2) ? 0 : trr.GetInt32(2), Meter = trr.IsDBNull(3) ? "" : trr.GetString(3), Slug = HymnSlug(trr.GetInt32(0), trr.GetString(1)) });
 
         return d;
     }
@@ -568,7 +572,7 @@ public partial class DatabaseService
             {
                 Id = pick.Id, Title = pick.Title, Author = pick.Author,
                 Year = pick.Year, Meter = pick.Meter, FirstLine = pick.FirstLine,
-                Slug = Slugify(pick.Title),
+                Slug = HymnSlug(pick.Id, pick.Title),
             };
         }
         return null;
@@ -624,7 +628,7 @@ public partial class DatabaseService
             {
                 Id = r.GetInt32(0), Title = Safe(r, "title"), Author = Safe(r, "author"),
                 Year = SafeInt(r, "year"), Meter = Safe(r, "meter"), FirstLine = Safe(r, "first_line"),
-                Slug = Slugify(Safe(r, "title")),
+                Slug = HymnSlug(r.GetInt32(0), Safe(r, "title")),
             });
         return results;
     }
@@ -827,7 +831,7 @@ public partial class DatabaseService
             {
                 Id = hr.GetInt32(0), Title = Safe(hr, "title"), Author = Safe(hr, "author"),
                 Year = SafeInt(hr, "year"), Meter = Safe(hr, "meter"), FirstLine = Safe(hr, "first_line"),
-                Slug = Slugify(Safe(hr, "title")),
+                Slug = HymnSlug(hr.GetInt32(0), Safe(hr, "title")),
             });
 
         return d;
@@ -918,7 +922,7 @@ public partial class DatabaseService
             {
                 Id = hr.GetInt32(0), Title = Safe(hr, "title"), Author = Safe(hr, "author"),
                 Year = SafeInt(hr, "year"), Meter = Safe(hr, "meter"), FirstLine = Safe(hr, "first_line"),
-                Slug = Slugify(Safe(hr, "title")),
+                Slug = HymnSlug(hr.GetInt32(0), Safe(hr, "title")),
             });
         return d;
     }
@@ -981,7 +985,7 @@ public partial class DatabaseService
             {
                 Id = r.GetInt32(0), Title = Safe(r, "title"), Author = Safe(r, "author"),
                 Year = SafeInt(r, "year"), Meter = Safe(r, "meter"), FirstLine = Safe(r, "first_line"),
-                Slug = Slugify(Safe(r, "title")),
+                Slug = HymnSlug(r.GetInt32(0), Safe(r, "title")),
             });
         }
         return results;
@@ -1049,7 +1053,7 @@ public partial class DatabaseService
             {
                 Id = hr.GetInt32(4), Title = Safe(hr, "title"), Author = Safe(hr, "author"),
                 Year = SafeInt(hr, "year"), Meter = Safe(hr, "meter"), FirstLine = Safe(hr, "first_line"),
-                Slug = Slugify(Safe(hr, "title")),
+                Slug = HymnSlug(hr.GetInt32(4), Safe(hr, "title")),
                 Source = source, Slot = slot, MatchType = matchType, MatchedRef = Safe(hr, "matched_ref"),
             };
             if (source == "auto")
@@ -1090,7 +1094,7 @@ public partial class DatabaseService
                 Season = Safe(r, "season"), SundayName = Safe(r, "sunday_name"),
                 Hymnal = Safe(r, "hymnal"), HymnNumber = Safe(r, "hymn_number"),
                 HymnTitle = Safe(r, "hymn_title"), Notes = Safe(r, "notes"),
-                TextSlug = r.IsDBNull(6) ? "" : Slugify(Safe(r, "title")),
+                TextSlug = r.IsDBNull(6) ? "" : HymnSlug(r.GetInt32(6), Safe(r, "title")),
             });
         return results;
     }
@@ -1130,7 +1134,7 @@ public partial class DatabaseService
             {
                 TextId = r.GetInt32(0), Title = Safe(r, "title"),
                 Number1 = Safe(r, "num1"), Number2 = Safe(r, "num2"),
-                Slug = Slugify(Safe(r, "title")),
+                Slug = HymnSlug(r.GetInt32(0), Safe(r, "title")),
             });
         return results;
     }
@@ -1227,7 +1231,7 @@ public partial class DatabaseService
                 {
                     Id = ir.GetInt32(3), Title = Safe(ir, "title"), Author = Safe(ir, "author"),
                     Year = SafeInt(ir, "year"), Meter = Safe(ir, "meter"), FirstLine = Safe(ir, "first_line"),
-                    Slug = Slugify(Safe(ir, "title")),
+                    Slug = HymnSlug(ir.GetInt32(3), Safe(ir, "title")),
                 },
             });
         }
@@ -1314,7 +1318,7 @@ public partial class DatabaseService
             {
                 Id = r.GetInt32(0), Title = Safe(r, "title"), Author = Safe(r, "author"),
                 Year = SafeInt(r, "year"), Meter = Safe(r, "meter"), FirstLine = Safe(r, "first_line"),
-                Slug = Slugify(Safe(r, "title")),
+                Slug = HymnSlug(r.GetInt32(0), Safe(r, "title")),
             });
         return results;
     }
@@ -1333,8 +1337,8 @@ public partial class DatabaseService
         using var conn = GetConnection();
 
         var t = conn.CreateCommand();
-        t.CommandText = "SELECT title FROM texts";
-        using (var r = t.ExecuteReader()) { while (r.Read()) urls.Add($"/hymns/{Slugify(r.GetString(0))}"); }
+        t.CommandText = "SELECT id, title FROM texts";
+        using (var r = t.ExecuteReader()) { while (r.Read()) urls.Add($"/hymns/{HymnSlug(r.GetInt32(0), r.GetString(1))}"); }
 
         var tu = conn.CreateCommand();
         tu.CommandText = "SELECT tune_name FROM tunes";
@@ -1430,7 +1434,7 @@ public partial class DatabaseService
             {
                 Id = r.GetInt32(0), Title = Safe(r, "title"), Author = Safe(r, "author"),
                 Year = SafeInt(r, "year"), Meter = Safe(r, "meter"), FirstLine = Safe(r, "first_line"),
-                Slug = Slugify(Safe(r, "title")),
+                Slug = HymnSlug(r.GetInt32(0), Safe(r, "title")),
             });
         var label = System.Globalization.CultureInfo.InvariantCulture.TextInfo.ToTitleCase(themeKey.ToLower());
         return (label, hymns);
@@ -1527,6 +1531,7 @@ public class HymnDetail
     public List<CreditPart> TranslatorParts { get; set; } = new();
     public RelatedHymns Related { get; set; } = new();
     public List<HymnSummary> OtherVersions { get; set; } = new();   // other English translations of the same original
+    public List<HymnSummary> SameTitle { get; set; } = new();       // different hymns that share this title
     public List<HymnalRef> HymnalNumbers { get; set; } = new();
     public List<TuneRef> Tunes { get; set; } = new();
     public List<string> ScriptureRefs { get; set; } = new();

@@ -42,10 +42,10 @@ public partial class DatabaseService
         var c = conn.CreateCommand();
         c.CommandText = "SELECT title FROM texts WHERE id = $id";
         c.Parameters.AddWithValue("$id", id);
-        return c.ExecuteScalar() is string t ? Slugify(t) : null;
+        return c.ExecuteScalar() is string t ? HymnSlug(id, t) : null;
     }
 
-    private static List<HymnSummary> OtherVersions(SqliteConnection conn, int id)
+    private List<HymnSummary> OtherVersions(SqliteConnection conn, int id)
     {
         var list = new List<HymnSummary>();
         var c = conn.CreateCommand();
@@ -58,7 +58,7 @@ public partial class DatabaseService
             {
                 Id = r.GetInt32(0), Title = r.GetString(1), Source = r.IsDBNull(2) ? "" : r.GetString(2),
                 Year = r.IsDBNull(3) ? 0 : (int.TryParse(Convert.ToString(r.GetValue(3)), out var y) ? y : 0),
-                Slug = Slugify(r.GetString(1)),
+                Slug = HymnSlug(r.GetInt32(0), r.GetString(1)),
             });
         return list.GroupBy(h => h.Slug).Select(g => g.First()).ToList();
     }

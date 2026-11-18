@@ -274,12 +274,12 @@ public partial class DatabaseService
                     };
                     // Link to the hymn in this database that carries that hymnal number.
                     var q = conn.CreateCommand();
-                    q.CommandText = @"SELECT t.title FROM text_hymnal_numbers n JOIN hymnals hy ON hy.id = n.hymnal_id
+                    q.CommandText = @"SELECT t.id, t.title FROM text_hymnal_numbers n JOIN hymnals hy ON hy.id = n.hymnal_id
                                       JOIN texts t ON t.id = n.text_id
                                       WHERE hy.code = $c AND n.number = $n ORDER BY t.id LIMIT 1";
                     q.Parameters.AddWithValue("$c", ph.Hymnal);
                     q.Parameters.AddWithValue("$n", ph.Number);
-                    if (q.ExecuteScalar() is string title) ph.Slug = Slugify(title);
+                    using (var qr = q.ExecuteReader()) if (qr.Read()) ph.Slug = HymnSlug(qr.GetInt32(0), qr.GetString(1));
                     p.Hymns.Add(ph);
                 }
             }

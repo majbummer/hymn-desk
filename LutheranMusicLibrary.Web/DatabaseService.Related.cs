@@ -95,11 +95,11 @@ public partial class DatabaseService
         return rel;
     }
 
-    private static HymnSummary Summary(SqliteDataReader r) => new()
+    private HymnSummary Summary(SqliteDataReader r) => new()
     {
         Id = r.GetInt32(0), Title = r.GetString(1), Author = r.IsDBNull(2) ? "" : r.GetString(2),
         Year = r.IsDBNull(3) ? 0 : (int.TryParse(Convert.ToString(r.GetValue(3)), out var y) ? y : 0),
-        Meter = r.IsDBNull(4) ? "" : r.GetString(4), Slug = Slugify(r.GetString(1)),
+        Meter = r.IsDBNull(4) ? "" : r.GetString(4), Slug = HymnSlug(r.GetInt32(0), r.GetString(1)),
     };
 
     // The same hymn is sometimes in the table more than once under a slightly different title;

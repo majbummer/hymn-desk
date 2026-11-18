@@ -206,7 +206,7 @@ public partial class DatabaseService
                 var title = r.IsDBNull(1) ? "" : r.GetString(1);
                 hymns.Add(new ChurchYearSuggestion
                 {
-                    TextId = r.GetInt32(0), Title = title, Slug = Slugify(title), Times = r.GetInt32(2),
+                    TextId = r.GetInt32(0), Title = title, Slug = HymnSlug(r.GetInt32(0), title), Times = r.GetInt32(2),
                     Slots = r.IsDBNull(3) ? "" : r.GetString(3), Official = r.GetInt32(4) == 1, Lists = lists,
                 });
             }

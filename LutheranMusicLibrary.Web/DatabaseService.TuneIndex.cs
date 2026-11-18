@@ -181,13 +181,13 @@ public partial class DatabaseService
     }
 
     private record TuneIndexDbRow(string Tune, string Key, int? TuneId, string TuneDbName, string Meter, string Composer,
-                                  string Hymnal, string Number, string Title, string HymnTitle, string Note);
+                                  string Hymnal, string Number, string Title, string HymnTitle, string Note, int TextId);
 
     private static List<TuneIndexDbRow> ReadTuneIndexRows(SqliteConnection conn, int? tuneId)
     {
         var list = new List<TuneIndexDbRow>();
         var cmd = conn.CreateCommand();
-        cmd.CommandText = @"SELECT ti.tune_name, ti.tune_key, ti.tune_id, tu.tune_name, tu.meter, ti.composer, ti.hymnal, ti.number, ti.title, t.title, ti.note
+        cmd.CommandText = @"SELECT ti.tune_name, ti.tune_key, ti.tune_id, tu.tune_name, tu.meter, ti.composer, ti.hymnal, ti.number, ti.title, t.title, ti.note, t.id
                             FROM tune_index ti
                             LEFT JOIN tunes tu ON tu.id = ti.tune_id
                             LEFT JOIN texts t ON t.id = ti.text_id
@@ -196,7 +196,7 @@ public partial class DatabaseService
         using var r = cmd.ExecuteReader();
         string G(int i) => r.IsDBNull(i) ? "" : Convert.ToString(r.GetValue(i)) ?? "";
         while (r.Read())
-            list.Add(new TuneIndexDbRow(G(0), G(1), r.IsDBNull(2) ? null : r.GetInt32(2), G(3), G(4), G(5), G(6), G(7), G(8), G(9), G(10)));
+            list.Add(new TuneIndexDbRow(G(0), G(1), r.IsDBNull(2) ? null : r.GetInt32(2), G(3), G(4), G(5), G(6), G(7), G(8), G(9), G(10), r.IsDBNull(11) ? 0 : r.GetInt32(11)));
         return list;
     }
 
@@ -224,7 +224,7 @@ public partial class DatabaseService
                                  {
                                      Hymnal = h.Key.Hymnal, Number = h.Key.Number,
                                      Title = h.First().Title,
-                                     Slug = h.First().HymnTitle.Length > 0 ? Slugify(h.First().HymnTitle) : "",
+                                     Slug = h.First().HymnTitle.Length > 0 ? HymnSlug(h.First().TextId, h.First().HymnTitle) : "",
                                  })
                                  .OrderBy(h => h.Hymnal != "TLH").ThenBy(h => NumberSort(h.Number)).ToList(),
                     };
@@ -247,14 +247,14 @@ public partial class DatabaseService
                 .Select(h => new TuneIndexHymn
                 {
                     Hymnal = h.Key.Hymnal, Number = h.Key.Number, Title = h.First().Title,
-                    Slug = h.First().HymnTitle.Length > 0 ? Slugify(h.First().HymnTitle) : "",
+                    Slug = h.First().HymnTitle.Length > 0 ? HymnSlug(h.First().TextId, h.First().HymnTitle) : "",
                 })
                 .OrderBy(h => NumberSort(h.Number)).ToList();
             var notes = rows.Where(x => x.Note.Length > 0)
                 .Select(x => new TuneIndexNote
                 {
                     Hymnal = x.Hymnal, Number = x.Number, Title = x.Title, Note = x.Note,
-                    Slug = x.HymnTitle.Length > 0 ? Slugify(x.HymnTitle) : "",
+                    Slug = x.HymnTitle.Length > 0 ? HymnSlug(x.TextId, x.HymnTitle) : "",
                 })
                 .OrderBy(n => n.Hymnal != "TLH").ThenBy(n => NumberSort(n.Number)).ToList();
             return (hymns, notes);
