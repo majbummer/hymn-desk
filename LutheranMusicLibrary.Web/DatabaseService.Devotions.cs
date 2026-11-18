@@ -108,7 +108,7 @@ public partial class DatabaseService
         FROM devotions d
         LEFT JOIN texts t ON t.id = d.text_id";
 
-    private static DevotionDetail ReadDevotion(SqliteDataReader r)
+    private DevotionDetail ReadDevotion(SqliteDataReader r)
     {
         var title = Safe(r, "title");
         var body = Safe(r, "body");
