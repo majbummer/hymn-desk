@@ -22,6 +22,7 @@ public class HymnalDataModel : PageModel
     public List<HiddenPerson> HiddenPeople { get; set; } = new();
     public List<TuneAuditRow> TuneAudit { get; set; } = new();
     public List<TextMergeRow> TextMerges { get; set; } = new();
+    public List<TuneFixRow> TuneFixes { get; set; } = new();
     public List<TextVersionRow> TextVersions { get; set; } = new();
     public List<(string From, string To, int Count)> CreditRenames { get; set; } = new();
     public string AuditFile => AuditPath;
@@ -39,6 +40,7 @@ public class HymnalDataModel : PageModel
     private string HiddenPath => Data("people_hidden.csv");
     private string TuneAuditPath => Data("tune_audit.csv");
     private string TextMergePath => Data("text_merges.csv");
+    private string TuneFixPath => Data("tune_fixes.csv");
     private string TextVersionPath => Data("text_translations.csv");
 
     public void OnGet() => Load();
@@ -119,6 +121,12 @@ public class HymnalDataModel : PageModel
         return Page();
     }
 
+    public IActionResult OnPostTuneFixes()
+    {
+        Run(() => Message = $"Applied {_db.RunTuneFixes(TuneFixPath)} tune fixes. Renamed and merged tunes keep their old addresses.");
+        return Page();
+    }
+
     public IActionResult OnPostTextVersions()
     {
         Run(() => Message = $"Linked {_db.RunTextVersions(TextVersionPath, TextMergePath)} pairs of translations.");
@@ -163,6 +171,7 @@ public class HymnalDataModel : PageModel
         try { TextMerges = _db.PreviewTextMerges(TextMergePath); } catch (Exception ex) { Error ??= ex.Message; }
         try { TextVersions = _db.PreviewTextVersions(TextVersionPath, TextMergePath); } catch (Exception ex) { Error ??= ex.Message; }
         try { TuneAudit = _db.PreviewTuneAudit(TuneAuditPath); } catch (Exception ex) { Error ??= ex.Message; }
+        try { TuneFixes = _db.PreviewTuneFixes(TuneFixPath); } catch (Exception ex) { Error ??= ex.Message; }
         try { CreditRenames = _db.PreviewCreditRenames(); } catch (Exception ex) { Error ??= ex.Message; }
         try { Roles = _db.PreviewRoleResync(); } catch (Exception ex) { Error ??= ex.Message; }
     }

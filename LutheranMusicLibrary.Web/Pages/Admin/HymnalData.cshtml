@@ -492,3 +492,44 @@ else
         </table></div>
     </details>
 }
+
+<h2>8. Tune names</h2>
+<p class="muted">From <code>import-data/tune_fixes.csv</code>: the same tune stored twice under two spellings (merged into one; everything that
+    pointed at the duplicate moves over), misspelled names and names missing their umlauts, tunes TLH names that the tunes table didn't have,
+    and those tunes set as the main tune of their TLH hymns. Spellings follow TLH's tune lines. Renamed and merged tunes keep their old addresses.</p>
+@{
+    var tfApply = Model.TuneFixes.Where(a => a.Applies).ToList();
+}
+@if (Model.TuneFixes.Count == 0)
+{
+    <div class="note">No file found at <code>import-data/tune_fixes.csv</code>.</div>
+}
+else
+{
+    <div class="note">Merge: <strong>@tfApply.Count(a => a.Action == "merge")</strong>.
+        Rename: <strong>@tfApply.Count(a => a.Action == "rename")</strong>.
+        Add: <strong>@tfApply.Count(a => a.Action == "add")</strong>.
+        Set as main tune: <strong>@tfApply.Count(a => a.Action == "link")</strong>.
+        Already done: @Model.TuneFixes.Count(a => a.Done).
+        Skipped (changed since the file was made, or the hymn was merged): @Model.TuneFixes.Count(a => !a.Applies && !a.Done).</div>
+    @if (tfApply.Count > 0)
+    {
+        <form method="post" asp-page-handler="TuneFixes" class="form-card"><button type="submit" class="btn">Apply these @tfApply.Count tune fixes</button></form>
+    }
+    <details>
+        <summary>Show the @tfApply.Count changes</summary>
+        <div class="scroll"><table class="grid">
+            <thead><tr><th>Change</th><th>Tune</th><th>Becomes</th><th>Why</th></tr></thead>
+            <tbody>
+            @foreach (var a in tfApply)
+            {
+                <tr><td>@a.Action</td>
+                    <td>@(a.Action == "link" ? $"TLH {a.Tlh} {a.Title}" : a.TuneName) @if (a.TuneId > 0) {<span class="muted">#@a.TuneId</span>}</td>
+                    <td>@(a.Action == "merge" ? (a.NewName.Length > 0 ? a.NewName : a.CurKeepName) + $" #{a.KeepId}" : a.NewName)@if (a.Action == "link" && a.NowPrimary.Length > 0) {<span class="muted"> (was @a.NowPrimary)</span>}</td>
+                    <td>@a.Reason</td></tr>
+            }
+            </tbody>
+        </table></div>
+    </details>
+}
+
