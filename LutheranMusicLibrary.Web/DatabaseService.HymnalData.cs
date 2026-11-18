@@ -114,7 +114,8 @@ public class TuneAuditRow
     public string NowPrimary { get; set; } = "";
     public bool Linked { get; set; }
     public bool LinkedAsPrimary { get; set; }
-    public bool Done => Action switch
+    public bool TextExists { get; set; } = true;   // false once the hymn was merged into another (step 7)
+    public bool Done => TextExists && Action switch
     {
         "add_primary" or "set_primary" => LinkedAsPrimary,
         "add_link" => Linked,
@@ -122,7 +123,7 @@ public class TuneAuditRow
         _ => false,
     };
     // Applied only when the hymn's main tune is what it was when the file was made.
-    public bool Applies => TuneId > 0 && !Done && Action switch
+    public bool Applies => TextExists && TuneId > 0 && !Done && Action switch
     {
         "add_primary" or "set_primary" => NowPrimary == FilePrimary,
         "add_link" => true,
@@ -890,6 +891,10 @@ public partial class DatabaseService
                 if (!links.TryGetValue(r.GetInt32(0), out var l)) links[r.GetInt32(0)] = l = new();
                 l.Add((r.GetInt32(1), !r.IsDBNull(2) && r.GetInt32(2) == 1));
             }
+        var texts = new HashSet<int>();
+        var tc = conn.CreateCommand();
+        tc.CommandText = "SELECT id FROM texts";
+        using (var r = tc.ExecuteReader()) while (r.Read()) texts.Add(r.GetInt32(0));
         foreach (var row in ReadCsv(path))
         {
             var a = new TuneAuditRow
@@ -900,6 +905,7 @@ public partial class DatabaseService
             };
             if (a.TextId == 0) continue;
             if (a.TuneId > 0 && !names.ContainsKey(a.TuneId)) a.TuneId = 0;
+            a.TextExists = texts.Contains(a.TextId);
             var mine = links.GetValueOrDefault(a.TextId) ?? new();
             a.NowPrimary = string.Join("; ", mine.Where(l => l.Primary).Select(l => names.GetValueOrDefault(l.Tune, "")));
             a.Linked = mine.Any(l => l.Tune == a.TuneId);
