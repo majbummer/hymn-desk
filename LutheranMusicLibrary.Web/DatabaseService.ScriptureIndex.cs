@@ -247,12 +247,12 @@ public partial class DatabaseService
     }
 
     // One entry per hymn, ordered by the first verse it draws on; places listed once each.
-    private static List<ScriptureHymnRef> GroupByHymn(IEnumerable<ScriptureDbRow> rows, bool withChapter)
+    private List<ScriptureHymnRef> GroupByHymn(IEnumerable<ScriptureDbRow> rows, bool withChapter)
     {
         return rows.GroupBy(x => x.TextId)
             .Select(g => new ScriptureHymnRef
             {
-                TextId = g.Key, Title = g.First().Title, Slug = Slugify(g.First().Title),
+                TextId = g.Key, Title = g.First().Title, Slug = HymnSlug(g.Key, g.First().Title),
                 // A passage listed for the whole hymn is dropped when a stanza note already places it.
                 Places = g.Where(x => x.Stanza != null || !g.Any(y => y.Stanza != null && y.Chapter == x.Chapter && y.V1 == x.V1 && y.V2 == x.V2))
                           .OrderBy(x => x.Chapter).ThenBy(x => x.V1 ?? 0).ThenBy(x => x.Stanza ?? 0)

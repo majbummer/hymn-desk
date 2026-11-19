@@ -108,7 +108,7 @@ public partial class DatabaseService
         FROM devotions d
         LEFT JOIN texts t ON t.id = d.text_id";
 
-    private static DevotionDetail ReadDevotion(SqliteDataReader r)
+    private DevotionDetail ReadDevotion(SqliteDataReader r)
     {
         var title = Safe(r, "title");
         var body = Safe(r, "body");
@@ -124,7 +124,7 @@ public partial class DatabaseService
         };
         var hymnTitle = Safe(r, "hymn_title");
         if (hymnTitle != "")
-            d.Hymns.Add(new DevotionHymn { TextId = SafeInt(r, "hymn_id"), Title = hymnTitle, Slug = Slugify(hymnTitle) });
+            d.Hymns.Add(new DevotionHymn { TextId = SafeInt(r, "hymn_id"), Title = hymnTitle, Slug = HymnSlug(SafeInt(r, "hymn_id"), hymnTitle) });
         return d;
     }
 

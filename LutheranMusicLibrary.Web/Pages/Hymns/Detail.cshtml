@@ -22,6 +22,16 @@
         {
             <p class="entry-firstline">@h.FirstLine</p>
         }
+        @if (h.SameTitle.Count > 0)
+        {
+            <p class="same-title no-print">A different hymn has this title too:
+                @for (var i = 0; i < h.SameTitle.Count; i++)
+                {
+                    var o = h.SameTitle[i];
+                    @(i > 0 ? "; " : "")<a href="/hymns/@o.Slug">@o.Title</a>@if (!string.IsNullOrEmpty(o.Author)) {<span class="muted"> (@o.Author)</span>}
+                }
+            </p>
+        }
         <button type="button" class="print-btn no-print" onclick="window.print()">🖶 Print this page</button>
         <div class="print-options no-print" id="print-options">
             <span class="po-head">On paper:</span>
