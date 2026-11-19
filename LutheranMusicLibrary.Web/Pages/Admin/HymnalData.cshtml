@@ -374,7 +374,7 @@ else
     main tune is still what it was when the file was made.</p>
 @{
     var tuApply = Model.TuneAudit.Where(a => a.Applies).ToList();
-    var tuReview = Model.TuneAudit.Where(a => a.Action == "review").ToList();
+    var tuReview = Model.TuneAudit.Where(a => a.Action == "review" && a.TextExists).ToList();
 }
 @if (Model.TuneAudit.Count == 0)
 {
@@ -386,7 +386,8 @@ else
         Added alongside: <strong>@tuApply.Count(a => a.Action == "add_link")</strong>.
         Removed (other meter): <strong>@tuApply.Count(a => a.Action == "remove_link")</strong>.
         Already right: @Model.TuneAudit.Count(a => a.Action == "ok"). Already done: @Model.TuneAudit.Count(a => a.Done).
-        Skipped because the main tune changed since the file was made: @Model.TuneAudit.Count(a => !a.Applies && !a.Done && a.Action is "add_primary" or "set_primary").
+        Skipped because the main tune changed since the file was made: @Model.TuneAudit.Count(a => a.TextExists && !a.Applies && !a.Done && a.Action is "add_primary" or "set_primary").
+        Skipped because the hymn was merged into another: @Model.TuneAudit.Count(a => !a.TextExists && a.Action != "ok").
         To review by hand: @tuReview.Count.</div>
     @if (tuApply.Count > 0)
     {
