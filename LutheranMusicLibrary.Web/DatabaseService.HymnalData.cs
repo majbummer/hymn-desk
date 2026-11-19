@@ -681,7 +681,7 @@ public partial class DatabaseService
     }
 
     // ── Author and date corrections from the TLH credit lines (import-data/text_field_fixes.csv) ──
-    private static readonly HashSet<string> FixableFields = new(StringComparer.OrdinalIgnoreCase) { "author", "author_dates", "year" };
+    private static readonly HashSet<string> FixableFields = new(StringComparer.OrdinalIgnoreCase) { "author", "author_dates", "year", "translator" };
 
     public List<FileFieldFix> PreviewFileFieldFixes(string path)
     {
