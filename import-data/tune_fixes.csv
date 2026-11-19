@@ -1,0 +1,84 @@
+﻿action,tune_id,tune_name,keep_id,new_name,text_id,title,tlh,current_primary,reason
+merge,47,AN WASSERFLUSSEN BABYLON,48,,,,,,Same tune as AN WASSERFLÜSSEN BABYLON (spelling variant)
+merge,94,BEREDEN VAG FOR HERRAN,95,,,,,,Same tune as BEREDEN VÄG FÖR HERRAN (spelling variant)
+merge,140,CANTAD AL SENOR,141,,,,,,Same tune as CANTAD AL SEÑOR (spelling variant)
+merge,297,FRÖHLICH SOLL MEIN HERZE SPRINGEN,296,,,,,,Same tune as FROHLICH SOLL MEIN HERZE SPRINGEN (spelling variant)
+merge,295,FROHLICH SOLL MEIN HERZE,296,FRÖHLICH SOLL MEIN HERZE SPRINGEN,,,,,Same tune as FROHLICH SOLL MEIN HERZE SPRINGEN (spelling variant)
+merge,341,HAF TRONES LAMPA FARDIG,342,,,,,,Same tune as HAF TRONES LAMPA FÄRDIG (spelling variant)
+merge,451,"KOMM, GOTT SCHOPFER",452,,,,,,"Same tune as KOMM, GOTT SCHÖPFER (spelling variant)"
+merge,450,"KOMM, GOTT SCHÖFFER",452,,,,,,"Same tune as KOMM, GOTT SCHÖPFER (spelling variant)"
+merge,517,MACHT HOCH DIE TUR,518,,,,,,Same tune as MACHT HOCH DIE TÜR (spelling variant)
+merge,572,NARODIL SE KRISTUS PAN,573,,,,,,Same tune as NARODIL SE KRISTUS PÁN (spelling variant)
+merge,614,O DASS ICH TAUSEND ZUNGEN HATTE,615,,,,,,Same tune as O DASS ICH TAUSEND ZUNGEN HÄTTE (spelling variant)
+merge,732,SCHMUCKE DICH,733,,,,,,Same tune as SCHMÜCKE DICH (spelling variant)
+merge,948,WIE SCHON LEUCHTET,949,,,,,,Same tune as WIE SCHÖN LEUCHTET (spelling variant)
+merge,988,ZPIVEJMEŽ VŠICKNI VESELE,987,,,,,,Same tune as ZPIVEJMEZ VSICKNI VESELE (spelling variant)
+merge,768,SONNE DER GERCHTIGKEIT,769,,,,,,Same tune as SONNE DER GERECHTIGKEIT (spelling variant)
+merge,985,"ZNÁME TO, PANE BOŽ NÁŠ",986,,,,,,"Same tune as ZNAME TO, PANE BOZE NAS (spelling variant)"
+merge,411,IST GOTT FUR MICH,410,IST GOTT FÜR MICH,,,,,Same tune as IST GOT FÜR MICH (spelling variant)
+merge,219,"DIR, DIR, JEHOVAH",218,,,,,,"Same tune as DIR, DIR, JEHOVA (spelling variant)"
+merge,419,JEG ER SAA GLAD,418,,,,,,Same tune as JEG ER SÅ GLAD (spelling variant)
+merge,124,BRYAN CALFARIA,125,,,,,,Same tune as BRYN CALFARIA (spelling variant)
+merge,914,W ŻŁOBIE LEŻY,913,,,,,,Same tune as W ZLOBIE LEZY (spelling variant)
+merge,967,WO SOLL ICH FLIEBEN HIN,968,,,,,,Same tune as WO SOLL ICH FLIEHEN HIN (spelling variant)
+merge,604,NUN LASST UNS DEN LIEB,602,,,,,,Same tune as NUN LASST UNS DEN LEIB (spelling variant)
+merge,33,ALL HER UND LOB,32,,,,,,Same tune as ALL EHR UND LOB (spelling variant)
+merge,402,IN DULCI IUBILO,403,,,,,,Same tune as IN DULCI JUBILO (spelling variant)
+merge,910,VON HIMMEL HOCH,908,,,,,,Same tune as VOM HIMMEL HOCH (spelling variant)
+merge,939,WENN WIR IN HOCHSTEN NOTEN SEIN,938,WENN WIR IN HÖCHSTEN NÖTEN SEIN,,,,,Same tune as WENN WIR IN HOCHSTEN NOTEN (spelling variant)
+merge,88,BEATITUDE,89,,,,,,Same tune as BEATITUDO (spelling variant)
+merge,500,"LOBE DEN HERREN, O MEINE SEELE",499,"LOBE DEN HERREN, O MEINE SEELE",,,,,"Same tune as LOBE DEN HERREN, O MEINE (spelling variant)"
+merge,168,"CHRISTUS, DER IST MEIN",169,,,,,,"Same tune as CHRISTUS, DER IST MEIN LEBEN (spelling variant)"
+merge,307,"GELOBET SEIST DU, JESU",306,,,,,,Same tune as GELOBET SEIST DU (spelling variant)
+merge,547,"MFURANINI, HALELUYA",546,"MFURAHINI, HALELUYA",,,,,Same tune as MFURAHINI HALELUYA (spelling variant)
+merge,329,GOTT SEI GELOBST,328,,,,,,Same tune as GOTT SEI GELOBET UND GEBENEDEIET (spelling variant)
+rename,738,SEHWING DICH AUF,,SCHWING DICH AUF,,,,,Misspelled (TLH: Schwing dich auf)
+rename,43,ALMA REDEMPTORIA MATER,,ALMA REDEMPTORIS MATER,,,,,Misspelled (TLH: Alma Redemptoris mater)
+rename,502,"LOBT DEN HERRN, DIE MORGENSOME",,"LOBT DEN HERRN, DIE MORGENSONNE",,,,,Misspelled (Morgensome)
+rename,267,ES WOLLE GOTT UNS GNADIG SEIN,,ES WOLLE GOTT UNS GNÄDIG SEIN,,,,,Umlaut restored
+rename,38,ALLE MENSCHEN MUSSEN STERBEN,,ALLE MENSCHEN MÜSSEN STERBEN,,,,,Umlaut restored
+rename,39,ALLEIN GOTT IN DER HOH,,ALLEIN GOTT IN DER HÖH,,,,,Umlaut restored
+rename,380,HOCHSTER PRIESTER,,HÖCHSTER PRIESTER,,,,,Umlaut restored
+rename,397,ICH STERBE TAGLICH,,ICH STERBE TÄGLICH,,,,,Umlaut restored
+rename,568,MUDE BIN ICH,,MÜDE BIN ICH,,,,,Umlaut restored
+rename,737,SEELENBRAUTIGAM,,SEELENBRÄUTIGAM,,,,,Umlaut restored
+rename,739,SEI DU MIR GEGRUSSET,,SEI DU MIR GEGRÜSSET,,,,,Umlaut restored
+rename,923,WARUM SOLLT ICH MICH DENN GRAMEN,,WARUM SOLLT ICH MICH DENN GRÄMEN,,,,,Umlaut restored
+rename,933,WEIL ICH JESU SCHAFLEIN BIN,,WEIL ICH JESU SCHÄFLEIN BIN,,,,,Umlaut restored
+rename,937,WENN MEIN STUNDLEIN,,WENN MEIN STÜNDLEIN,,,,,Umlaut restored
+rename,975,WUNDERBARER KONIG,,WUNDERBARER KÖNIG,,,,,Umlaut restored
+add,,,,DIES SIND DIE HEILGEN,,,,,Tune named on the TLH tune line; not in the tunes table
+add,,,,WAR GOTT NICHT MIT UNS,,,,,Tune named on the TLH tune line; not in the tunes table
+add,,,,"ICH DANK DIR, LIEBER HERRE",,,,,Tune named on the TLH tune line; not in the tunes table
+add,,,,"HERR JESU CHRIST, DU HAST BEREIT'T",,,,,Tune named on the TLH tune line; not in the tunes table
+add,,,,HELFT MIR GOTTS GÜTE,,,,,Tune named on the TLH tune line; not in the tunes table
+add,,,,CROFT'S 136TH,,,,,Tune named on the TLH tune line; not in the tunes table
+add,,,,WENN MEINE SÜND,,,,,Tune named on the TLH tune line; not in the tunes table
+add,,,,"GEDULD, DIE SOLL'N WIR HABEN",,,,,Tune named on the TLH tune line; not in the tunes table
+link,,,,"HERR JESU CHRIST, MEINS",155,"Blessed Are They, Forever Blest",392,,"TLH tune line: O Jesu Christ, mein's (same chorale as Herr Jesu Christ, meins Lebens Licht)"
+link,,,,"HERR JESU CHRIST, MEINS",157,"Blessed Is The Man, Forever Blest",392,GOTT DES HIMMELS,"TLH tune line: O Jesu Christ, mein's (same chorale as Herr Jesu Christ, meins Lebens Licht)"
+link,,,,"HERR JESU CHRIST, MEINS",164,Blest Is the Man Forever Blest,392,WINCHESTER OLD,"TLH tune line: O Jesu Christ, mein's (same chorale as Herr Jesu Christ, meins Lebens Licht)"
+link,,,,DIES SIND DIE HEILGEN,500,Here is the Tenfold Sure Command,287,,TLH tune line: Dies sind die heil'gen
+link,,,,WAR GOTT NICHT MIT UNS,595,If God Had Not Been on Our Side,267,NUN FREUT EUCH,TLH tune line: War' Gott nicht mit uns
+link,,,,"HERR JESU CHRIST, MEINS",691,Jesus Thy Church with Longing Eyes,64,STUTTGART,"TLH tune line: O Jesu Christ, mein's (same chorale as Herr Jesu Christ, meins Lebens Licht)"
+link,,,,"ICH DANK DIR, LIEBER HERRE",739,Let Me Be Thine Forever,334,,"TLH tune line: Ich dan' dir, lieber Herre"
+link,,,,"HERR JESU CHRIST, MEINS",790,Lord Jesus Christ My Life My Light,148,,"TLH tune line: O Jesu Christ, mein's (same chorale as Herr Jesu Christ, meins Lebens Licht)"
+link,,,,"HERR JESU CHRIST, DU HAST BEREIT'T",792,Lord Jesus Christ Thou hast Prepared,306,,"TLH tune line: Herr Jesu Christ, du hast bereit't"
+link,,,,HERZLICH LIEB,844,Lord You I Love with All My Heart,429,HERZLICH TUT MICH,"TLH tune line: Herzlich lieb hab' ich dir, o Herr"
+link,,,,ES WOLLE GOTT UNS GNÄDIG SEIN,880,May God Bestow on Us His Grace,500,,TLH tune line: Es woll' uns Gott genadig sein
+link,,,,ES WOLLE GOTT UNS GNÄDIG SEIN,881,May God Embrace Us with His Grace,500,,TLH tune line: Es woll' uns Gott genadig sein
+link,,,,"HERR JESU CHRIST, MEINS",974,O Christ Our Light O Radiance True,512,CHRIST IST ERSTANDEN,"TLH tune line: O Jesu Christ, mein's (same chorale as Herr Jesu Christ, meins Lebens Licht)"
+link,,,,"HERR JESU CHRIST, MEINS",978,"O Christ, Our True and Only Light",512,PUER NOBIS NASCITUR,"TLH tune line: O Jesu Christ, mein's (same chorale as Herr Jesu Christ, meins Lebens Licht)"
+link,,,,"HERR JESU CHRIST, MEINS",1203,Pour Out Thy Spirit from on High,490,DUNDEE,"TLH tune line: O Jesu Christ, mein's (same chorale as Herr Jesu Christ, meins Lebens Licht)"
+link,,,,"ICH DANK DIR, LIEBER HERRE",1234,"Redeemed, Restored, Forgiven",32,,"TLH tune line: Ich dank' dir, lieber Herre"
+link,,,,DIES SIND DIE HEILGEN,1358,That Man a Godly Life Might Live,287,,TLH tune line: Dies sind die heil'gen
+link,,,,DIES SIND DIE HEILGEN,1433,The Ten Commandments Are the Law,287,,TLH tune line: Dies sind die heil'gen
+link,,,,DIES SIND DIE HEILGEN,1454,These Are the Holy Ten Commands,287,ALLEIN GOTT IN DER HOH,TLH tune line: Dies sind die heil'gen
+link,,,,"ICH DANK DIR, LIEBER HERRE",1484,Through Jesus' Blood and Merit,372,,"TLH tune line: Ich dank' dir, lieber Herr"
+link,,,,HELFT MIR GOTTS GÜTE,1501,To God the Anthem Raising,112,,TLH tune line: Helft mir Gott's Guete
+link,,,,CROFT'S 136TH,1512,"To Thee, Our God, We Fly",580,,TLH tune line: Croft's 136th
+link,,,,"HERR JESU CHRIST, MEINS",1566,We Sing the Praise of Him Who Died,178,MARTYN,"TLH tune line: O Jesu Christ, mein's (same chorale as Herr Jesu Christ, meins Lebens Licht)"
+link,,,,WENN MEINE SÜND,1603,When o'er My Sins I Sorrow,152,,TLH tune line: Wenn meine Suend'
+link,,,,WENN MEINE SÜND,1605,When Over Sin I Sorrow,152,,TLH tune line: Wenn meine Suend'
+link,,,,"GEDULD, DIE SOLL'N WIR HABEN",1620,While Yet the Morn is Breaking,544,,"TLH tune line: Geduld, die soll'n wir haben"
+link,,,,VOM HIMMEL HOCH,2013,From Heaven Above to Earth I Come,85,VON HIMMEL HOCH,"TLH tune line: Vom Himmel hoch, da komm' ich her"
