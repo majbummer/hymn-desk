@@ -719,6 +719,7 @@ public partial class DatabaseService
             u.CommandText = $"UPDATE texts SET {f.Field.ToLowerInvariant()} = $v WHERE id = $t";
             object v = f.NewValue;
             if (f.Field.Equals("year", StringComparison.OrdinalIgnoreCase)) v = int.TryParse(f.NewValue, out var y) ? y : DBNull.Value;
+            else if (string.IsNullOrWhiteSpace(f.NewValue)) v = DBNull.Value; // an empty new value clears the field (e.g. no translator for an English original)
             u.Parameters.AddWithValue("$v", v);
             u.Parameters.AddWithValue("$t", f.TextId);
             n += u.ExecuteNonQuery();
