@@ -81,7 +81,12 @@ public class HymnalDataModel : PageModel
 
     public IActionResult OnPostAuthors()
     {
-        Run(() => Message = $"Corrected {_db.RunFileFieldFixes(AuthorFixPath)} author, date and year fields.");
+        Run(() =>
+        {
+            var n = _db.RunFileFieldFixes(AuthorFixPath);
+            var cleared = _db.ClearEmptyCredits();
+            Message = $"Corrected {n} author, date and year fields." + (cleared > 0 ? $" Also cleared {cleared} hymns whose author or translator was an empty string." : "");
+        });
         return Page();
     }
 

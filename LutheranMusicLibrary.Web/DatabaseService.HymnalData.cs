@@ -728,6 +728,18 @@ public partial class DatabaseService
         return n;
     }
 
+    // Older imports stored an empty string instead of nothing for some authors and translators.
+    // The pages treat both the same; this turns the empty ones into NULL so the data is consistent.
+    public int ClearEmptyCredits()
+    {
+        using var conn = GetConnection();
+        var c = conn.CreateCommand();
+        c.CommandText = @"UPDATE texts SET author = CASE WHEN TRIM(author) = '' THEN NULL ELSE author END,
+                                           translator = CASE WHEN TRIM(translator) = '' THEN NULL ELSE translator END
+                          WHERE TRIM(author) = '' OR TRIM(translator) = ''";
+        return c.ExecuteNonQuery();
+    }
+
     // ── People: add missing authors, correct dates (import-data/people_fixes.csv) ──
     private static int? NInt(string v) => int.TryParse(v, out var i) ? i : null;
 
