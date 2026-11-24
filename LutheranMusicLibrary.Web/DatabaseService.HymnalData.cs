@@ -55,6 +55,16 @@ public class FieldFix
     public List<int> TextIds { get; set; } = new();
 }
 
+public class NoteClear
+{
+    public int TextId { get; set; }
+    public string Title { get; set; } = "";
+    public string Field { get; set; } = "";
+    public string Contains { get; set; } = "";
+    public string Reason { get; set; } = "";
+    public bool Present { get; set; }   // the field still mentions the wrong credit, so clearing it is still needed
+}
+
 public class FileFieldFix
 {
     public int TextId { get; set; }
@@ -681,7 +691,7 @@ public partial class DatabaseService
     }
 
     // ── Author and date corrections from the TLH credit lines (import-data/text_field_fixes.csv) ──
-    private static readonly HashSet<string> FixableFields = new(StringComparer.OrdinalIgnoreCase) { "author", "author_dates", "year", "translator" };
+    private static readonly HashSet<string> FixableFields = new(StringComparer.OrdinalIgnoreCase) { "author", "author_dates", "year", "translator", "language", "origin" };
 
     public List<FileFieldFix> PreviewFileFieldFixes(string path)
     {
@@ -726,6 +736,53 @@ public partial class DatabaseService
         }
         tx.Commit();
         return n;
+    }
+
+    // ── Written notes that still tell the story of a wrong credit (import-data/text_note_clears.csv) ──
+    // Each row names a hymn, one written field and the wrong name it mentions. The field is cleared (set to NULL)
+    // only while it still mentions that name, so a note rewritten since is left alone.
+    private static readonly HashSet<string> ClearableNoteFields = new(StringComparer.OrdinalIgnoreCase) { "text_history", "bulletin_note", "devotional", "announcement" };
+
+    public List<NoteClear> PreviewNoteClears(string path)
+    {
+        var list = new List<NoteClear>();
+        if (!File.Exists(path)) return list;
+        using var conn = GetConnection();
+        foreach (var row in ReadCsv(path))
+        {
+            var n = new NoteClear
+            {
+                TextId = int.TryParse(Csv(row, "text_id"), out var t) ? t : 0, Title = Csv(row, "title"),
+                Field = Csv(row, "field").Trim(), Contains = Csv(row, "contains"), Reason = Csv(row, "reason"),
+            };
+            if (n.TextId == 0 || n.Contains.Length < 3 || !ClearableNoteFields.Contains(n.Field)) continue;
+            var c = conn.CreateCommand();
+            c.CommandText = $"SELECT COUNT(*) FROM texts WHERE id = $t AND instr({n.Field.ToLowerInvariant()}, $s) > 0";
+            c.Parameters.AddWithValue("$t", n.TextId);
+            c.Parameters.AddWithValue("$s", n.Contains);
+            n.Present = Convert.ToInt64(c.ExecuteScalar()) > 0;
+            list.Add(n);
+        }
+        return list;
+    }
+
+    public int RunNoteClears(string path)
+    {
+        var todo = PreviewNoteClears(path).Where(n => n.Present).ToList();
+        using var conn = GetConnection();
+        using var tx = conn.BeginTransaction();
+        int count = 0;
+        foreach (var n in todo)
+        {
+            var u = conn.CreateCommand();
+            u.Transaction = tx;
+            u.CommandText = $"UPDATE texts SET {n.Field.ToLowerInvariant()} = NULL WHERE id = $t AND instr({n.Field.ToLowerInvariant()}, $s) > 0";
+            u.Parameters.AddWithValue("$t", n.TextId);
+            u.Parameters.AddWithValue("$s", n.Contains);
+            count += u.ExecuteNonQuery();
+        }
+        tx.Commit();
+        return count;
     }
 
     // Older imports stored an empty string instead of nothing for some authors and translators.
