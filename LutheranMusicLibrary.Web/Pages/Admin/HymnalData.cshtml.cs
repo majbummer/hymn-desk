@@ -20,6 +20,7 @@ public class HymnalDataModel : PageModel
     public List<PersonMerge> Merges { get; set; } = new();
     public RoleResync Roles { get; set; } = new();
     public List<HiddenPerson> HiddenPeople { get; set; } = new();
+    public List<NoteClear> NoteClears { get; set; } = new();
     public List<TuneAuditRow> TuneAudit { get; set; } = new();
     public List<TextMergeRow> TextMerges { get; set; } = new();
     public List<TuneFixRow> TuneFixes { get; set; } = new();
@@ -38,6 +39,7 @@ public class HymnalDataModel : PageModel
     private string PeopleFixPath => Data("people_fixes.csv");
     private string MergePath => Data("people_merges.csv");
     private string HiddenPath => Data("people_hidden.csv");
+    private string NoteClearPath => Data("text_note_clears.csv");
     private string TuneAuditPath => Data("tune_audit.csv");
     private string TextMergePath => Data("text_merges.csv");
     private string TuneFixPath => Data("tune_fixes.csv");
@@ -108,6 +110,12 @@ public class HymnalDataModel : PageModel
         return Page();
     }
 
+    public IActionResult OnPostNoteClears()
+    {
+        Run(() => Message = $"Cleared {_db.RunNoteClears(NoteClearPath)} written notes that told the story of a wrong credit.");
+        return Page();
+    }
+
     public IActionResult OnPostCredits()
     {
         Run(() => Message = $"Respelled {_db.RunCreditRenames()} joint credits.");
@@ -173,6 +181,7 @@ public class HymnalDataModel : PageModel
         try { PeopleFixes = _db.PreviewPeopleFixes(PeopleFixPath); } catch (Exception ex) { Error ??= ex.Message; }
         try { Merges = _db.PreviewPeopleMerges(MergePath); } catch (Exception ex) { Error ??= ex.Message; }
         try { HiddenPeople = _db.PreviewHiddenPeople(HiddenPath); } catch (Exception ex) { Error ??= ex.Message; }
+        try { NoteClears = _db.PreviewNoteClears(NoteClearPath); } catch (Exception ex) { Error ??= ex.Message; }
         try { TextMerges = _db.PreviewTextMerges(TextMergePath); } catch (Exception ex) { Error ??= ex.Message; }
         try { TextVersions = _db.PreviewTextVersions(TextVersionPath, TextMergePath); } catch (Exception ex) { Error ??= ex.Message; }
         try { TuneAudit = _db.PreviewTuneAudit(TuneAuditPath); } catch (Exception ex) { Error ??= ex.Message; }

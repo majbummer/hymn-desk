@@ -300,6 +300,38 @@ else
     </details>
 }
 
+<h3>Notes written from a wrong credit</h3>
+<p class="muted">From <code>import-data/text_note_clears.csv</code>. Some hymns' History, Bulletin Note, Devotional or Announcement
+    text was written around an author or translator that the corrections above replaced, so it repeats the wrong story.
+    This clears (blanks) those fields, but only while they still mention the wrong name; a note rewritten since is left alone.
+    Run it after "Apply corrections".</p>
+@{ var ncApply = Model.NoteClears.Where(n => n.Present).ToList(); }
+@if (Model.NoteClears.Count == 0)
+{
+    <div class="note">No file found at <code>import-data/text_note_clears.csv</code>.</div>
+}
+else
+{
+    <div class="note">To clear: <strong>@ncApply.Count</strong> notes on @ncApply.Select(n => n.TextId).Distinct().Count() hymns.
+        Already cleared or rewritten: @(Model.NoteClears.Count - ncApply.Count).</div>
+    @if (ncApply.Count > 0)
+    {
+        <form method="post" asp-page-handler="NoteClears" class="form-card"><button type="submit" class="btn">Clear these @ncApply.Count notes</button></form>
+    }
+    <details>
+        <summary>Show the @ncApply.Count notes</summary>
+        <div class="scroll"><table class="grid">
+            <thead><tr><th>Hymn</th><th>Field</th><th>Mentions</th><th>Why</th></tr></thead>
+            <tbody>
+            @foreach (var n in ncApply.OrderBy(n => n.Title).ThenBy(n => n.Field))
+            {
+                <tr><td>@n.Title <span class="muted">#@n.TextId</span></td><td>@n.Field</td><td>@n.Contains</td><td>@n.Reason</td></tr>
+            }
+            </tbody>
+        </table></div>
+    </details>
+}
+
 <h3>Joint credits: one spelling per pair</h3>
 <p class="muted">Hymn pages now link each name in a credit like "Keith Getty and Stuart Townend" when both are people on the site,
     and both people's pages list the hymn. This respells the few pairs that use a different form of a name, so they link too.</p>
