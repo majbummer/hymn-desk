@@ -681,7 +681,7 @@ public partial class DatabaseService
     }
 
     // ── Author and date corrections from the TLH credit lines (import-data/text_field_fixes.csv) ──
-    private static readonly HashSet<string> FixableFields = new(StringComparer.OrdinalIgnoreCase) { "author", "author_dates", "year" };
+    private static readonly HashSet<string> FixableFields = new(StringComparer.OrdinalIgnoreCase) { "author", "author_dates", "year", "translator" };
 
     public List<FileFieldFix> PreviewFileFieldFixes(string path)
     {
@@ -719,12 +719,25 @@ public partial class DatabaseService
             u.CommandText = $"UPDATE texts SET {f.Field.ToLowerInvariant()} = $v WHERE id = $t";
             object v = f.NewValue;
             if (f.Field.Equals("year", StringComparison.OrdinalIgnoreCase)) v = int.TryParse(f.NewValue, out var y) ? y : DBNull.Value;
+            else if (string.IsNullOrWhiteSpace(f.NewValue)) v = DBNull.Value; // an empty new value clears the field (e.g. no translator for an English original)
             u.Parameters.AddWithValue("$v", v);
             u.Parameters.AddWithValue("$t", f.TextId);
             n += u.ExecuteNonQuery();
         }
         tx.Commit();
         return n;
+    }
+
+    // Older imports stored an empty string instead of nothing for some authors and translators.
+    // The pages treat both the same; this turns the empty ones into NULL so the data is consistent.
+    public int ClearEmptyCredits()
+    {
+        using var conn = GetConnection();
+        var c = conn.CreateCommand();
+        c.CommandText = @"UPDATE texts SET author = CASE WHEN TRIM(author) = '' THEN NULL ELSE author END,
+                                           translator = CASE WHEN TRIM(translator) = '' THEN NULL ELSE translator END
+                          WHERE TRIM(author) = '' OR TRIM(translator) = ''";
+        return c.ExecuteNonQuery();
     }
 
     // ── People: add missing authors, correct dates (import-data/people_fixes.csv) ──
