@@ -1960,3 +1960,7 @@
 1517,,"To Your Temple, Lord, I Come",origin,Sweden,,apply,No translator: an English original by James Montgomery (credits corrected in PRs #14-#19). The old value came with the wrong credit. Origin cleared until it can be sourced.
 1656,,You Are the Way; Through You Alone,language,Danish,English,apply,No translator: an English original by George Washington Doane (credits corrected in PRs #14-#19). The old value came with the wrong credit.
 1656,,You Are the Way; Through You Alone,origin,Denmark,,apply,No translator: an English original by George Washington Doane (credits corrected in PRs #14-#19). The old value came with the wrong credit. Origin cleared until it can be sourced.
+182,667,Cantate Domino,author,Nikolai Frederik Severin Grundtvig,,apply,"Hymnary.org, LH1941 #667: the text is Psalm 98 with no author or translator. Grundtvig and his dates were never sourced; cleared."
+182,667,Cantate Domino,author_dates,1783-1872,,apply,"Hymnary.org, LH1941 #667: the text is Psalm 98 with no author or translator. Grundtvig and his dates were never sourced; cleared."
+182,667,Cantate Domino,year,1837,,apply,"Hymnary.org, LH1941 #667: the text is Psalm 98 with no author or translator. Grundtvig and his dates were never sourced; cleared."
+606,526,"In God, My Faithful God",author_dates,1825-1897,,apply,"Sources say nothing is known of Sigismund Weingärtner (ascribed, c. 1607); the dates 1825-1897 were never sourced; cleared."
