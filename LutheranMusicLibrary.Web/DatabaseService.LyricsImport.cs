@@ -1,0 +1,177 @@
+using System.Text.Json;
+using Microsoft.Data.Sqlite;
+
+// Loads hymn words extracted from a hymnal PDF (import-data/*_words.jsonl, one hymn per line) as DRAFTS.
+// Each record: title, oh_page, words_credit, public_domain, stanzas [{n, lines[]}], refrain [lines], flags [].
+// Matching to your texts: same title, or same first line; when more than one hymn fits, the author/translator
+// named in the file's "Words:" credit has to agree with exactly one. Anything else is reported, never guessed.
+// Hymns that already have words are skipped, so a re-import never overwrites your proofreading.
+
+public class LyricsImportRow
+{
+    public int Line { get; set; }
+    public string Title { get; set; } = "";
+    public string Page { get; set; } = "";
+    public string Credit { get; set; } = "";
+    public List<string> Flags { get; set; } = new();
+    public int Stanzas { get; set; }
+    public int TextId { get; set; }
+    public string DbTitle { get; set; } = "";
+    public string Status { get; set; } = "";   // ok, ambiguous, missing, not_pd, has_words, empty
+    public string Note { get; set; } = "";
+    internal JsonElement Record { get; set; }
+}
+
+public class LyricsImportPreview
+{
+    public string FilePath { get; set; } = "";
+    public bool FileFound { get; set; }
+    public List<LyricsImportRow> Rows { get; set; } = new();
+}
+
+public partial class DatabaseService
+{
+    public LyricSource? GetLyricSource(int id) => GetLyricSources().FirstOrDefault(s => s.Id == id);
+
+    private static string FirstLineKey(string? s)
+    {
+        var n = NormTitle(s);
+        return n.Length > 28 ? n[..28] : n;
+    }
+
+    public LyricsImportPreview PreviewLyricsImport(string path)
+    {
+        var p = new LyricsImportPreview { FilePath = path, FileFound = File.Exists(path) };
+        if (!p.FileFound) return p;
+
+        using var conn = GetConnection();
+        var byTitle = new Dictionary<string, List<int>>();
+        var byFirst = new Dictionary<string, List<int>>();
+        var info = new Dictionary<int, (string Title, string People)>();
+        void Add(Dictionary<string, List<int>> d, string k, int id)
+        {
+            if (k.Length < 6) return;
+            if (!d.TryGetValue(k, out var l)) d[k] = l = new List<int>();
+            if (!l.Contains(id)) l.Add(id);
+        }
+        var tc = conn.CreateCommand();
+        tc.CommandText = "SELECT id, title, first_line, author, translator FROM texts";
+        using (var r = tc.ExecuteReader())
+            while (r.Read())
+            {
+                var id = r.GetInt32(0);
+                var title = r.IsDBNull(1) ? "" : r.GetString(1);
+                Add(byTitle, NormTitle(title), id);
+                Add(byFirst, FirstLineKey(r.IsDBNull(2) ? "" : r.GetString(2)), id);
+                Add(byFirst, FirstLineKey(title), id);
+                info[id] = (title, (r.IsDBNull(3) ? "" : Convert.ToString(r.GetValue(3))) + " " + (r.IsDBNull(4) ? "" : r.GetString(4)));
+            }
+        var withWords = new HashSet<int>();
+        var wc = conn.CreateCommand();
+        wc.CommandText = "SELECT DISTINCT text_id FROM text_lyrics";
+        using (var r = wc.ExecuteReader()) while (r.Read()) withWords.Add(r.GetInt32(0));
+
+        var claimed = new Dictionary<int, int>();
+        var lineNo = 0;
+        foreach (var line in File.ReadLines(path))
+        {
+            lineNo++;
+            if (string.IsNullOrWhiteSpace(line)) continue;
+            var e = JsonDocument.Parse(line).RootElement.Clone();
+            var row = new LyricsImportRow
+            {
+                Line = lineNo, Record = e, Title = J(e, "title"), Page = J(e, "oh_page"), Credit = J(e, "words_credit"),
+                Stanzas = e.TryGetProperty("stanzas", out var st) ? st.GetArrayLength() : 0,
+            };
+            if (e.TryGetProperty("flags", out var fl))
+                foreach (var f in fl.EnumerateArray()) row.Flags.Add(f.GetString() ?? "");
+            p.Rows.Add(row);
+
+            if (!(e.TryGetProperty("public_domain", out var pd) && pd.ValueKind == JsonValueKind.True))
+            { row.Status = "not_pd"; row.Note = "the hymnal doesn't mark these words public domain"; continue; }
+            if (row.Stanzas == 0) { row.Status = "empty"; continue; }
+
+            var first = "";
+            try { first = st[0].GetProperty("lines")[0].GetString() ?? ""; } catch { }
+            var cands = new List<int>();
+            if (byTitle.TryGetValue(NormTitle(row.Title), out var a)) cands.AddRange(a);
+            if (byFirst.TryGetValue(FirstLineKey(first), out var b)) cands.AddRange(b);
+            cands = cands.Distinct().ToList();
+            if (cands.Count > 1)
+            {
+                var agree = cands.Where(id => AuthorAgree(row.Credit, info[id].People)).ToList();
+                if (agree.Count == 1) cands = agree;
+            }
+            if (cands.Count == 0) { row.Status = "missing"; continue; }
+            if (cands.Count > 1)
+            {
+                row.Status = "ambiguous";
+                row.Note = string.Join("; ", cands.Take(4).Select(id => $"#{id} {info[id].Title}"));
+                continue;
+            }
+            row.TextId = cands[0];
+            row.DbTitle = info[row.TextId].Title;
+            if (claimed.TryGetValue(row.TextId, out var other))
+            { row.Status = "ambiguous"; row.Note = $"same hymn as file line {other}"; continue; }
+            claimed[row.TextId] = lineNo;
+            row.Status = withWords.Contains(row.TextId) ? "has_words" : "ok";
+        }
+        return p;
+    }
+
+    // Imports every "ok" row as draft stanzas citing the given source. Returns the number of hymns loaded.
+    public int RunLyricsImport(string path, int sourceId)
+    {
+        var src = GetLyricSource(sourceId) ?? throw new ArgumentException("Pick the source the file was taken from.");
+        var preview = PreviewLyricsImport(path);
+        using var conn = GetConnection();
+        using var tx = conn.BeginTransaction();
+        var n = 0;
+        foreach (var row in preview.Rows.Where(r => r.Status == "ok"))
+        {
+            var e = row.Record;
+            var pages = e.TryGetProperty("oh_pages", out var ps) ? ps.EnumerateArray().Select(x => x.GetString() ?? "").ToList() : new List<string>();
+            var reference = pages.Count > 1 ? $"pp. {pages[0]}–{pages[^1]}" : $"p. {row.Page}";
+            var note = $"Imported from {src.Title}, {reference}.";
+            if (row.Flags.Count > 0) note += " Check: " + string.Join(", ", row.Flags.Select(FlagText)) + ".";
+
+            void Insert(int no, bool refrain, string content)
+            {
+                var c = conn.CreateCommand();
+                c.Transaction = tx;
+                c.CommandText = @"INSERT OR IGNORE INTO text_lyrics (text_id, stanza_no, is_refrain, content, source_id, source_ref, status, published, import_note)
+                                  VALUES ($t, $n, $r, $c, $s, $ref, 'draft', 1, $note)";
+                c.Parameters.AddWithValue("$t", row.TextId);
+                c.Parameters.AddWithValue("$n", no);
+                c.Parameters.AddWithValue("$r", refrain ? 1 : 0);
+                c.Parameters.AddWithValue("$c", content);
+                c.Parameters.AddWithValue("$s", sourceId);
+                c.Parameters.AddWithValue("$ref", reference);
+                c.Parameters.AddWithValue("$note", note);
+                c.ExecuteNonQuery();
+            }
+            foreach (var st in e.GetProperty("stanzas").EnumerateArray())
+            {
+                var lines = st.GetProperty("lines").EnumerateArray().Select(x => x.GetString() ?? "").Where(x => x.Length > 0);
+                Insert(st.GetProperty("n").GetInt32(), false, string.Join("\n", lines));
+            }
+            if (e.TryGetProperty("refrain", out var rf) && rf.GetArrayLength() > 0)
+                Insert(1, true, string.Join("\n", rf.EnumerateArray().Select(x => x.GetString() ?? "")));
+            n++;
+        }
+        tx.Commit();
+        return n;
+    }
+
+    public static string FlagText(string f) => f switch
+    {
+        "line_breaks_guessed" => "line breaks guessed (syllables didn't fit the meter)",
+        "stanza_lengths_differ" => "stanzas have different lengths",
+        "row_count_mismatch" => "some music lines had fewer stanza rows than stanzas",
+        "shared_row" => "a line sung by all stanzas (shown as refrain, after stanza 1)",
+        "text_block_stanzas" => "some stanzas printed below the music",
+        "no_words_found" => "no words found",
+        "not_public_domain_per_open_hymnal" => "not marked public domain",
+        _ => f,
+    };
+}

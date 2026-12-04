@@ -1,0 +1,79 @@
+@page "/admin/import-lyrics"
+@model LutheranMusicLibrary.Web.Pages.Admin.ImportLyricsModel
+@{
+    ViewData["Title"] = "Import hymn words";
+    var rows = Model.Preview.Rows;
+    var ok = rows.Where(r => r.Status == "ok").ToList();
+    var groups = new[] { ("ambiguous", "More than one hymn could match"), ("missing", "No matching hymn in your database"),
+                         ("has_words", "Already has words (skipped, so your proofreading isn't overwritten)"),
+                         ("not_pd", "Not marked public domain in the hymnal (never imported)"), ("empty", "No words found in the PDF") };
+}
+
+<p class="crumbs"><a href="/admin">All tables</a> › <a href="/admin/lyrics">hymn words &amp; copyright</a> › import</p>
+<h1>Import hymn words</h1>
+<p class="muted">Loads words extracted from a hymnal PDF (<code>import-data/*_words.jsonl</code>) into <code>text_lyrics</code> as <strong>drafts</strong>.
+Nothing shows on the site until you proofread a hymn against the page in <a href="/admin/lyrics">the editor</a> and mark it verified.
+Hymns are matched by title or first line; when several fit, the author or translator in the hymnal's credit decides.</p>
+
+@if (Model.Error != null) { <div class="err">@Model.Error</div> }
+@if (Model.Message != null) { <div class="ok">@Model.Message Open one from the <a href="/admin/lyrics?status=words">hymns with words</a> list to proofread it.</div> }
+
+<form method="get" class="toolbar">
+    <select name="file">
+        @foreach (var f in Model.Files) { <option value="@f" selected="@(f == Model.File)">@f</option> }
+    </select>
+    <button type="submit" class="btn secondary">Show</button>
+</form>
+
+@if (!Model.Preview.FileFound)
+{
+    <div class="err">Couldn't find <code>@Model.Preview.FilePath</code>.</div>
+}
+else
+{
+    <div class="note">In the file: <strong>@rows.Count</strong> hymns. Ready to import: <strong>@ok.Count</strong>.
+        @foreach (var (k, label) in groups) { var c = rows.Count(r => r.Status == k); if (c > 0) { <span>· @label.Split(" (")[0]: @c </span> } }
+    </div>
+    @if (ok.Count > 0)
+    {
+        <form method="post" asp-route-file="@Model.File" class="form-card">
+            @if (Model.Sources.Count == 0)
+            {
+                <div class="err">Add the hymnal as a source on the <a href="/admin/lyrics">words &amp; copyright page</a> first.</div>
+            }
+            else
+            {
+                <div class="field"><label>Source these words come from</label>
+                    <select name="sourceId">@foreach (var s in Model.Sources) { <option value="@s.Id">@s.Citation</option> }</select></div>
+                <button type="submit" class="btn">Import @ok.Count hymns as drafts</button> <span class="muted">A safety copy of the database is saved first.</span>
+            }
+        </form>
+        <h2>Ready to import</h2>
+        <div class="scroll"><table class="grid">
+            <thead><tr><th>Page</th><th>In the hymnal</th><th>Your hymn</th><th>Stanzas</th><th>To check while proofreading</th></tr></thead>
+            <tbody>
+            @foreach (var r in ok)
+            {
+                <tr><td>@r.Page</td><td>@r.Title</td><td><a href="/admin/lyrics/@r.TextId">#@r.TextId @r.DbTitle</a></td><td>@r.Stanzas</td>
+                    <td>@string.Join("; ", r.Flags.Select(DatabaseService.FlagText))</td></tr>
+            }
+            </tbody>
+        </table></div>
+    }
+    @foreach (var (k, label) in groups)
+    {
+        var list = rows.Where(r => r.Status == k).ToList();
+        if (list.Count == 0) { continue; }
+        <h2>@label</h2>
+        <div class="scroll"><table class="grid">
+            <thead><tr><th>Page</th><th>In the hymnal</th><th>Words credit</th><th>Note</th></tr></thead>
+            <tbody>
+            @foreach (var r in list)
+            {
+                <tr><td>@r.Page</td><td>@r.Title</td><td>@r.Credit</td>
+                    <td>@if (r.TextId > 0) {<a href="/admin/lyrics/@r.TextId">#@r.TextId @r.DbTitle</a>} @r.Note</td></tr>
+            }
+            </tbody>
+        </table></div>
+    }
+}

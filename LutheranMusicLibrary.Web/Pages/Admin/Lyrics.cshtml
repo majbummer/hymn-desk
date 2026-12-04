@@ -11,7 +11,7 @@
 <h1>Hymn words &amp; copyright</h1>
 <p class="muted">Words go in the table <code>text_lyrics</code>, one row per stanza, each citing a source from <code>lyric_sources</code>.
 A hymn page prints the words only when the hymn is marked public domain and every stanza is <strong>verified</strong>, published,
-and copied from a source published in @o.Cutoff or earlier. Hymns marked “under copyright” get a short note pointing to the hymnals instead.
+and copied from a source that is public domain: published in @o.Cutoff or earlier, or an edition whose publisher marks the words public domain. Hymns marked “under copyright” get a short note pointing to the hymnals instead.
 The cutoff year moves forward by itself each 1 January.</p>
 
 @if (Model.Error != null) { <div class="err">@Model.Error</div> }
@@ -36,16 +36,17 @@ The cutoff year moves forward by itself each 1 January.</p>
 </form>
 
 <h2>2. Sources</h2>
+<p><a class="btn secondary" href="/admin/import-lyrics">Import words from a hymnal file</a></p>
 @if (o.Sources.Count > 0)
 {
     <div class="scroll"><table class="grid">
-        <thead><tr><th>ID</th><th>Title</th><th>Year</th><th>Publisher</th><th>Stanzas</th><th></th></tr></thead>
+        <thead><tr><th>ID</th><th>Title</th><th>Year</th><th>Publisher</th><th>Stanzas</th><th>PDF on this PC</th><th></th></tr></thead>
         <tbody>
         @foreach (var s in o.Sources)
         {
             <tr><td>@s.Id</td><td>@if (!string.IsNullOrEmpty(s.Url)) {<a href="@s.Url" target="_blank" rel="noopener">@s.Title</a>} else {@s.Title}</td>
-                <td>@s.Year</td><td>@s.Publisher</td><td>@s.Rows</td>
-                <td>@if (s.Year == null || s.Year > o.Cutoff) {<span class="null">too recent / no year: its words won't show publicly</span>}</td></tr>
+                <td>@s.Year</td><td>@s.Publisher</td><td>@s.Rows</td><td>@s.LocalFile@(s.PdfPageOffset != 0 ? $" (PDF page = printed + {s.PdfPageOffset})" : "")</td>
+                <td>@if (s.DeclaredPublicDomain) {<span>publisher marks the words public domain</span>} else if (!s.CountsAsPublicDomain(o.Cutoff)) {<span class="null">too recent / no year: its words won't show publicly</span>}</td></tr>
         }
         </tbody>
     </table></div>
@@ -57,6 +58,12 @@ The cutoff year moves forward by itself each 1 January.</p>
     <div class="field"><label>Publisher</label><input name="publisher" style="width:100%" placeholder="e.g. Concordia Publishing House, St. Louis" /></div>
     <div class="field"><label>Link (optional)</label><input name="url" style="width:100%" placeholder="e.g. a Hymnary.org hymnal page or a scan" /></div>
     <div class="field"><label>Notes (optional)</label><input name="notes" style="width:100%" /></div>
+    <div class="field"><label><input type="checkbox" name="declaredPublicDomain" value="true" /> The publisher marks the words in this edition public domain</label>
+        <div class="hint">For a modern edition such as the Open Hymnal, which states “copyright: public domain” on each hymn. Its words can then show even though the edition is recent, as long as the hymn is also public domain by your own dates.</div></div>
+    <div class="field"><label>PDF on this PC (optional)</label><input name="localFile" style="width:100%" placeholder="H:\Root\Music\Hymnals\OpenHymnal2026.11.pdf" />
+        <div class="hint">Shown beside the editor, open at the cited page, so you can proofread line by line.</div></div>
+    <div class="field"><label>PDF page minus printed page</label><input name="pdfPageOffset" type="number" value="0" />
+        <div class="hint">If printed page 37 is page 38 of the PDF, enter 1.</div></div>
     <button type="submit" class="btn secondary">Add source</button>
 </form>
 

@@ -12,7 +12,9 @@ using Microsoft.Data.Sqlite;
 //   the automatic pass never overwrites a manual choice.
 //
 // The public hymn page prints the words only when every row for the hymn passes all of these: the hymn is
-// public_domain, the row is verified and published, and its source was itself published in or before the cutoff year.
+// public_domain, the row is verified and published, and its source was either published in or before the cutoff
+// year or is marked public_domain_declared (an edition whose publisher marks the words public domain, such as the
+// Open Hymnal; only hymns it marks public domain are imported from it).
 // The cutoff follows US law (published 95 years ago or earlier, counted to 1 January), so it moves on its own
 // each New Year: 1930 in 2026, 1931 in 2027.
 
@@ -24,7 +26,11 @@ public class LyricSource
     public string Publisher { get; set; } = "";
     public string Url { get; set; } = "";
     public string Notes { get; set; } = "";
+    public bool DeclaredPublicDomain { get; set; }
+    public string LocalFile { get; set; } = "";      // a PDF on this PC, shown beside the editor for proofreading
+    public int PdfPageOffset { get; set; }            // PDF page = printed page + offset
     public int Rows { get; set; }
+    public bool CountsAsPublicDomain(int cutoff) => DeclaredPublicDomain || (Year is int y && y <= cutoff);
     public string Citation => Title + (Year.HasValue ? $" ({Year})" : "");
 }
 
@@ -37,6 +43,7 @@ public class LyricStanza
     public string SourceRef { get; set; } = "";
     public string Status { get; set; } = "draft";
     public bool Published { get; set; } = true;
+    public string ImportNote { get; set; } = "";
 }
 
 public class HymnWords
@@ -104,7 +111,10 @@ public partial class DatabaseService
                     year INTEGER,
                     publisher TEXT,
                     url TEXT,
-                    notes TEXT
+                    notes TEXT,
+                    public_domain_declared INTEGER NOT NULL DEFAULT 0,
+                    local_file TEXT,
+                    pdf_page_offset INTEGER NOT NULL DEFAULT 0
                 );
                 CREATE TABLE IF NOT EXISTS text_lyrics (
                     id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -116,10 +126,14 @@ public partial class DatabaseService
                     source_ref TEXT,
                     status TEXT NOT NULL DEFAULT 'draft',
                     published INTEGER NOT NULL DEFAULT 1,
+                    import_note TEXT,
                     UNIQUE (text_id, stanza_no, is_refrain)
                 );
                 CREATE INDEX IF NOT EXISTS ix_text_lyrics_text ON text_lyrics(text_id);";
             c.ExecuteNonQuery();
+            AddMissingColumns(conn, "lyric_sources", ("public_domain_declared", "INTEGER NOT NULL DEFAULT 0"),
+                              ("local_file", "TEXT"), ("pdf_page_offset", "INTEGER NOT NULL DEFAULT 0"));
+            AddMissingColumns(conn, "text_lyrics", ("import_note", "TEXT"));
 
             var t = conn.CreateCommand();
             t.CommandText = "SELECT COUNT(*) FROM sqlite_master WHERE type = 'table' AND name = 'texts'";
@@ -142,6 +156,21 @@ public partial class DatabaseService
         }
     }
 
+    private static void AddMissingColumns(SqliteConnection conn, string table, params (string Name, string Type)[] cols)
+    {
+        var have = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        var p = conn.CreateCommand();
+        p.CommandText = $"PRAGMA table_info({table})";
+        using (var r = p.ExecuteReader()) while (r.Read()) have.Add(r.GetString(1));
+        foreach (var (name, type) in cols)
+        {
+            if (have.Contains(name)) continue;
+            var a = conn.CreateCommand();
+            a.CommandText = $"ALTER TABLE {table} ADD COLUMN {name} {type}";
+            a.ExecuteNonQuery();
+        }
+    }
+
     // ── Public hymn page ──────────────────────────────────────────────────────
 
     public HymnWords GetHymnWords(int textId)
@@ -160,7 +189,7 @@ public partial class DatabaseService
             var rows = new List<(LyricStanza Row, LyricSource? Src)>();
             var c = conn.CreateCommand();
             c.CommandText = @"SELECT l.stanza_no, l.is_refrain, l.content, l.source_id, l.source_ref, l.status, l.published,
-                                     s.id, s.title, s.year, s.publisher, s.url
+                                     s.id, s.title, s.year, s.publisher, s.url, s.public_domain_declared
                               FROM text_lyrics l LEFT JOIN lyric_sources s ON s.id = l.source_id
                               WHERE l.text_id = $id ORDER BY l.stanza_no, l.is_refrain";
             c.Parameters.AddWithValue("$id", textId);
@@ -178,6 +207,7 @@ public partial class DatabaseService
                         Id = r.GetInt32(7), Title = r.IsDBNull(8) ? "" : r.GetString(8),
                         Year = r.IsDBNull(9) ? null : r.GetInt32(9),
                         Publisher = r.IsDBNull(10) ? "" : r.GetString(10), Url = r.IsDBNull(11) ? "" : r.GetString(11),
+                        DeclaredPublicDomain = !r.IsDBNull(12) && r.GetInt64(12) == 1,
                     };
                     rows.Add((row, src));
                 }
@@ -185,7 +215,7 @@ public partial class DatabaseService
             // All or nothing: a hymn with any stanza that isn't cleared shows no words at all.
             var cutoff = PublicDomainCutoffYear;
             bool Cleared((LyricStanza Row, LyricSource? Src) x) =>
-                x.Row.Status == "verified" && x.Row.Published && x.Src?.Year is int y && y <= cutoff;
+                x.Row.Status == "verified" && x.Row.Published && x.Src != null && x.Src.CountsAsPublicDomain(cutoff);
             if (rows.Count == 0 || !rows.All(Cleared)) return w;
 
             w.Stanzas = rows.Select(x => x.Row).ToList();
@@ -223,7 +253,8 @@ public partial class DatabaseService
         o.HymnsShown = (int)Count($@"SELECT COUNT(*) FROM (SELECT l.text_id FROM text_lyrics l
                                      JOIN texts t ON t.id = l.text_id LEFT JOIN lyric_sources s ON s.id = l.source_id
                                      WHERE t.copyright_status = 'public_domain' GROUP BY l.text_id
-                                     HAVING SUM(l.status <> 'verified' OR l.published <> 1 OR s.year IS NULL OR s.year > {o.Cutoff}) = 0)");
+                                     HAVING SUM(l.status <> 'verified' OR l.published <> 1 OR s.id IS NULL
+                                                OR (COALESCE(s.public_domain_declared, 0) = 0 AND (s.year IS NULL OR s.year > {o.Cutoff}))) = 0)");
         if (Count("SELECT COUNT(*) FROM sqlite_master WHERE type = 'table' AND name = 'stanzas'") > 0)
             o.OldStanzaRows = Count("SELECT COUNT(*) FROM stanzas");
         o.Sources = GetLyricSources(conn);
@@ -237,7 +268,8 @@ public partial class DatabaseService
         var list = new List<LyricSource>();
         var c = conn.CreateCommand();
         c.CommandText = @"SELECT s.id, s.title, s.year, s.publisher, s.url, s.notes,
-                                 (SELECT COUNT(*) FROM text_lyrics l WHERE l.source_id = s.id)
+                                 (SELECT COUNT(*) FROM text_lyrics l WHERE l.source_id = s.id),
+                                 s.public_domain_declared, s.local_file, s.pdf_page_offset
                           FROM lyric_sources s ORDER BY s.year, s.title";
         using var r = c.ExecuteReader();
         while (r.Read())
@@ -246,16 +278,23 @@ public partial class DatabaseService
                 Id = r.GetInt32(0), Title = r.GetString(1), Year = r.IsDBNull(2) ? null : r.GetInt32(2),
                 Publisher = r.IsDBNull(3) ? "" : r.GetString(3), Url = r.IsDBNull(4) ? "" : r.GetString(4),
                 Notes = r.IsDBNull(5) ? "" : r.GetString(5), Rows = r.GetInt32(6),
+                DeclaredPublicDomain = !r.IsDBNull(7) && r.GetInt64(7) == 1,
+                LocalFile = r.IsDBNull(8) ? "" : r.GetString(8), PdfPageOffset = r.IsDBNull(9) ? 0 : r.GetInt32(9),
             });
         return list;
     }
 
-    public void AddLyricSource(string title, int? year, string publisher, string url, string notes)
+    public void AddLyricSource(string title, int? year, string publisher, string url, string notes,
+                               bool declaredPublicDomain = false, string localFile = "", int pdfPageOffset = 0)
     {
         if (string.IsNullOrWhiteSpace(title)) throw new ArgumentException("A source needs a title.");
         using var conn = GetConnection();
         var c = conn.CreateCommand();
-        c.CommandText = "INSERT INTO lyric_sources (title, year, publisher, url, notes) VALUES ($t, $y, $p, $u, $n)";
+        c.CommandText = @"INSERT INTO lyric_sources (title, year, publisher, url, notes, public_domain_declared, local_file, pdf_page_offset)
+                          VALUES ($t, $y, $p, $u, $n, $d, $f, $o)";
+        c.Parameters.AddWithValue("$d", declaredPublicDomain ? 1 : 0);
+        c.Parameters.AddWithValue("$f", localFile?.Trim().Trim('"') ?? "");
+        c.Parameters.AddWithValue("$o", pdfPageOffset);
         c.Parameters.AddWithValue("$t", title.Trim());
         c.Parameters.AddWithValue("$y", (object?)year ?? DBNull.Value);
         c.Parameters.AddWithValue("$p", publisher?.Trim() ?? "");
@@ -376,7 +415,7 @@ public partial class DatabaseService
         b.Parameters.AddWithValue("$id", textId);
         basis = b.ExecuteScalar() as string ?? "";
         var c = conn.CreateCommand();
-        c.CommandText = @"SELECT stanza_no, is_refrain, content, source_id, source_ref, status, published
+        c.CommandText = @"SELECT stanza_no, is_refrain, content, source_id, source_ref, status, published, import_note
                           FROM text_lyrics WHERE text_id = $id ORDER BY stanza_no, is_refrain";
         c.Parameters.AddWithValue("$id", textId);
         using var r = c.ExecuteReader();
@@ -385,6 +424,7 @@ public partial class DatabaseService
             {
                 StanzaNo = r.GetInt32(0), IsRefrain = r.GetInt64(1) == 1, Content = r.GetString(2), SourceId = r.GetInt32(3),
                 SourceRef = r.IsDBNull(4) ? "" : r.GetString(4), Status = r.GetString(5), Published = r.GetInt64(6) == 1,
+                ImportNote = r.IsDBNull(7) ? "" : r.GetString(7),
             });
         return (basis, rows);
     }
@@ -434,6 +474,14 @@ public partial class DatabaseService
             s.Parameters.AddWithValue("$id", sourceId);
             if (Convert.ToInt32(s.ExecuteScalar()) == 0) throw new ArgumentException("Pick the source these words come from.");
         }
+        var keepNote = "";
+        if (status != "verified")
+        {
+            var nq = conn.CreateCommand();
+            nq.CommandText = "SELECT import_note FROM text_lyrics WHERE text_id = $id AND import_note <> '' LIMIT 1";
+            nq.Parameters.AddWithValue("$id", textId);
+            keepNote = nq.ExecuteScalar() as string ?? "";
+        }
         using var tx = conn.BeginTransaction();
         var d = conn.CreateCommand();
         d.Transaction = tx;
@@ -444,8 +492,9 @@ public partial class DatabaseService
         {
             var c = conn.CreateCommand();
             c.Transaction = tx;
-            c.CommandText = @"INSERT INTO text_lyrics (text_id, stanza_no, is_refrain, content, source_id, source_ref, status, published)
-                              VALUES ($t, $n, $r, $c, $s, $ref, $st, $p)";
+            c.CommandText = @"INSERT INTO text_lyrics (text_id, stanza_no, is_refrain, content, source_id, source_ref, status, published, import_note)
+                              VALUES ($t, $n, $r, $c, $s, $ref, $st, $p, $note)";
+            c.Parameters.AddWithValue("$note", keepNote);
             c.Parameters.AddWithValue("$t", textId);
             c.Parameters.AddWithValue("$n", r.StanzaNo);
             c.Parameters.AddWithValue("$r", r.IsRefrain ? 1 : 0);

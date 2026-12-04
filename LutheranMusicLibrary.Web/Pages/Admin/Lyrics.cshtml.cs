@@ -26,9 +26,17 @@ public class LyricsModel : PageModel
         return Page();
     }
 
-    public IActionResult OnPostAddSource(string title, int? year, string publisher, string url, string notes)
+    public IActionResult OnPostAddSource(string title, int? year, string publisher, string url, string notes,
+                                         bool declaredPublicDomain, string localFile, int pdfPageOffset)
     {
-        Run(() => { _admin.Backup(); _db.AddLyricSource(title, year, publisher, url, notes); Message = $"Added source “{title}”."; });
+        Run(() =>
+        {
+            if (!string.IsNullOrWhiteSpace(localFile) && !System.IO.File.Exists(localFile.Trim().Trim('"')))
+                throw new ArgumentException($"Couldn't find the file {localFile}.");
+            _admin.Backup();
+            _db.AddLyricSource(title, year, publisher, url, notes, declaredPublicDomain, localFile, pdfPageOffset);
+            Message = $"Added source “{title}”.";
+        });
         return Page();
     }
 
