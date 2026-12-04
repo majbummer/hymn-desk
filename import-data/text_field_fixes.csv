@@ -1960,6 +1960,10 @@
 1517,,"To Your Temple, Lord, I Come",origin,Sweden,,apply,No translator: an English original by James Montgomery (credits corrected in PRs #14-#19). The old value came with the wrong credit. Origin cleared until it can be sourced.
 1656,,You Are the Way; Through You Alone,language,Danish,English,apply,No translator: an English original by George Washington Doane (credits corrected in PRs #14-#19). The old value came with the wrong credit.
 1656,,You Are the Way; Through You Alone,origin,Denmark,,apply,No translator: an English original by George Washington Doane (credits corrected in PRs #14-#19). The old value came with the wrong credit. Origin cleared until it can be sourced.
+182,667,Cantate Domino,author,Nikolai Frederik Severin Grundtvig,,apply,"Hymnary.org, LH1941 #667: the text is Psalm 98 with no author or translator. Grundtvig and his dates were never sourced; cleared."
+182,667,Cantate Domino,author_dates,1783-1872,,apply,"Hymnary.org, LH1941 #667: the text is Psalm 98 with no author or translator. Grundtvig and his dates were never sourced; cleared."
+182,667,Cantate Domino,year,1837,,apply,"Hymnary.org, LH1941 #667: the text is Psalm 98 with no author or translator. Grundtvig and his dates were never sourced; cleared."
+606,526,"In God, My Faithful God",author_dates,1825-1897,,apply,"Sources say nothing is known of Sigismund Weingärtner (ascribed, c. 1607); the dates 1825-1897 were never sourced; cleared."
 2258,,All Glory Laud and Honor,translator_year,,1851,apply,Hymnary.org instances (e.g. hymnary.org/hymn/HSS1966/106) give John Mason Neale (1851); Open Hymnal 2026.11 p. 110 agrees. Hymnary's text page says 1854.
 1945,,All Hail the Power of Jesus' Name,author,,Edward Perronet,apply,Hymnary.org text page: Edward Perronet (1780); Open Hymnal p. 186.
 1945,,All Hail the Power of Jesus' Name,year,,1780,apply,"Hymnary.org text page: Edward Perronet (1780); first stanza printed in Gospel Magazine Nov. 1779, the full hymn April 1780."
