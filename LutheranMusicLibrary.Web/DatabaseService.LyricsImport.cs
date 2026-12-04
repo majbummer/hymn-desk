@@ -3,7 +3,7 @@ using Microsoft.Data.Sqlite;
 
 // Loads hymn words extracted from a hymnal PDF (import-data/*_words.jsonl, one hymn per line) as DRAFTS.
 // Each record: title, oh_page, words_credit, public_domain, stanzas [{n, lines[]}], refrain [lines], flags [].
-// Matching to your texts: same title, or same first line; when more than one hymn fits, the author/translator
+// Matching to your texts: same title (or one of the hymnal's "also known as" titles), or same first line; when more than one hymn fits, the author/translator
 // named in the file's "Words:" credit has to agree with exactly one. Anything else is reported, never guessed.
 // Hymns that already have words are skipped, so a re-import never overwrites your proofreading.
 
@@ -36,7 +36,7 @@ public partial class DatabaseService
     private static string FirstLineKey(string? s)
     {
         var n = NormTitle(s);
-        return n.Length > 28 ? n[..28] : n;
+        return n.Length > 24 ? n[..24] : n;
     }
 
     public LyricsImportPreview PreviewLyricsImport(string path)
@@ -50,7 +50,7 @@ public partial class DatabaseService
         var info = new Dictionary<int, (string Title, string People)>();
         void Add(Dictionary<string, List<int>> d, string k, int id)
         {
-            if (k.Length < 6) return;
+            if (k.Length < 10) return;
             if (!d.TryGetValue(k, out var l)) d[k] = l = new List<int>();
             if (!l.Contains(id)) l.Add(id);
         }
@@ -94,7 +94,14 @@ public partial class DatabaseService
             var first = "";
             try { first = st[0].GetProperty("lines")[0].GetString() ?? ""; } catch { }
             var cands = new List<int>();
-            if (byTitle.TryGetValue(NormTitle(row.Title), out var a)) cands.AddRange(a);
+            var names = new List<string> { row.Title };
+            if (e.TryGetProperty("also_known_as", out var aka))
+                names.AddRange(aka.EnumerateArray().Select(x => x.GetString() ?? ""));
+            foreach (var name in names)
+            {
+                if (byTitle.TryGetValue(NormTitle(name), out var a)) cands.AddRange(a);
+                if (byFirst.TryGetValue(FirstLineKey(name), out var a2)) cands.AddRange(a2);
+            }
             if (byFirst.TryGetValue(FirstLineKey(first), out var b)) cands.AddRange(b);
             cands = cands.Distinct().ToList();
             if (cands.Count > 1)
