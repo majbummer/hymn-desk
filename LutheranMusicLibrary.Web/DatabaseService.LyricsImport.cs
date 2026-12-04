@@ -145,6 +145,10 @@ public partial class DatabaseService
             var reference = pages.Count > 1 ? $"pp. {pages[0]}–{pages[^1]}" : $"p. {row.Page}";
             var note = $"Imported from {src.Title}, {reference}.";
             if (row.Flags.Count > 0) note += " Check: " + string.Join(", ", row.Flags.Select(FlagText)) + ".";
+            var corrected = Strings(e, "corrections");
+            if (corrected.Count > 0) note += " Misprints corrected: " + string.Join(", ", corrected) + ".";
+            var odd = Strings(e, "check_words");
+            if (odd.Count > 0) note += " Unusual words (possibly split syllables): " + string.Join(", ", odd) + ".";
 
             void Insert(int no, bool refrain, string content)
             {
@@ -174,6 +178,11 @@ public partial class DatabaseService
         return n;
     }
 
+    private static List<string> Strings(JsonElement e, string name) =>
+        e.TryGetProperty(name, out var a) && a.ValueKind == JsonValueKind.Array
+            ? a.EnumerateArray().Select(x => x.GetString() ?? "").Where(x => x.Length > 0).ToList()
+            : new List<string>();
+
     public static string FlagText(string f) => f switch
     {
         "line_breaks_guessed" => "line breaks guessed (syllables didn't fit the meter)",
@@ -182,6 +191,7 @@ public partial class DatabaseService
         "shared_row" => "a line sung by all stanzas (shown as refrain, after stanza 1)",
         "text_block_stanzas" => "some stanzas printed below the music",
         "no_words_found" => "no words found",
+        "prose_dropped" => "a note printed on the page was left out",
         "not_public_domain_per_open_hymnal" => "not marked public domain",
         _ => f,
     };
