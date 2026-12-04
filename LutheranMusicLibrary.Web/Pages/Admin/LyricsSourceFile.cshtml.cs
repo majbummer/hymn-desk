@@ -15,6 +15,6 @@ public class LyricsSourceFileModel : PageModel
         if (src == null || string.IsNullOrWhiteSpace(src.LocalFile)) return NotFound();
         var path = Path.GetFullPath(src.LocalFile);
         if (!path.EndsWith(".pdf", StringComparison.OrdinalIgnoreCase) || !System.IO.File.Exists(path)) return NotFound();
-        return PhysicalFile(path, "application/pdf", enableRangeProcessing: true);
+        return new PhysicalFileResult(path, "application/pdf") { EnableRangeProcessing = true };
     }
 }
