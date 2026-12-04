@@ -48,6 +48,7 @@ public partial class DatabaseService
         var byTitle = new Dictionary<string, List<int>>();
         var byFirst = new Dictionary<string, List<int>>();
         var info = new Dictionary<int, (string Title, string People)>();
+        var credits = new Dictionary<int, (string Author, string Translator)>();
         void Add(Dictionary<string, List<int>> d, string k, int id)
         {
             if (k.Length < 10) return;
@@ -64,14 +65,17 @@ public partial class DatabaseService
                 Add(byTitle, NormTitle(title), id);
                 Add(byFirst, FirstLineKey(r.IsDBNull(2) ? "" : r.GetString(2)), id);
                 Add(byFirst, FirstLineKey(title), id);
-                info[id] = (title, (r.IsDBNull(3) ? "" : Convert.ToString(r.GetValue(3))) + " " + (r.IsDBNull(4) ? "" : r.GetString(4)));
+                var au = r.IsDBNull(3) ? "" : Convert.ToString(r.GetValue(3)) ?? "";
+                var tr = r.IsDBNull(4) ? "" : r.GetString(4);
+                info[id] = (title, au + " " + tr);
+                credits[id] = (au, tr);
             }
         var withWords = new HashSet<int>();
         var wc = conn.CreateCommand();
         wc.CommandText = "SELECT DISTINCT text_id FROM text_lyrics";
         using (var r = wc.ExecuteReader()) while (r.Read()) withWords.Add(r.GetInt32(0));
 
-        var claimed = new Dictionary<int, int>();
+        var claimed = new Dictionary<int, (int Line, int Fit, LyricsImportRow Row)>();
         var lineNo = 0;
         foreach (var line in File.ReadLines(path))
         {
@@ -122,9 +126,20 @@ public partial class DatabaseService
             }
             row.TextId = cands[0];
             row.DbTitle = info[row.TextId].Title;
+            // Same title isn't enough: the words must be the translation (or author) your record describes.
+            var (fit, why) = CreditFit(row.Credit, credits[row.TextId].Author, credits[row.TextId].Translator);
+            if (fit == 0) { row.Status = "different"; row.Note = why; continue; }
+            if (fit == 1) row.Flags.Add("composite_check");
             if (claimed.TryGetValue(row.TextId, out var other))
-            { row.Status = "ambiguous"; row.Note = $"same hymn as file line {other}"; continue; }
-            claimed[row.TextId] = lineNo;
+            {
+                if (fit > other.Fit)
+                {   // this printing fits the record better than the one found first
+                    other.Row.Status = "ambiguous";
+                    other.Row.Note = $"same hymn as file line {lineNo}, whose credit fits your record better";
+                }
+                else { row.Status = "ambiguous"; row.Note = $"same hymn as file line {other.Line}"; continue; }
+            }
+            claimed[row.TextId] = (lineNo, fit, row);
             row.Status = withWords.Contains(row.TextId) ? "has_words" : "ok";
         }
         return p;
@@ -178,6 +193,21 @@ public partial class DatabaseService
         return n;
     }
 
+    // 2 = the credit names your record's translator (or author, for an original text); 1 = your record says
+    // "composite translation" and the hymnal names someone specific; 0 = the credit names someone else.
+    private static (int Fit, string Why) CreditFit(string credit, string author, string translator)
+    {
+        static bool Vague(string s) => s.Length == 0 || System.Text.RegularExpressions.Regex.IsMatch(s, @"^(unknown|anonymous|anon\.?|various)$", System.Text.RegularExpressions.RegexOptions.IgnoreCase);
+        var tr = (translator ?? "").Trim();
+        if (tr.Contains("composite", StringComparison.OrdinalIgnoreCase))
+            return credit.Contains("composite", StringComparison.OrdinalIgnoreCase) ? (2, "") : (1, "");
+        if (!Vague(tr))
+            return AuthorAgree(credit, tr) ? (2, "") : (0, $"your record: tr. {tr}; the hymnal: {credit}");
+        var au = (author ?? "").Trim();
+        if (Vague(au) || AuthorAgree(credit, au)) return (2, "");
+        return (0, $"your record: {au}; the hymnal: {credit}");
+    }
+
     private static List<string> Strings(JsonElement e, string name) =>
         e.TryGetProperty(name, out var a) && a.ValueKind == JsonValueKind.Array
             ? a.EnumerateArray().Select(x => x.GetString() ?? "").Where(x => x.Length > 0).ToList()
@@ -192,6 +222,7 @@ public partial class DatabaseService
         "text_block_stanzas" => "some stanzas printed below the music",
         "no_words_found" => "no words found",
         "prose_dropped" => "a note printed on the page was left out",
+        "composite_check" => "your record says composite translation but the hymnal names a translator; check the wording is the same",
         "not_public_domain_per_open_hymnal" => "not marked public domain",
         _ => f,
     };

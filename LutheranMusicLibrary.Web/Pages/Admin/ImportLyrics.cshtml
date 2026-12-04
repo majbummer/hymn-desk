@@ -4,7 +4,7 @@
     ViewData["Title"] = "Import hymn words";
     var rows = Model.Preview.Rows;
     var ok = rows.Where(r => r.Status == "ok").ToList();
-    var groups = new[] { ("ambiguous", "More than one hymn could match"), ("missing", "No matching hymn in your database"),
+    var groups = new[] { ("different", "A different translation or author than your record (not imported)"), ("ambiguous", "More than one hymn could match"), ("missing", "No matching hymn in your database"),
                          ("has_words", "Already has words (skipped, so your proofreading isn't overwritten)"),
                          ("not_pd", "Not marked public domain in the hymnal (never imported)"), ("empty", "No words found in the PDF") };
 }
