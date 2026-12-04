@@ -93,22 +93,24 @@ public partial class DatabaseService
 
             var first = "";
             try { first = st[0].GetProperty("lines")[0].GetString() ?? ""; } catch { }
-            var cands = new List<int>();
             var names = new List<string> { row.Title };
             if (e.TryGetProperty("also_known_as", out var aka))
                 names.AddRange(aka.EnumerateArray().Select(x => x.GetString() ?? ""));
-            foreach (var name in names)
+            // An exact title wins; first lines are only tried when no title matches. Within a tier, a tie is
+            // settled by the author/translator named in the hymnal's credit.
+            List<int> Narrow(IEnumerable<int> ids)
             {
-                if (byTitle.TryGetValue(NormTitle(name), out var a)) cands.AddRange(a);
-                if (byFirst.TryGetValue(FirstLineKey(name), out var a2)) cands.AddRange(a2);
+                var l = ids.Distinct().ToList();
+                if (l.Count > 1)
+                {
+                    var agree = l.Where(id => AuthorAgree(row.Credit, info[id].People)).ToList();
+                    if (agree.Count >= 1) l = agree;
+                }
+                return l;
             }
-            if (byFirst.TryGetValue(FirstLineKey(first), out var b)) cands.AddRange(b);
-            cands = cands.Distinct().ToList();
-            if (cands.Count > 1)
-            {
-                var agree = cands.Where(id => AuthorAgree(row.Credit, info[id].People)).ToList();
-                if (agree.Count == 1) cands = agree;
-            }
+            var cands = Narrow(names.SelectMany(n => byTitle.TryGetValue(NormTitle(n), out var a) ? a : new List<int>()));
+            if (cands.Count == 0)
+                cands = Narrow(names.Append(first).SelectMany(n => byFirst.TryGetValue(FirstLineKey(n), out var b) ? b : new List<int>()));
             if (cands.Count == 0) { row.Status = "missing"; continue; }
             if (cands.Count > 1)
             {
