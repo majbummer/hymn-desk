@@ -67,7 +67,7 @@ public partial class DatabaseService
                 Add(byFirst, FirstLineKey(title), id);
                 var au = r.IsDBNull(3) ? "" : Convert.ToString(r.GetValue(3)) ?? "";
                 var tr = r.IsDBNull(4) ? "" : r.GetString(4);
-                info[id] = (title, au + " " + tr);
+                info[id] = (title, au + "; " + tr);
                 credits[id] = (au, tr);
             }
         var withWords = new HashSet<int>();
@@ -107,7 +107,7 @@ public partial class DatabaseService
                 var l = ids.Distinct().ToList();
                 if (l.Count > 1)
                 {
-                    var agree = l.Where(id => AuthorAgree(row.Credit, info[id].People)).ToList();
+                    var agree = l.Where(id => CreditNames(row.Credit, info[id].People)).ToList();
                     if (agree.Count >= 1) l = agree;
                 }
                 return l;
@@ -202,10 +202,41 @@ public partial class DatabaseService
         if (tr.Contains("composite", StringComparison.OrdinalIgnoreCase))
             return credit.Contains("composite", StringComparison.OrdinalIgnoreCase) ? (2, "") : (1, "");
         if (!Vague(tr))
-            return AuthorAgree(credit, tr) ? (2, "") : (0, $"your record: tr. {tr}; the hymnal: {credit}");
+            return CreditNames(credit, tr) ? (2, "") : (0, $"your record: tr. {tr}; the hymnal: {credit}");
         var au = (author ?? "").Trim();
-        if (Vague(au) || AuthorAgree(credit, au)) return (2, "");
+        if (Vague(au) || CreditNames(credit, au)) return (2, "");
         return (0, $"your record: {au}; the hymnal: {credit}");
+    }
+
+    // True when the hymnal's credit names one of the people in your record, compared by surname: "Edward H. Plumptre"
+    // matches "Edward Hayes Plumptre", but a shared first name ("John Chandler" vs. "John Mason Neale") does not.
+    // Each person is the text between "and", ";", "/", "&" or a comma; a parenthesis counts as its own name ("Francis Rous
+    // et al. (Scottish Psalter)" offers "rous" and "psalter").
+    internal static bool CreditNames(string credit, string? record)
+    {
+        static string Fold(string s)
+        {
+            var d = s.Normalize(System.Text.NormalizationForm.FormD);
+            var sb = new System.Text.StringBuilder();
+            foreach (var ch in d)
+                if (System.Globalization.CharUnicodeInfo.GetUnicodeCategory(ch) != System.Globalization.UnicodeCategory.NonSpacingMark) sb.Append(ch);
+            return sb.ToString().ToLowerInvariant().Replace('-', ' ').Replace('\u2019', '\'');
+        }
+        var skip = new HashSet<string> { "and", "the", "jr", "sr", "et", "al", "alt", "others", "other", "tr", "st", "sts", "unknown", "anonymous",
+            "various", "composite", "translation", "translator", "translated", "attributed", "attr", "from", "based", "hand", "hands", "another", "ii", "iii",
+            "century", "cent", "tradition", "traditional", "hymn", "hymnal", "text", "carol", "collection", "version" };
+        string? Surname(string chunk)
+        {
+            var words = System.Text.RegularExpressions.Regex.Matches(chunk, @"[\p{L}']{3,}").Select(m => m.Value.Trim('\'')).Where(w => w.Length >= 3 && !skip.Contains(w)).ToList();
+            return words.Count > 0 ? words[^1] : null;
+        }
+        var rec = Fold(record ?? "");
+        var chunks = new List<string>();
+        foreach (System.Text.RegularExpressions.Match m in System.Text.RegularExpressions.Regex.Matches(rec, @"\(([^)]*)\)")) chunks.Add(m.Groups[1].Value);
+        rec = System.Text.RegularExpressions.Regex.Replace(rec, @"\([^)]*\)", " ");
+        chunks.AddRange(System.Text.RegularExpressions.Regex.Split(rec, @"\s+and\s+|[;/&,]"));
+        var creditWords = System.Text.RegularExpressions.Regex.Matches(Fold(credit), @"[\p{L}']+").Select(m => m.Value.Trim('\'')).ToHashSet();
+        return chunks.Select(Surname).Any(n => n != null && creditWords.Contains(n));
     }
 
     private static List<string> Strings(JsonElement e, string name) =>
