@@ -1,0 +1,52 @@
+@model HymnWords
+@* The hymn's words. Printed only for public-domain hymns whose every stanza is verified against a cited source
+   published in or before the public-domain cutoff year (see DatabaseService.Lyrics.cs). For hymns under copyright,
+   a short note pointing to the hymnals instead. *@
+<style>
+    .words { margin: 0 0 6px; padding: 0; list-style: none; }
+    .words li { margin: 0 0 14px; display: flex; gap: 10px; line-height: 1.55; }
+    .words .w-no { min-width: 1.4em; text-align: right; color: var(--ink-muted); font-variant-numeric: tabular-nums; }
+    .words .w-text { white-space: pre-line; }
+    .words .w-refrain .w-text { font-style: italic; }
+    .words-source { font-size: 13.5px; color: var(--ink-muted); }
+</style>
+<h2>Words</h2>
+@if (Model.HasWords)
+{
+    <ol class="words">
+        @foreach (var s in Model.Stanzas)
+        {
+            <li class="@(s.IsRefrain ? "w-refrain" : "")"><span class="w-no">@(s.IsRefrain ? "" : s.StanzaNo.ToString())</span><span class="w-text">@(s.IsRefrain ? "Refrain: " : "")@s.Content</span></li>
+        }
+    </ol>
+    <p class="words-source">Public domain. Text as printed in
+        @for (var i = 0; i < Model.Sources.Count; i++)
+        {
+            var (src, refs) = Model.Sources[i];
+            @(i > 0 ? "; " : "")
+            if (!string.IsNullOrEmpty(src.Url))
+            {
+                <a href="@src.Url" target="_blank" rel="noopener"><em>@src.Title</em></a>
+            }
+            else
+            {
+                <em>@src.Title</em>
+            }
+            @($" ({src.Year}{(string.IsNullOrEmpty(src.Publisher) ? "" : ", " + src.Publisher)}){(refs.Length > 0 ? ", " + refs : "")}")
+        }.
+    </p>
+}
+else
+{
+    <p class="muted">The words of this hymn are still under copyright, so Hymn Desk doesn't print them.
+        @if (Model.HymnalCount > 0)
+        {
+            @:You'll find the full text in the hymnals listed under <a href="#hymnal-appearances">Hymnal Appearances</a>, or
+        }
+        else
+        {
+            @:You may find the full text by
+        }
+        <a href="https://hymnary.org/search?qu=@Uri.EscapeDataString(Model.Title)" target="_blank" rel="noopener">searching Hymnary.org ↗</a>.
+    </p>
+}

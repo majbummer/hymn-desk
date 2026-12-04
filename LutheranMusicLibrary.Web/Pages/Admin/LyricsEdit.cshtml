@@ -1,0 +1,84 @@
+@page "/admin/lyrics/{id:int}"
+@model LutheranMusicLibrary.Web.Pages.Admin.LyricsEditModel
+@{
+    var h = Model.Hymn!;
+    ViewData["Title"] = "Words: " + h.Title;
+    var cutoff = DatabaseService.PublicDomainCutoffYear;
+    var mixed = Model.Rows.Select(r => r.SourceId).Distinct().Count() > 1;
+}
+
+<p class="crumbs"><a href="/admin">All tables</a> › <a href="/admin/lyrics">hymn words &amp; copyright</a> › @h.Title</p>
+<h1>@h.Title</h1>
+<p class="muted">Text @(h.Year?.ToString() ?? "year unknown")@(string.IsNullOrEmpty(h.Language) ? "" : $", {h.Language}")@(string.IsNullOrEmpty(h.Translator) ? "" : $"; tr. {h.Translator}{(h.TranslatorYear.HasValue ? $" {h.TranslatorYear}" : ", year unknown")}").
+    <a href="/admin/texts/edit/@h.TextId">Edit the hymn's dates</a> ·
+    <a href="https://hymnary.org/search?qu=@Uri.EscapeDataString(h.Title)" target="_blank" rel="noopener">Hymnary.org ↗</a></p>
+
+@if (Model.Error != null) { <div class="err">@Model.Error</div> }
+@if (Model.Message != null) { <div class="ok">@Model.Message</div> }
+
+<div class="note">
+    @if (Model.Public.HasWords)
+    {
+        @:The words <strong>show</strong> on the hymn page.
+    }
+    else if (Model.Rows.Count == 0)
+    {
+        @:No words entered yet.
+    }
+    else
+    {
+        @:The words are entered but <strong>don't show</strong> on the site, because
+        @(h.CurrentStatus != "public_domain" ? "the hymn isn't marked public domain"
+          : Model.Rows.Any(r => r.Status != "verified") ? "not every stanza is verified"
+          : Model.Rows.Any(r => !r.Published) ? "some stanzas are unpublished"
+          : $"the source has no year or is later than {cutoff}").
+    }
+</div>
+
+<h2>Copyright status</h2>
+<form method="post" asp-page-handler="Status" asp-route-id="@Model.Id" class="form-card">
+    <p>Saved: <strong>@DatabaseService.CopyrightStatusLabel(h.CurrentStatus)</strong>@(h.SetBy == "manual" ? " (set by hand)" : h.SetBy == "auto" ? " (from the dates)" : "")@(string.IsNullOrEmpty(Model.SavedBasis) ? "" : $" — {Model.SavedBasis}").
+        The dates suggest: @DatabaseService.CopyrightStatusLabel(h.Status) — @h.Basis.</p>
+    <div class="field"><label>Set by hand</label>
+        <select name="status">
+            <option value="">(clear; let the dates decide)</option>
+            @foreach (var s in DatabaseService.CopyrightStatuses)
+            {
+                <option value="@s" selected="@(h.SetBy == "manual" && h.CurrentStatus == s)">@DatabaseService.CopyrightStatusLabel(s)</option>
+            }
+        </select></div>
+    <div class="field"><label>Why (your note)</label><input name="basis" style="width:100%" value="@(h.SetBy == "manual" ? Model.SavedBasis : "")"
+        placeholder="e.g. Winkworth translation, Lyra Germanica 1855; checked Hymnary.org" /></div>
+    <button type="submit" class="btn secondary">Save status</button>
+</form>
+
+<h2>Words</h2>
+@if (Model.Sources.Count == 0)
+{
+    <div class="err">Add a source on the <a href="/admin/lyrics">words &amp; copyright page</a> first.</div>
+}
+else
+{
+    <form method="post" asp-page-handler="Words" asp-route-id="@Model.Id" class="form-card">
+        @if (mixed) { <div class="note">These stanzas come from more than one source. Saving puts them all under the source picked below.</div> }
+        <div class="field"><label>Source</label>
+            <select name="sourceId">
+                @foreach (var s in Model.Sources)
+                {
+                    <option value="@s.Id" selected="@(s.Id == Model.SourceId)">@s.Citation@(s.Year == null || s.Year > cutoff ? " — too recent to show publicly" : "")</option>
+                }
+            </select></div>
+        <div class="field"><label>Page or hymn number in that source</label><input name="sourceRef" value="@Model.SourceRef" placeholder="e.g. p. 212, or No. 145" /></div>
+        <div class="field"><label>Stanzas</label>
+            <textarea name="box" rows="22" style="width:100%; font-family:Georgia, serif; line-height:1.45">@Model.Box</textarea>
+            <div class="hint">One stanza per block, with a blank line between. Start a block with “Refrain:” for a refrain (it shows after the stanza before it).
+                A leading “1.” is optional; stanzas are numbered in order. Copy the wording exactly as the source prints it. Empty the box and save to remove all words.</div></div>
+        <div class="field"><label>Checked against the source?</label>
+            <select name="wordsStatus">
+                <option value="draft" selected="@(Model.WordsStatus == "draft")">Draft: not yet proofread</option>
+                <option value="verified" selected="@(Model.WordsStatus == "verified")">Verified: I proofread every line against the source</option>
+            </select></div>
+        <p><label><input type="checkbox" name="published" value="true" checked="@Model.Published" /> Published (untick to hide without deleting)</label></p>
+        <button type="submit" class="btn">Save words</button> <span class="muted">A safety copy of the database is saved first.</span>
+    </form>
+}
