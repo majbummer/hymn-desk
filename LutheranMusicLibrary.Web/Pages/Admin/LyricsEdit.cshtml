@@ -5,6 +5,13 @@
     ViewData["Title"] = "Words: " + h.Title;
     var cutoff = DatabaseService.PublicDomainCutoffYear;
     var mixed = Model.Rows.Select(r => r.SourceId).Distinct().Count() > 1;
+    string why = h.CurrentStatus != "public_domain" ? "the hymn isn't marked public domain"
+        : Model.Rows.Any(r => r.Status != "verified") ? "not every stanza is verified"
+        : Model.Rows.Any(r => !r.Published) ? "some stanzas are unpublished"
+        : $"the source has no year or is later than {cutoff}";
+    string showNote = Model.Public.HasWords ? "The words <strong>show</strong> on the hymn page."
+        : Model.Rows.Count == 0 ? "No words entered yet."
+        : "The words are entered but <strong>don't show</strong> on the site, because " + why + ".";
 }
 
 <p class="crumbs"><a href="/admin">All tables</a> › <a href="/admin/lyrics">hymn words &amp; copyright</a> › @h.Title</p>
@@ -16,24 +23,7 @@
 @if (Model.Error != null) { <div class="err">@Model.Error</div> }
 @if (Model.Message != null) { <div class="ok">@Model.Message</div> }
 
-<div class="note">
-    @if (Model.Public.HasWords)
-    {
-        @:The words <strong>show</strong> on the hymn page.
-    }
-    else if (Model.Rows.Count == 0)
-    {
-        @:No words entered yet.
-    }
-    else
-    {
-        @:The words are entered but <strong>don't show</strong> on the site, because
-        @(h.CurrentStatus != "public_domain" ? "the hymn isn't marked public domain"
-          : Model.Rows.Any(r => r.Status != "verified") ? "not every stanza is verified"
-          : Model.Rows.Any(r => !r.Published) ? "some stanzas are unpublished"
-          : $"the source has no year or is later than {cutoff}").
-    }
-</div>
+<div class="note">@Html.Raw(showNote)</div>
 
 <h2>Copyright status</h2>
 <form method="post" asp-page-handler="Status" asp-route-id="@Model.Id" class="form-card">
