@@ -1,0 +1,109 @@
+@page "/admin/lyrics"
+@model LutheranMusicLibrary.Web.Pages.Admin.LyricsModel
+@{
+    ViewData["Title"] = "Hymn words & copyright";
+    var o = Model.Overview;
+    int Count(string k) => o.StatusCounts.TryGetValue(k, out var n) ? n : 0;
+    const int max = 300;
+}
+
+<p class="crumbs"><a href="/admin">All tables</a> › hymn words &amp; copyright</p>
+<h1>Hymn words &amp; copyright</h1>
+<p class="muted">Words go in the table <code>text_lyrics</code>, one row per stanza, each citing a source from <code>lyric_sources</code>.
+A hymn page prints the words only when the hymn is marked public domain and every stanza is <strong>verified</strong>, published,
+and copied from a source that is public domain: published in @o.Cutoff or earlier, or an edition whose publisher marks the words public domain. Hymns marked “under copyright” get a short note pointing to the hymnals instead.
+The cutoff year moves forward by itself each 1 January.</p>
+
+@if (Model.Error != null) { <div class="err">@Model.Error</div> }
+@if (Model.Message != null) { <div class="ok">@Model.Message They show on the local site now and go live when you upload the database and redeploy.</div> }
+
+<div class="note">
+    Copyright status: public domain <strong>@Count("public_domain").ToString("N0")</strong> ·
+    under copyright <strong>@Count("copyrighted").ToString("N0")</strong> ·
+    needs checking <strong>@Count("check").ToString("N0")</strong> ·
+    not set yet <strong>@Count("").ToString("N0")</strong>
+    (set by hand: @o.Manual).<br />
+    Words: @o.HymnsWithWords hymns have stanzas entered, @o.HymnsVerified fully verified, <strong>@o.HymnsShown</strong> showing on the site.
+</div>
+
+<h2>1. Copyright status from the dates on file</h2>
+<form method="post" asp-page-handler="Apply" class="form-card">
+    <p>Uses each hymn's <code>year</code>, <code>language</code>, <code>translator</code> and <code>translator_year</code>:
+        written after @o.Cutoff → under copyright; translated after @o.Cutoff → under copyright; a non-English original with no
+        translator, or a missing year or translation date → needs checking; otherwise public domain.
+        Hymns you've set by hand are never changed. You can run this again any time (after fixing dates, or next year).</p>
+    <p><button type="submit" class="btn">Set status on @Model.Pending.ToString("N0") hymns</button> <span class="muted">A safety copy of the database is saved first.</span></p>
+</form>
+
+<h2>2. Sources</h2>
+<p><a class="btn secondary" href="/admin/import-lyrics">Import words from a hymnal file</a></p>
+@if (o.Sources.Count > 0)
+{
+    <div class="scroll"><table class="grid">
+        <thead><tr><th>ID</th><th>Title</th><th>Year</th><th>Publisher</th><th>Stanzas</th><th>PDF on this PC</th><th></th></tr></thead>
+        <tbody>
+        @foreach (var s in o.Sources)
+        {
+            <tr><td>@s.Id</td><td>@if (!string.IsNullOrEmpty(s.Url)) {<a href="@s.Url" target="_blank" rel="noopener">@s.Title</a>} else {@s.Title}</td>
+                <td>@s.Year</td><td>@s.Publisher</td><td>@s.Rows</td><td>@s.LocalFile@(s.PdfPageOffset != 0 ? $" (PDF page = printed + {s.PdfPageOffset})" : "")</td>
+                <td>@if (s.DeclaredPublicDomain) {<span>publisher marks the words public domain</span>} else if (!s.CountsAsPublicDomain(o.Cutoff)) {<span class="null">too recent / no year: its words won't show publicly</span>}</td></tr>
+        }
+        </tbody>
+    </table></div>
+}
+<form method="post" asp-page-handler="AddSource" class="form-card">
+    <div class="field"><label>Title</label><input name="title" required style="width:100%" placeholder="e.g. Evangelical Lutheran Hymn-Book" /></div>
+    <div class="field"><label>Year of the edition you're copying from</label><input name="year" type="number" min="1400" max="2100" />
+        <div class="hint">The year the words were printed in this book, which decides whether they can show on the site.</div></div>
+    <div class="field"><label>Publisher</label><input name="publisher" style="width:100%" placeholder="e.g. Concordia Publishing House, St. Louis" /></div>
+    <div class="field"><label>Link (optional)</label><input name="url" style="width:100%" placeholder="e.g. a Hymnary.org hymnal page or a scan" /></div>
+    <div class="field"><label>Notes (optional)</label><input name="notes" style="width:100%" /></div>
+    <div class="field"><label><input type="checkbox" name="declaredPublicDomain" value="true" /> The publisher marks the words in this edition public domain</label>
+        <div class="hint">For a modern edition such as the Open Hymnal, which states “copyright: public domain” on each hymn. Its words can then show even though the edition is recent, as long as the hymn is also public domain by your own dates.</div></div>
+    <div class="field"><label>PDF on this PC (optional)</label><input name="localFile" style="width:100%" placeholder="H:\Root\Music\Hymnals\OpenHymnal2026.11.pdf" />
+        <div class="hint">Shown beside the editor, open at the cited page, so you can proofread line by line.</div></div>
+    <div class="field"><label>PDF page minus printed page</label><input name="pdfPageOffset" type="number" value="0" />
+        <div class="hint">If printed page 37 is page 38 of the PDF, enter 1.</div></div>
+    <button type="submit" class="btn secondary">Add source</button>
+</form>
+
+@if (o.OldStanzaRows >= 0)
+{
+    <h2>3. Retire the old <code>stanzas</code> table</h2>
+    <form method="post" asp-page-handler="DropOld" class="form-card">
+        <p>It has @o.OldStanzaRows.ToString("N0") rows and no page reads it. Most rows are the words “title”, “stanzas”, “refrain” or “note”; the rest have
+            no source and some are copyrighted. An export of the real-looking rows is in <code>repos\_lyrics_work\old_stanzas_unsourced_2026-12-04.csv</code>.</p>
+        <p><label><input type="checkbox" name="confirm" value="true" /> Yes, delete the table</label></p>
+        <button type="submit" class="btn danger">Delete the old stanzas table</button> <span class="muted">A safety copy of the database is saved first.</span>
+    </form>
+}
+
+<h2>Hymns</h2>
+<form method="get" class="toolbar">
+    <select name="status">
+        @foreach (var (v, label) in new[] { ("check", "Needs checking"), ("public_domain", "Public domain"), ("copyrighted", "Under copyright"), ("words", "Has words entered"), ("manual", "Set by hand"), ("all", "All") })
+        {
+            <option value="@v" selected="@(Model.Status == v)">@label</option>
+        }
+    </select>
+    <input type="search" name="q" value="@Model.Q" placeholder="Title or translator" />
+    <button type="submit" class="btn secondary">Show</button>
+    <span class="muted">@Model.Shown.Count.ToString("N0") hymns@(Model.Shown.Count > max ? $" (first {max} shown)" : "")</span>
+</form>
+<p class="muted">Status shown is what's saved; where nothing is saved yet it's what the dates suggest (in italics).</p>
+<div class="scroll"><table class="grid">
+    <thead><tr><th>Hymn</th><th>Year</th><th>Language</th><th>Translator</th><th>Tr. year</th><th>Status</th><th>What the dates say</th><th>Words</th></tr></thead>
+    <tbody>
+    @foreach (var g in Model.Shown.Take(max))
+    {
+        var saved = !string.IsNullOrEmpty(g.CurrentStatus);
+        <tr>
+            <td><a href="/admin/lyrics/@g.TextId">@g.Title</a></td>
+            <td>@g.Year</td><td>@g.Language</td><td>@g.Translator</td><td>@g.TranslatorYear</td>
+            <td>@if (saved) {@DatabaseService.CopyrightStatusLabel(g.CurrentStatus)@(g.SetBy == "manual" ? " (by hand)" : "")} else {<em>@DatabaseService.CopyrightStatusLabel(g.Status)</em>}</td>
+            <td>@g.Basis</td>
+            <td>@(g.LyricRows > 0 ? g.LyricRows.ToString() : "")</td>
+        </tr>
+    }
+    </tbody>
+</table></div>

@@ -690,8 +690,9 @@ public partial class DatabaseService
         return n;
     }
 
-    // ── Author and date corrections from the TLH credit lines (import-data/text_field_fixes.csv) ──
-    private static readonly HashSet<string> FixableFields = new(StringComparer.OrdinalIgnoreCase) { "author", "author_dates", "year", "translator", "language", "origin" };
+    // ── Author, date and translation corrections (import-data/text_field_fixes.csv) ──
+    // Rows from the TLH credit lines, plus (Dec 2026) hymnary.org-checked dates for hymns with words from the Open Hymnal.
+    private static readonly HashSet<string> FixableFields = new(StringComparer.OrdinalIgnoreCase) { "author", "author_dates", "year", "translator", "translator_year", "language", "origin" };
 
     public List<FileFieldFix> PreviewFileFieldFixes(string path)
     {
@@ -728,7 +729,8 @@ public partial class DatabaseService
             u.Transaction = tx;
             u.CommandText = $"UPDATE texts SET {f.Field.ToLowerInvariant()} = $v WHERE id = $t";
             object v = f.NewValue;
-            if (f.Field.Equals("year", StringComparison.OrdinalIgnoreCase)) v = int.TryParse(f.NewValue, out var y) ? y : DBNull.Value;
+            if (f.Field.Equals("year", StringComparison.OrdinalIgnoreCase) || f.Field.Equals("translator_year", StringComparison.OrdinalIgnoreCase))
+                v = int.TryParse(f.NewValue, out var y) ? y : DBNull.Value;
             else if (string.IsNullOrWhiteSpace(f.NewValue)) v = DBNull.Value; // an empty new value clears the field (e.g. no translator for an English original)
             u.Parameters.AddWithValue("$v", v);
             u.Parameters.AddWithValue("$t", f.TextId);
