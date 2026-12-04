@@ -3,7 +3,7 @@ using Microsoft.Data.Sqlite;
 
 // Loads hymn words extracted from a hymnal PDF (import-data/*_words.jsonl, one hymn per line) as DRAFTS.
 // Each record: title, oh_page, words_credit, public_domain, stanzas [{n, lines[]}], refrain [lines], flags [].
-// Matching to your texts: an exact title (or one of the hymnal's "also known as" titles) first, then the first line; when more than one hymn fits, the author/translator
+// Matching to your texts: the exact title first, then the hymnal's "also known as" titles, then the first line; when more than one hymn fits, the author/translator
 // named in the file's "Words:" credit has to agree with exactly one. Anything else is reported, never guessed.
 // Hymns that already have words are skipped, so a re-import never overwrites your proofreading.
 
@@ -108,7 +108,9 @@ public partial class DatabaseService
                 }
                 return l;
             }
-            var cands = Narrow(names.SelectMany(n => byTitle.TryGetValue(NormTitle(n), out var a) ? a : new List<int>()));
+            IEnumerable<int> ByTitle(IEnumerable<string> ns) => ns.SelectMany(n => byTitle.TryGetValue(NormTitle(n), out var a) ? a : new List<int>());
+            var cands = Narrow(ByTitle(names.Take(1)));
+            if (cands.Count == 0) cands = Narrow(ByTitle(names.Skip(1)));   // "also known as" titles
             if (cands.Count == 0)
                 cands = Narrow(names.Append(first).SelectMany(n => byFirst.TryGetValue(FirstLineKey(n), out var b) ? b : new List<int>()));
             if (cands.Count == 0) { row.Status = "missing"; continue; }
