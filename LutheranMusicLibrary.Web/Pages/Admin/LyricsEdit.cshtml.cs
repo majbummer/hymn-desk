@@ -16,6 +16,7 @@ public class LyricsEditModel : PageModel
     public string Box { get; set; } = "";
     public int SourceId { get; set; }
     public string SourceRef { get; set; } = "";
+    public int PdfPage { get; set; }
     public string WordsStatus { get; set; } = "draft";
     public bool Published { get; set; } = true;
     public HymnWords Public { get; set; } = new();
@@ -67,7 +68,7 @@ public class LyricsEditModel : PageModel
         Box = DatabaseService.LyricsToBox(Rows);
         if (Rows.Count > 0)
         {
-            SourceId = Rows[0].SourceId; SourceRef = Rows[0].SourceRef;
+            SourceId = Rows[0].SourceId; SourceRef = Rows[0].SourceRef; PdfPage = Rows.Select(r => r.PdfPage).FirstOrDefault(p => p > 0);
             WordsStatus = Rows.All(r => r.Status == "verified") ? "verified" : "draft";
             Published = Rows.All(r => r.Published);
         }
