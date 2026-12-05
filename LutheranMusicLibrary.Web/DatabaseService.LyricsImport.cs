@@ -135,9 +135,9 @@ public partial class DatabaseService
                 if (fit > other.Fit)
                 {   // this printing fits the record better than the one found first
                     other.Row.Status = "duplicate";
-                    other.Row.Note = $"the hymnal prints this hymn again on p. {row.Page}, whose credit fits your record better";
+                    other.Row.Note = $"the hymnal prints this hymn again as no. {row.Page}, whose credit fits your record better";
                 }
-                else { row.Status = "duplicate"; row.Note = $"the hymnal prints this hymn again on p. {other.Row.Page}, which is the one imported"; continue; }
+                else { row.Status = "duplicate"; row.Note = $"the hymnal prints this hymn again as no. {other.Row.Page}, which is the one imported"; continue; }
             }
             claimed[row.TextId] = (lineNo, fit, row);
             row.Status = withWords.Contains(row.TextId) ? "has_words" : "ok";
@@ -156,8 +156,9 @@ public partial class DatabaseService
         foreach (var row in preview.Rows.Where(r => r.Status == "ok"))
         {
             var e = row.Record;
-            var pages = e.TryGetProperty("oh_pages", out var ps) ? ps.EnumerateArray().Select(x => x.GetString() ?? "").ToList() : new List<string>();
-            var reference = pages.Count > 1 ? $"pp. {pages[0]}–{pages[^1]}" : $"p. {row.Page}";
+            // The Open Hymnal numbers its hymns, not its pages: "oh_page" is the hymn number, "pdf_page" the page of the PDF.
+            var reference = $"no. {row.Page}";
+            var pdfPage = e.TryGetProperty("pdf_page", out var pp) && pp.TryGetInt32(out var pv) ? pv : 0;
             var note = $"Imported from {src.Title}, {reference}.";
             if (row.Flags.Count > 0) note += " Check: " + string.Join(", ", row.Flags.Select(FlagText)) + ".";
             var corrected = Strings(e, "corrections");
@@ -169,8 +170,9 @@ public partial class DatabaseService
             {
                 var c = conn.CreateCommand();
                 c.Transaction = tx;
-                c.CommandText = @"INSERT OR IGNORE INTO text_lyrics (text_id, stanza_no, is_refrain, content, source_id, source_ref, status, published, import_note)
-                                  VALUES ($t, $n, $r, $c, $s, $ref, 'draft', 1, $note)";
+                c.CommandText = @"INSERT OR IGNORE INTO text_lyrics (text_id, stanza_no, is_refrain, content, source_id, source_ref, status, published, import_note, pdf_page)
+                                  VALUES ($t, $n, $r, $c, $s, $ref, 'draft', 1, $note, $pdf)";
+                c.Parameters.AddWithValue("$pdf", pdfPage > 0 ? pdfPage : DBNull.Value);
                 c.Parameters.AddWithValue("$t", row.TextId);
                 c.Parameters.AddWithValue("$n", no);
                 c.Parameters.AddWithValue("$r", refrain ? 1 : 0);
@@ -206,6 +208,50 @@ public partial class DatabaseService
         var au = (author ?? "").Trim();
         if (Vague(au) || CreditNames(credit, au)) return (2, "");
         return (0, $"your record: {au}; the hymnal: {credit}");
+    }
+
+    // The first Open Hymnal import cited hymn numbers as page numbers ("p. 245"; "pp. 245–263" when the hymn ran onto a
+    // second PDF page). This rewrites those citations from the same file as "no. 245" and stores each hymn's PDF page,
+    // so the editor opens the right page. Only rows citing the given source with an old-style reference are touched.
+    public int ReciteHymnNumbers(string path, int sourceId)
+    {
+        var src = GetLyricSource(sourceId) ?? throw new ArgumentException("Pick the source the file was taken from.");
+        var pdf = new Dictionary<string, int>();
+        foreach (var line in File.ReadLines(path))
+        {
+            if (string.IsNullOrWhiteSpace(line)) continue;
+            var e = JsonDocument.Parse(line).RootElement;
+            var no = J(e, "oh_page");
+            if (no.Length > 0 && e.TryGetProperty("pdf_page", out var pp) && pp.TryGetInt32(out var pv)) pdf[no] = pv;
+        }
+        using var conn = GetConnection();
+        var rows = new List<(int TextId, string Ref, string Note)>();
+        var q = conn.CreateCommand();
+        q.CommandText = "SELECT DISTINCT text_id, source_ref, COALESCE(import_note, '') FROM text_lyrics WHERE source_id = $s AND (source_ref LIKE 'p. %' OR source_ref LIKE 'pp. %')";
+        q.Parameters.AddWithValue("$s", sourceId);
+        using (var r = q.ExecuteReader()) while (r.Read()) rows.Add((r.GetInt32(0), r.GetString(1), r.GetString(2)));
+        using var tx = conn.BeginTransaction();
+        var n = 0;
+        foreach (var (textId, oldRef, oldNote) in rows)
+        {
+            var m = System.Text.RegularExpressions.Regex.Match(oldRef, @"^pp?\. (\d+)");
+            if (!m.Success || !pdf.TryGetValue(m.Groups[1].Value, out var page)) continue;
+            var no = m.Groups[1].Value;
+            var u = conn.CreateCommand();
+            u.Transaction = tx;
+            u.CommandText = @"UPDATE text_lyrics SET source_ref = $ref, pdf_page = $pdf,
+                                     import_note = CASE WHEN import_note IS NULL OR import_note = '' THEN import_note ELSE $note END
+                              WHERE text_id = $t AND source_id = $s AND source_ref = $old";
+            u.Parameters.AddWithValue("$ref", $"no. {no}");
+            u.Parameters.AddWithValue("$pdf", page);
+            u.Parameters.AddWithValue("$note", oldNote.Replace(oldRef + ".", $"no. {no}.").Replace(src.Title + ", " + oldRef, src.Title + $", no. {no}"));
+            u.Parameters.AddWithValue("$t", textId);
+            u.Parameters.AddWithValue("$s", sourceId);
+            u.Parameters.AddWithValue("$old", oldRef);
+            if (u.ExecuteNonQuery() > 0) n++;
+        }
+        tx.Commit();
+        return n;
     }
 
     // True when the hymnal's credit names one of the people in your record, compared by surname: "Edward H. Plumptre"

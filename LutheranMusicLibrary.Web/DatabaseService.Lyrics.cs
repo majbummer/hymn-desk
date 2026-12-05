@@ -44,6 +44,7 @@ public class LyricStanza
     public string Status { get; set; } = "draft";
     public bool Published { get; set; } = true;
     public string ImportNote { get; set; } = "";
+    public int PdfPage { get; set; }                  // page of the source PDF that shows this hymn (0 = not known)
 }
 
 public class HymnWords
@@ -133,7 +134,7 @@ public partial class DatabaseService
             c.ExecuteNonQuery();
             AddMissingColumns(conn, "lyric_sources", ("public_domain_declared", "INTEGER NOT NULL DEFAULT 0"),
                               ("local_file", "TEXT"), ("pdf_page_offset", "INTEGER NOT NULL DEFAULT 0"));
-            AddMissingColumns(conn, "text_lyrics", ("import_note", "TEXT"));
+            AddMissingColumns(conn, "text_lyrics", ("import_note", "TEXT"), ("pdf_page", "INTEGER"));
 
             var t = conn.CreateCommand();
             t.CommandText = "SELECT COUNT(*) FROM sqlite_master WHERE type = 'table' AND name = 'texts'";
@@ -450,7 +451,7 @@ public partial class DatabaseService
         b.Parameters.AddWithValue("$id", textId);
         basis = b.ExecuteScalar() as string ?? "";
         var c = conn.CreateCommand();
-        c.CommandText = @"SELECT stanza_no, is_refrain, content, source_id, source_ref, status, published, import_note
+        c.CommandText = @"SELECT stanza_no, is_refrain, content, source_id, source_ref, status, published, import_note, pdf_page
                           FROM text_lyrics WHERE text_id = $id ORDER BY stanza_no, is_refrain";
         c.Parameters.AddWithValue("$id", textId);
         using var r = c.ExecuteReader();
@@ -459,7 +460,7 @@ public partial class DatabaseService
             {
                 StanzaNo = r.GetInt32(0), IsRefrain = r.GetInt64(1) == 1, Content = r.GetString(2), SourceId = r.GetInt32(3),
                 SourceRef = r.IsDBNull(4) ? "" : r.GetString(4), Status = r.GetString(5), Published = r.GetInt64(6) == 1,
-                ImportNote = r.IsDBNull(7) ? "" : r.GetString(7),
+                ImportNote = r.IsDBNull(7) ? "" : r.GetString(7), PdfPage = r.IsDBNull(8) ? 0 : r.GetInt32(8),
             });
         return (basis, rows);
     }
@@ -517,6 +518,11 @@ public partial class DatabaseService
             nq.Parameters.AddWithValue("$id", textId);
             keepNote = nq.ExecuteScalar() as string ?? "";
         }
+        var pq = conn.CreateCommand();
+        pq.CommandText = "SELECT pdf_page FROM text_lyrics WHERE text_id = $id AND source_id = $s AND pdf_page > 0 LIMIT 1";
+        pq.Parameters.AddWithValue("$id", textId);
+        pq.Parameters.AddWithValue("$s", sourceId);
+        var keepPdfPage = pq.ExecuteScalar();
         using var tx = conn.BeginTransaction();
         var d = conn.CreateCommand();
         d.Transaction = tx;
@@ -527,9 +533,10 @@ public partial class DatabaseService
         {
             var c = conn.CreateCommand();
             c.Transaction = tx;
-            c.CommandText = @"INSERT INTO text_lyrics (text_id, stanza_no, is_refrain, content, source_id, source_ref, status, published, import_note)
-                              VALUES ($t, $n, $r, $c, $s, $ref, $st, $p, $note)";
+            c.CommandText = @"INSERT INTO text_lyrics (text_id, stanza_no, is_refrain, content, source_id, source_ref, status, published, import_note, pdf_page)
+                              VALUES ($t, $n, $r, $c, $s, $ref, $st, $p, $note, $pdf)";
             c.Parameters.AddWithValue("$note", keepNote);
+            c.Parameters.AddWithValue("$pdf", keepPdfPage ?? DBNull.Value);
             c.Parameters.AddWithValue("$t", textId);
             c.Parameters.AddWithValue("$n", r.StanzaNo);
             c.Parameters.AddWithValue("$r", r.IsRefrain ? 1 : 0);
