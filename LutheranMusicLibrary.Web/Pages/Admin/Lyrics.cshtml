@@ -47,6 +47,27 @@ The cutoff year moves forward by itself each 1 January.</p>
             <tr><td>@s.Id</td><td>@if (!string.IsNullOrEmpty(s.Url)) {<a href="@s.Url" target="_blank" rel="noopener">@s.Title</a>} else {@s.Title}</td>
                 <td>@s.Year</td><td>@s.Publisher</td><td>@s.Rows</td><td>@s.LocalFile@(s.PdfPageOffset != 0 ? $" (PDF page = printed + {s.PdfPageOffset})" : "")</td>
                 <td>@if (s.DeclaredPublicDomain) {<span>publisher marks the words public domain</span>} else if (!s.CountsAsPublicDomain(o.Cutoff)) {<span class="null">too recent / no year: its words won't show publicly</span>}</td></tr>
+            <tr><td></td><td colspan="6">
+                <details><summary>Edit source #@s.Id</summary>
+                <form method="post" asp-page-handler="EditSource" class="form-card">
+                    <input type="hidden" name="id" value="@s.Id" />
+                    <div class="field"><label>Title</label><input name="title" required style="width:100%" value="@s.Title" /></div>
+                    <div class="field"><label>Year</label><input name="year" type="number" min="1400" max="2100" value="@s.Year" /></div>
+                    <div class="field"><label>Publisher</label><input name="publisher" style="width:100%" value="@s.Publisher" /></div>
+                    <div class="field"><label>Link</label><input name="url" style="width:100%" value="@s.Url" /></div>
+                    <div class="field"><label>Notes</label><input name="notes" style="width:100%" value="@s.Notes" /></div>
+                    <div class="field"><label><input type="checkbox" name="declaredPublicDomain" value="true" checked="@s.DeclaredPublicDomain" /> The publisher marks the words in this edition public domain</label></div>
+                    <div class="field"><label>PDF on this PC</label><input name="localFile" style="width:100%" value="@s.LocalFile" /></div>
+                    <div class="field"><label>PDF page minus printed page</label><input name="pdfPageOffset" type="number" value="@s.PdfPageOffset" /></div>
+                    <button type="submit" class="btn secondary">Save</button>
+                </form>
+                @if (s.Rows == 0)
+                {
+                    <form method="post" asp-page-handler="DeleteSource" class="form-card"><input type="hidden" name="id" value="@s.Id" />
+                        <button type="submit" class="btn secondary">Delete this unused source</button></form>
+                }
+                </details>
+            </td></tr>
         }
         </tbody>
     </table></div>

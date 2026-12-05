@@ -220,7 +220,10 @@ public partial class DatabaseService
             var sb = new System.Text.StringBuilder();
             foreach (var ch in d)
                 if (System.Globalization.CharUnicodeInfo.GetUnicodeCategory(ch) != System.Globalization.UnicodeCategory.NonSpacingMark) sb.Append(ch);
-            return sb.ToString().ToLowerInvariant().Replace('-', ' ').Replace('\u2019', '\'');
+            // Letters NFD doesn't split (Døving, Æ, Łukasz, ß), and Mac/Mc spelled either way (MacFarland = McFarland).
+            var f = sb.ToString().ToLowerInvariant().Replace('-', ' ').Replace('\u2019', '\'')
+                .Replace("ø", "o").Replace("æ", "ae").Replace("œ", "oe").Replace("ł", "l").Replace("đ", "d").Replace("ß", "ss");
+            return System.Text.RegularExpressions.Regex.Replace(f, @"\bmac(?=\p{L}{3})", "mc");
         }
         var skip = new HashSet<string> { "and", "the", "jr", "sr", "et", "al", "alt", "others", "other", "tr", "st", "sts", "unknown", "anonymous",
             "various", "composite", "translation", "translator", "translated", "attributed", "attr", "from", "based", "hand", "hands", "another", "ii", "iii",
@@ -230,13 +233,15 @@ public partial class DatabaseService
             var words = System.Text.RegularExpressions.Regex.Matches(chunk, @"[\p{L}']{3,}").Select(m => m.Value.Trim('\'')).Where(w => w.Length >= 3 && !skip.Contains(w)).ToList();
             return words.Count > 0 ? words[^1] : null;
         }
+        // A doubled last letter counts as single, so the spellings Huss and Hus agree.
+        static string Key(string w) => w.Length >= 4 && w[^1] == w[^2] ? w[..^1] : w;
         var rec = Fold(record ?? "");
         var chunks = new List<string>();
         foreach (System.Text.RegularExpressions.Match m in System.Text.RegularExpressions.Regex.Matches(rec, @"\(([^)]*)\)")) chunks.Add(m.Groups[1].Value);
         rec = System.Text.RegularExpressions.Regex.Replace(rec, @"\([^)]*\)", " ");
         chunks.AddRange(System.Text.RegularExpressions.Regex.Split(rec, @"\s+and\s+|[;/&,]"));
-        var creditWords = System.Text.RegularExpressions.Regex.Matches(Fold(credit), @"[\p{L}']+").Select(m => m.Value.Trim('\'')).ToHashSet();
-        return chunks.Select(Surname).Any(n => n != null && creditWords.Contains(n));
+        var creditWords = System.Text.RegularExpressions.Regex.Matches(Fold(credit), @"[\p{L}']+").Select(m => Key(m.Value.Trim('\''))).ToHashSet();
+        return chunks.Select(Surname).Any(n => n != null && creditWords.Contains(Key(n)));
     }
 
     private static List<string> Strings(JsonElement e, string name) =>

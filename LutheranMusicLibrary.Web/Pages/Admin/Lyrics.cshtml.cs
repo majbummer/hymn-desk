@@ -40,6 +40,26 @@ public class LyricsModel : PageModel
         return Page();
     }
 
+    public IActionResult OnPostEditSource(int id, string title, int? year, string publisher, string url, string notes,
+                                          bool declaredPublicDomain, string localFile, int pdfPageOffset)
+    {
+        Run(() =>
+        {
+            if (!string.IsNullOrWhiteSpace(localFile) && !System.IO.File.Exists(localFile.Trim().Trim('"')))
+                throw new ArgumentException($"Couldn't find the file {localFile}.");
+            _admin.Backup();
+            _db.UpdateLyricSource(id, title, year, publisher, url, notes, declaredPublicDomain, localFile, pdfPageOffset);
+            Message = $"Saved source #{id}.";
+        });
+        return Page();
+    }
+
+    public IActionResult OnPostDeleteSource(int id)
+    {
+        Run(() => { _admin.Backup(); _db.DeleteLyricSource(id); Message = $"Deleted source #{id}."; });
+        return Page();
+    }
+
     public IActionResult OnPostDropOld(bool confirm)
     {
         Run(() =>
