@@ -34,6 +34,15 @@ else
     <div class="note">In the file: <strong>@rows.Count</strong> hymns. Ready to import: <strong>@ok.Count</strong>.
         @foreach (var (k, label) in groups) { var c = rows.Count(r => r.Status == k); if (c > 0) { <span>· @label.Split(" (")[0]: @c </span> } }
     </div>
+    @if (Model.Sources.Count > 0)
+    {
+        <form method="post" asp-page-handler="Recite" asp-route-file="@Model.File" class="form-card">
+            <p>The first import cited Open Hymnal hymn <em>numbers</em> as page numbers (“p. 245”) and opened the PDF at the wrong page.
+               This rewrites those citations as “no. 245” and stores each hymn's real PDF page, from this file. Your edits to the words are kept.</p>
+            <select name="sourceId">@foreach (var s in Model.Sources) { <option value="@s.Id">@s.Citation</option> }</select>
+            <button type="submit" class="btn secondary">Fix citations and PDF pages</button>
+        </form>
+    }
     @if (ok.Count > 0)
     {
         <form method="post" asp-route-file="@Model.File" class="form-card">
@@ -50,7 +59,7 @@ else
         </form>
         <h2>Ready to import</h2>
         <div class="scroll"><table class="grid">
-            <thead><tr><th>Page</th><th>In the hymnal</th><th>Your hymn</th><th>Stanzas</th><th>To check while proofreading</th></tr></thead>
+            <thead><tr><th>No.</th><th>In the hymnal</th><th>Your hymn</th><th>Stanzas</th><th>To check while proofreading</th></tr></thead>
             <tbody>
             @foreach (var r in ok)
             {
@@ -66,7 +75,7 @@ else
         if (list.Count == 0) { continue; }
         <h2>@label</h2>
         <div class="scroll"><table class="grid">
-            <thead><tr><th>Page</th><th>In the hymnal</th><th>Words credit</th><th>Note</th></tr></thead>
+            <thead><tr><th>No.</th><th>In the hymnal</th><th>Words credit</th><th>Note</th></tr></thead>
             <tbody>
             @foreach (var r in list)
             {
