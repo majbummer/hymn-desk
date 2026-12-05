@@ -17,7 +17,7 @@ public class LyricsImportRow
     public int Stanzas { get; set; }
     public int TextId { get; set; }
     public string DbTitle { get; set; } = "";
-    public string Status { get; set; } = "";   // ok, ambiguous, missing, not_pd, has_words, empty
+    public string Status { get; set; } = "";   // ok, ambiguous, duplicate, different, missing, not_pd, has_words, empty
     public string Note { get; set; } = "";
     internal JsonElement Record { get; set; }
 }
@@ -134,10 +134,10 @@ public partial class DatabaseService
             {
                 if (fit > other.Fit)
                 {   // this printing fits the record better than the one found first
-                    other.Row.Status = "ambiguous";
-                    other.Row.Note = $"same hymn as file line {lineNo}, whose credit fits your record better";
+                    other.Row.Status = "duplicate";
+                    other.Row.Note = $"the hymnal prints this hymn again on p. {row.Page}, whose credit fits your record better";
                 }
-                else { row.Status = "ambiguous"; row.Note = $"same hymn as file line {other.Line}"; continue; }
+                else { row.Status = "duplicate"; row.Note = $"the hymnal prints this hymn again on p. {other.Row.Page}, which is the one imported"; continue; }
             }
             claimed[row.TextId] = (lineNo, fit, row);
             row.Status = withWords.Contains(row.TextId) ? "has_words" : "ok";

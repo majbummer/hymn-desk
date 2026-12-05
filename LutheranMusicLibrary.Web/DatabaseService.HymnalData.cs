@@ -692,7 +692,7 @@ public partial class DatabaseService
 
     // ── Author, date and translation corrections (import-data/text_field_fixes.csv) ──
     // Rows from the TLH credit lines, plus (Dec 2026) hymnary.org-checked dates for hymns with words from the Open Hymnal.
-    private static readonly HashSet<string> FixableFields = new(StringComparer.OrdinalIgnoreCase) { "author", "author_dates", "year", "translator", "translator_year", "language", "origin" };
+    private static readonly HashSet<string> FixableFields = new(StringComparer.OrdinalIgnoreCase) { "author", "author_dates", "year", "translator", "translator_year", "language", "origin", "first_line" };
 
     public List<FileFieldFix> PreviewFileFieldFixes(string path)
     {
