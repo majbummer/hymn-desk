@@ -303,6 +303,41 @@ public partial class DatabaseService
         c.ExecuteNonQuery();
     }
 
+    public void UpdateLyricSource(int id, string title, int? year, string publisher, string url, string notes,
+                                  bool declaredPublicDomain, string localFile, int pdfPageOffset)
+    {
+        if (string.IsNullOrWhiteSpace(title)) throw new ArgumentException("A source needs a title.");
+        using var conn = GetConnection();
+        var c = conn.CreateCommand();
+        c.CommandText = @"UPDATE lyric_sources SET title=$t, year=$y, publisher=$p, url=$u, notes=$n, public_domain_declared=$d,
+                          local_file=$f, pdf_page_offset=$o WHERE id=$id";
+        c.Parameters.AddWithValue("$id", id);
+        c.Parameters.AddWithValue("$d", declaredPublicDomain ? 1 : 0);
+        c.Parameters.AddWithValue("$f", localFile?.Trim().Trim('"') ?? "");
+        c.Parameters.AddWithValue("$o", pdfPageOffset);
+        c.Parameters.AddWithValue("$t", title.Trim());
+        c.Parameters.AddWithValue("$y", (object?)year ?? DBNull.Value);
+        c.Parameters.AddWithValue("$p", publisher?.Trim() ?? "");
+        c.Parameters.AddWithValue("$u", url?.Trim() ?? "");
+        c.Parameters.AddWithValue("$n", notes?.Trim() ?? "");
+        if (c.ExecuteNonQuery() == 0) throw new ArgumentException($"No source #{id}.");
+    }
+
+    // Only a source no stanza cites can be deleted, so a citation can never be left pointing nowhere.
+    public void DeleteLyricSource(int id)
+    {
+        using var conn = GetConnection();
+        var n = conn.CreateCommand();
+        n.CommandText = "SELECT COUNT(*) FROM text_lyrics WHERE source_id = $id";
+        n.Parameters.AddWithValue("$id", id);
+        var rows = Convert.ToInt32(n.ExecuteScalar());
+        if (rows > 0) throw new ArgumentException($"Source #{id} is cited by {rows:N0} stanzas, so it can't be deleted.");
+        var c = conn.CreateCommand();
+        c.CommandText = "DELETE FROM lyric_sources WHERE id = $id";
+        c.Parameters.AddWithValue("$id", id);
+        if (c.ExecuteNonQuery() == 0) throw new ArgumentException($"No source #{id}.");
+    }
+
     // The old stanzas table is read by no page; it holds 931 copies each of the words "title", "stanzas",
     // "refrain" and "note", plus about 670 unsourced rows (some copyrighted). Dropping it is a one-time step.
     public void DropOldStanzasTable()
