@@ -67,8 +67,8 @@
 1172,46,On What has Now Been Sown,year,1837,1779,apply,"Year from the TLH credit line: ""John Newton (1779)""."
 529,48,How Blest Are They Who Hear God's Word,author,Nikolai Frederik Severin Grundtvig,Johan Nordahl Brun,apply,"TLH credit line: ""Johan Nordahl Brun (1786)"". (Not yet in the people table.)"
 529,48,How Blest Are They Who Hear God's Word,year,1837,1786,apply,"Year from the TLH credit line: ""Johan Nordahl Brun (1786)""."
-782,50,Lord Dismiss Us with Thy Blessing,author,Josiah Conder,Attributed to John Fawcett,apply,"TLH credit line ""Attributed to John Fawcett (1773)""; Hymnary.org text page: ""Author (attributed to): John Fawcett""; Open Hymnal 2026.11 p. 34: John Fawcett, 1773."
-782,50,Lord Dismiss Us with Thy Blessing,year,1824,1773,apply,TLH credit line and Open Hymnal 2026.11 p. 34 both give 1773 (Hymnary.org text page gives 1786).
+782,50,Lord Dismiss Us with Thy Blessing,author,Josiah Conder,Attributed to John Fawcett,apply,"TLH credit line ""Attributed to John Fawcett (1773)""; Hymnary.org text page: ""Author (attributed to): John Fawcett""; Open Hymnal 2026.11 no. 34: John Fawcett, 1773."
+782,50,Lord Dismiss Us with Thy Blessing,year,1824,1773,apply,TLH credit line and Open Hymnal 2026.11 no. 34 both give 1773 (Hymnary.org text page gives 1786).
 848,50,"Lord, Dismiss Us with Your Blessing",author,Godfrey Thring,Attributed to John Fawcett,review,"TLH credit line: ""Attributed to John Fawcett (1773)"". Needs a person to choose how to record it."
 848,50,"Lord, Dismiss Us with Your Blessing",year,1880,1773,review,"Year from the TLH credit line: ""Attributed to John Fawcett (1773)""."
 948,51,Now May He Who from the Dead,author,Nikolai Fredrik Severin Grundtvig,John Newton,apply,"TLH credit line: ""John Newton (1779)""."
@@ -889,7 +889,7 @@
 139,575,"Before You, Lord, We Bow",author,William Boyd Carpenter,Francis Scott Key,apply,"TLH credit line: ""Francis Scott Key (1832)""."
 139,575,"Before You, Lord, We Bow",year,1883,1832,apply,"Year from the TLH credit line: ""Francis Scott Key (1832)""."
 719,576,Judge Eternal Throned in Splendor,year,1864,1902,apply,"Year from the TLH credit line: ""Henry S. Holland (1902)""."
-407,577,God Bless Our Native Land,author,Matthias Loy,Charles T. Brooks and John S. Dwight,apply,"Hymnary.org, TLH 577: authors Charles T. Brooks (1834) and John S. Dwight (1844). Open Hymnal 2026.11 p. 359 calls it a translation of Mahlmann (1815) by Brooks and Dwight; TLH credits it as an English text."
+407,577,God Bless Our Native Land,author,Matthias Loy,Charles T. Brooks and John S. Dwight,apply,"Hymnary.org, TLH 577: authors Charles T. Brooks (1834) and John S. Dwight (1844). Open Hymnal 2026.11 no. 359 calls it a translation of Mahlmann (1815) by Brooks and Dwight; TLH credits it as an English text."
 407,577,God Bless Our Native Land,year,1880,1834,apply,"Hymnary.org, TLH 577: Charles T. Brooks (1834)."
 839,578,Lord While for All Mankind We Pray,year,1793,1837,apply,"Year from the TLH credit line: ""John Reynell Wreford (1837), abridged, alt.""."
 840,578,Lord While for Humankind We Pray,author,William Bright,John Reynell Wreford,apply,"TLH credit line: ""John Reynell Wreford (1837), abridged, alt.""."
@@ -958,8 +958,8 @@
 370,616,Forever with the Lord,year,1821,1835,apply,"Year from the TLH credit line: ""James Montgomery (1835), cento, alt.""."
 1449,617,There Is an Hour of Peaceful Rest,year,1779,1818,apply,"Year from the TLH credit line: ""William B. Tappan (1818), ab.""."
 644,618,"Jerusalem, My Happy Home",author,Unknown,"'F.B.P.' , much altered",review,"TLH credit line: ""'F.B.P.' (c. 1580), much altered"". Needs a person to choose how to record it."
-841,620,Lord Who at Cana's Wedding-Feast,author,George Ridley Woodward,"Adelaide Thrupp (sts. 1, 3); Godfrey Thring (st. 2)",apply,"Hymnary.org, TLH 620: Adelaide Thrupp (1853), sts. 1 and 3; Godfrey Thring (1882), st. 2. Open Hymnal 2026.11 p. 353: Adelaide Thrupp, 1853."
-841,620,Lord Who at Cana's Wedding-Feast,year,1894,1853,apply,"Hymnary.org, TLH 620 and Open Hymnal 2026.11 p. 353: Adelaide Thrupp, 1853."
+841,620,Lord Who at Cana's Wedding-Feast,author,George Ridley Woodward,"Adelaide Thrupp (sts. 1, 3); Godfrey Thring (st. 2)",apply,"Hymnary.org, TLH 620: Adelaide Thrupp (1853), sts. 1 and 3; Godfrey Thring (1882), st. 2. Open Hymnal 2026.11 no. 353: Adelaide Thrupp, 1853."
+841,620,Lord Who at Cana's Wedding-Feast,year,1894,1853,apply,"Hymnary.org, TLH 620 and Open Hymnal 2026.11 no. 353: Adelaide Thrupp, 1853."
 864,,"Lord, When You Came as Welcome Guest",author,Jaroslav J. Vajda,F. Samuel Janzow,apply,"LSB Companion to the Hymns (CPH, 2019), Janzow biography: LSB 859 text, sts. 1-4, by F. Samuel Janzow (this is the LSB wording; TLH 620 has Adelaide Thrupp's older text)."
 864,620,"Lord, When You Came as Welcome Guest",year,1980,1853,review,"Year from the TLH credit line: ""Adelaide Thrupp (st. 1, 3; 1853); st. 2 by another hand""."
 995,621,"O Father, All Creating",author,William Whittingham,John Ellerton,apply,"TLH credit line: ""John Ellerton (1876)""."
@@ -1964,127 +1964,127 @@
 182,667,Cantate Domino,author_dates,1783-1872,,apply,"Hymnary.org, LH1941 #667: the text is Psalm 98 with no author or translator. Grundtvig and his dates were never sourced; cleared."
 182,667,Cantate Domino,year,1837,,apply,"Hymnary.org, LH1941 #667: the text is Psalm 98 with no author or translator. Grundtvig and his dates were never sourced; cleared."
 606,526,"In God, My Faithful God",author_dates,1825-1897,,apply,"Sources say nothing is known of Sigismund Weingärtner (ascribed, c. 1607); the dates 1825-1897 were never sourced; cleared."
-2258,,All Glory Laud and Honor,translator_year,,1851,apply,Hymnary.org instances (e.g. hymnary.org/hymn/HSS1966/106) give John Mason Neale (1851); Open Hymnal 2026.11 p. 110 agrees. Hymnary's text page says 1854.
-1945,,All Hail the Power of Jesus' Name,author,,Edward Perronet,apply,Hymnary.org text page: Edward Perronet (1780); Open Hymnal p. 186.
+2258,,All Glory Laud and Honor,translator_year,,1851,apply,Hymnary.org instances (e.g. hymnary.org/hymn/HSS1966/106) give John Mason Neale (1851); Open Hymnal 2026.11 no. 110 agrees. Hymnary's text page says 1854.
+1945,,All Hail the Power of Jesus' Name,author,,Edward Perronet,apply,Hymnary.org text page: Edward Perronet (1780); Open Hymnal no. 186.
 1945,,All Hail the Power of Jesus' Name,year,,1780,apply,"Hymnary.org text page: Edward Perronet (1780); first stanza printed in Gospel Magazine Nov. 1779, the full hymn April 1780."
-50,,All Who Believe and Are Baptized,translator_year,,1909,apply,Rygh's translation is normally dated 1909 (Canterbury Dictionary of Hymnology; first known publication 1913); Open Hymnal p. 159: 1909.
-1950,,Amazing Grace,author,,John Newton,apply,"Hymnary.org (hymnary.org/hymn/CYBER/144): John Newton (1779), Olney Hymns; Open Hymnal p. 219."
+50,,All Who Believe and Are Baptized,translator_year,,1909,apply,Rygh's translation is normally dated 1909 (Canterbury Dictionary of Hymnology; first known publication 1913); Open Hymnal no. 159: 1909.
+1950,,Amazing Grace,author,,John Newton,apply,"Hymnary.org (hymnary.org/hymn/CYBER/144): John Newton (1779), Olney Hymns; Open Hymnal no. 219."
 1950,,Amazing Grace,year,,1779,apply,"Hymnary.org: Olney Hymns, 1779. The last stanza (anonymous) appeared by 1829."
-1856,,Angels We Have Heard on High,translator,,James Chadwick,apply,"Hymnary.org text page: free translation by James Chadwick, Crown of Jesus, 1862; Open Hymnal p. 57."
+1856,,Angels We Have Heard on High,translator,,James Chadwick,apply,"Hymnary.org text page: free translation by James Chadwick, Crown of Jesus, 1862; Open Hymnal no. 57."
 1856,,Angels We Have Heard on High,translator_year,,1862,apply,"Hymnary.org: Crown of Jesus, 1862 (an earlier form in Holy Family Hymns, 1860)."
 1856,,Angels We Have Heard on High,year,1700,1842,review,"The French carol's first known publication is Lambillotte, Choix de cantiques, Paris, 1842 (per Wikipedia). No source found for 1700."
-1961,,Away in a Manger,author,,Anonymous; st. 3 John T. McFarland (attr.),apply,"Hymnary.org: Anonymous (1885), st. 3 attr. John T. McFarland (1892); Open Hymnal p. 58."
+1961,,Away in a Manger,author,,Anonymous; st. 3 John T. McFarland (attr.),apply,"Hymnary.org: Anonymous (1885), st. 3 attr. John T. McFarland (1892); Open Hymnal no. 58."
 1961,,Away in a Manger,year,,1885,apply,"Hymnary.org: Little Children's Book, Philadelphia, 1885; st. 3 Vineyard Songs, 1892."
-1843,,Be Thou My Vision,translator,,Mary E. Byrne and Eleanor H. Hull,apply,"Hymnary.org (e.g. hymnary.org/hymn/HoC1963/73): translated by Mary E. Byrne (1905), versified by Eleanor H. Hull (1912); Open Hymnal p. 255."
+1843,,Be Thou My Vision,translator,,Mary E. Byrne and Eleanor H. Hull,apply,"Hymnary.org (e.g. hymnary.org/hymn/HoC1963/73): translated by Mary E. Byrne (1905), versified by Eleanor H. Hull (1912); Open Hymnal no. 255."
 1843,,Be Thou My Vision,translator_year,,1912,apply,Byrne's prose translation 1905 (Ériu); Hull's verse form 1912.
-1868,,Beautiful Savior,translator_year,,1873,apply,Hymnary.org text page: Joseph Augustus Seiss (1873); Open Hymnal p. 188.
-1980,,Christ Jesus lay in Death's Strong Bands,author,,Martin Luther,apply,"Hymnary.org (hymnary.org/hymn/LH1941/195): Martin Luther (1524), tr. Richard Massie (1854); Open Hymnal p. 126."
+1868,,Beautiful Savior,translator_year,,1873,apply,Hymnary.org text page: Joseph Augustus Seiss (1873); Open Hymnal no. 188.
+1980,,Christ Jesus lay in Death's Strong Bands,author,,Martin Luther,apply,"Hymnary.org (hymnary.org/hymn/LH1941/195): Martin Luther (1524), tr. Richard Massie (1854); Open Hymnal no. 126."
 1980,,Christ Jesus lay in Death's Strong Bands,year,,1524,apply,Hymnary.org: Martin Luther (1524).
 1980,,Christ Jesus lay in Death's Strong Bands,translator_year,,1854,apply,Hymnary.org: Massie's Martin Luther's Spiritual Songs (1854).
-1991,,"Come, Thou Long-Expected Jesus",author,,Charles Wesley,apply,"Hymnary.org text page: Charles Wesley (1744), Hymns for the Nativity of our Lord. Open Hymnal p. 36 says 1745."
+1991,,"Come, Thou Long-Expected Jesus",author,,Charles Wesley,apply,"Hymnary.org text page: Charles Wesley (1744), Hymns for the Nativity of our Lord. Open Hymnal no. 36 says 1745."
 1991,,"Come, Thou Long-Expected Jesus",year,,1744,apply,"Hymnary.org: Hymns for the Nativity of our Lord, 1744."
-1999,,"Dear Christians, One and All, Rejoice",translator_year,,1854,apply,Hymnary.org (hymnary.org/hymn/ELHW1908/250): Richard Massie (1854); Open Hymnal p. 210.
-2010,,Evening and Morning,author,,Paul Gerhardt,apply,"Hymnary.org text page: Paul Gerhardt (1666), tr. Richard Massie (1857); Open Hymnal p. 365. Note: LSB/LW print sts. 3-4 in Brueckner's copyrighted translation."
+1999,,"Dear Christians, One and All, Rejoice",translator_year,,1854,apply,Hymnary.org (hymnary.org/hymn/ELHW1908/250): Richard Massie (1854); Open Hymnal no. 210.
+2010,,Evening and Morning,author,,Paul Gerhardt,apply,"Hymnary.org text page: Paul Gerhardt (1666), tr. Richard Massie (1857); Open Hymnal no. 365. Note: LSB/LW print sts. 3-4 in Brueckner's copyrighted translation."
 2010,,Evening and Morning,year,,1666,apply,"Hymnary.org: Gerhardt, 1666."
-2010,,Evening and Morning,translator,,Richard Massie,apply,Hymnary.org: Richard Massie (1857). Open Hymnal p. 365 says 1854.
+2010,,Evening and Morning,translator,,Richard Massie,apply,Hymnary.org: Richard Massie (1857). Open Hymnal no. 365 says 1854.
 2010,,Evening and Morning,translator_year,,1857,apply,"Hymnary.org: Massie (1857), in Mercer's Church Psalter and Hymn Book."
-2013,,From Heaven Above to Earth I Come,translator_year,,1855,apply,Hymnary.org (hymnary.org/hymn/LH1941/85): Catherine Winkworth (1855); Open Hymnal p. 61.
-2048,,If God Himself Be For Me,translator_year,,1857,apply,"Hymnary.org (hymnary.org/hymn/LH1941/528): based on Richard Massie, 1857 (Church Book 1872 gives 1856). Open Hymnal p. 326: Massie 1856, sts. 4-6, 10 from Evangelical Lutheran Hymn-Book, 1907."
-615,,In Peace and Joy I Now Depart,translator_year,,1884,apply,"Hymnary.org (hymnary.org/hymn/LH1941/137): Leonard W. Bacon (1884, alt.); Open Hymnal p. 33."
-2056,,In the bleak midwinter,author,,Christina G. Rossetti,apply,Hymnary.org: Christina G. Rossetti (1872); Open Hymnal p. 66.
+2013,,From Heaven Above to Earth I Come,translator_year,,1855,apply,Hymnary.org (hymnary.org/hymn/LH1941/85): Catherine Winkworth (1855); Open Hymnal no. 61.
+2048,,If God Himself Be For Me,translator_year,,1857,apply,"Hymnary.org (hymnary.org/hymn/LH1941/528): based on Richard Massie, 1857 (Church Book 1872 gives 1856). Open Hymnal no. 326: Massie 1856, sts. 4-6, 10 from Evangelical Lutheran Hymn-Book, 1907."
+615,,In Peace and Joy I Now Depart,translator_year,,1884,apply,"Hymnary.org (hymnary.org/hymn/LH1941/137): Leonard W. Bacon (1884, alt.); Open Hymnal no. 33."
+2056,,In the bleak midwinter,author,,Christina G. Rossetti,apply,Hymnary.org: Christina G. Rossetti (1872); Open Hymnal no. 66.
 2056,,In the bleak midwinter,year,,1872,apply,"Hymnary.org: Rossetti, c. 1872."
-2061,,It Came Upon the Midnight Clear,author,,Edmund H. Sears,apply,"Hymnary.org: Edmund H. Sears (1849), Christian Register, Boston, 29 Dec 1849; Open Hymnal p. 67."
+2061,,It Came Upon the Midnight Clear,author,,Edmund H. Sears,apply,"Hymnary.org: Edmund H. Sears (1849), Christian Register, Boston, 29 Dec 1849; Open Hymnal no. 67."
 2061,,It Came Upon the Midnight Clear,year,,1849,apply,Hymnary.org: 1849.
-731,,Lamp of Our Feet Whereby We Trace,language,Danish,English,apply,"Hymnary.org: an English poem by Bernard Barton (1826), the Quaker poet; not a translation. Open Hymnal p. 180."
+731,,Lamp of Our Feet Whereby We Trace,language,Danish,English,apply,"Hymnary.org: an English poem by Bernard Barton (1826), the Quaker poet; not a translation. Open Hymnal no. 180."
 731,,Lamp of Our Feet Whereby We Trace,translator,Composite English translation,,apply,"English original (Bernard Barton, 1826): no translator."
-1887,,Let All Mortal Flesh Keep Silence,translator,,Gerard Moultrie,apply,Hymnary.org text page: paraphrased by Gerard Moultrie (1864) from the Liturgy of St. James; Open Hymnal p. 174.
+1887,,Let All Mortal Flesh Keep Silence,translator,,Gerard Moultrie,apply,Hymnary.org text page: paraphrased by Gerard Moultrie (1864) from the Liturgy of St. James; Open Hymnal no. 174.
 1887,,Let All Mortal Flesh Keep Silence,translator_year,,1864,apply,"Hymnary.org: Moultrie, Lyra Eucharistica, 2nd ed., 1864."
-1881,,Now Thank We All Our God,translator_year,,1858,apply,"Hymnary.org (e.g. hymnary.org/hymn/PH1904/8): Catherine Winkworth (1858), Lyra Germanica II. Open Hymnal p. 312 says 1856."
+1881,,Now Thank We All Our God,translator_year,,1858,apply,"Hymnary.org (e.g. hymnary.org/hymn/PH1904/8): Catherine Winkworth (1858), Lyra Germanica II. Open Hymnal no. 312 says 1856."
 2135,,Of the Father's Love Begotten,year,,400,review,Prudentius (348-c. 413); Hymnary.org gives 4th-5th century. 400 is approximate; anything in that range counts as public domain.
-2135,,Of the Father's Love Begotten,translator,,John Mason Neale and Henry W. Baker,apply,Hymnary.org (e.g. hymnary.org/hymn/H1955/7): tr. John Mason Neale (1854) and Henry W. Baker (1859); Open Hymnal p. 74.
+2135,,Of the Father's Love Begotten,translator,,John Mason Neale and Henry W. Baker,apply,Hymnary.org (e.g. hymnary.org/hymn/H1955/7): tr. John Mason Neale (1854) and Henry W. Baker (1859); Open Hymnal no. 74.
 2135,,Of the Father's Love Begotten,translator_year,,1859,apply,Neale 1854 (The Hymnal Noted); Baker's stanzas 1859.
-1853,,"Praise to the Lord, the Almighty",translator_year,,1863,apply,Hymnary.org text page: Catherine Winkworth (1863); Open Hymnal p. 302.
-2154,,"Praise, My Soul, the King of Heaven",author,,Henry F. Lyte,apply,"Hymnary.org text page: Henry Francis Lyte (1834), Spirit of the Psalms; Open Hymnal p. 203."
+1853,,"Praise to the Lord, the Almighty",translator_year,,1863,apply,Hymnary.org text page: Catherine Winkworth (1863); Open Hymnal no. 302.
+2154,,"Praise, My Soul, the King of Heaven",author,,Henry F. Lyte,apply,"Hymnary.org text page: Henry Francis Lyte (1834), Spirit of the Psalms; Open Hymnal no. 203."
 2154,,"Praise, My Soul, the King of Heaven",year,,1834,apply,Hymnary.org: 1834.
-2169,,"Savior of the Nations, Come",author,,Ambrose of Milan; German by Martin Luther,apply,"Hymnary.org (hymnary.org/hymn/CYBER/5923): Ambrose of Milan (c. 397), German by Luther (1523), English by William M. Reynolds (1851); Open Hymnal p. 50."
+2169,,"Savior of the Nations, Come",author,,Ambrose of Milan; German by Martin Luther,apply,"Hymnary.org (hymnary.org/hymn/CYBER/5923): Ambrose of Milan (c. 397), German by Luther (1523), English by William M. Reynolds (1851); Open Hymnal no. 50."
 2169,,"Savior of the Nations, Come",year,,397,apply,"Hymnary.org: Ambrose, c. 397."
 2169,,"Savior of the Nations, Come",translator_year,,1851,apply,"Hymnary.org: Reynolds, Hymns, Original and Selected (1851)."
-2175,,"Silent Night, Holy Night",author,,Joseph Mohr,apply,"Hymnary.org text page: Joseph Mohr (1818); sts. 1, 3 tr. John Freeman Young (1863, Hollister's Sunday School Service and Tune Book); sts. 2, 4 anonymous. Open Hymnal p. 78 agrees."
+2175,,"Silent Night, Holy Night",author,,Joseph Mohr,apply,"Hymnary.org text page: Joseph Mohr (1818); sts. 1, 3 tr. John Freeman Young (1863, Hollister's Sunday School Service and Tune Book); sts. 2, 4 anonymous. Open Hymnal no. 78 agrees."
 2175,,"Silent Night, Holy Night",year,,1818,apply,"Hymnary.org: Mohr, 1818."
-2175,,"Silent Night, Holy Night",translator,Unknown,"John Freeman Young (sts. 1, 3); anonymous (sts. 2, 4)",apply,"Hymnary.org and Open Hymnal p. 78. CAUTION: the date of the anonymous sts. 2, 4 translation isn't established; the Open Hymnal marks the whole text public domain."
+2175,,"Silent Night, Holy Night",translator,Unknown,"John Freeman Young (sts. 1, 3); anonymous (sts. 2, 4)",apply,"Hymnary.org and Open Hymnal no. 78. CAUTION: the date of the anonymous sts. 2, 4 translation isn't established; the Open Hymnal marks the whole text public domain."
 2175,,"Silent Night, Holy Night",translator_year,,1863,apply,"Hymnary.org: Young, 1863."
-1387,,The Kingdom Satan Founded,author,Unknown,Thomas H. Kingo,apply,"Hymnary.org text page: Thomas Hansen Kingo, tr. Carl Døving (public domain); Open Hymnal p. 105: Kingo 1689, tr. Døving 1908."
-1387,,The Kingdom Satan Founded,year,,1689,apply,"Open Hymnal p. 105: Kingo, 1689."
+1387,,The Kingdom Satan Founded,author,Unknown,Thomas H. Kingo,apply,"Hymnary.org text page: Thomas Hansen Kingo, tr. Carl Døving (public domain); Open Hymnal no. 105: Kingo 1689, tr. Døving 1908."
+1387,,The Kingdom Satan Founded,year,,1689,apply,"Open Hymnal no. 105: Kingo, 1689."
 1387,,The Kingdom Satan Founded,translator,,Carl Døving,apply,Hymnary.org text page: translator Carl Døving (1867-1937).
-1387,,The Kingdom Satan Founded,translator_year,,1908,apply,"Open Hymnal p. 105: Døving, 1908 (only source for the year; Hymnary.org gives no date but marks the text public domain)."
-1427,,The Star Proclaims the King is Here,year,1857,450,apply,"Hymnary.org (hymnary.org/hymn/LH1941/131): Coelius Sedulius (c. 450), tr. John M. Neale (1852); Open Hymnal p. 90. 1857 on file had no source."
+1387,,The Kingdom Satan Founded,translator_year,,1908,apply,"Open Hymnal no. 105: Døving, 1908 (only source for the year; Hymnary.org gives no date but marks the text public domain)."
+1427,,The Star Proclaims the King is Here,year,1857,450,apply,"Hymnary.org (hymnary.org/hymn/LH1941/131): Coelius Sedulius (c. 450), tr. John M. Neale (1852); Open Hymnal no. 90. 1857 on file had no source."
 1427,,The Star Proclaims the King is Here,language,German,Latin,apply,Sedulius's original is Latin (Hostis Herodes impie); Luther's German version is 1543.
 1427,,The Star Proclaims the King is Here,translator_year,,1852,apply,"Hymnary.org: Neale (1852, alt.)."
-2194,,"The Strife is O'er, the Battle Done",year,,1695,apply,"Hymnary.org text page: Latin, Symphonia Sirenum Selectarum, Köln, 1695; tr. Francis Pott (1861); Open Hymnal p. 133."
+2194,,"The Strife is O'er, the Battle Done",year,,1695,apply,"Hymnary.org text page: Latin, Symphonia Sirenum Selectarum, Köln, 1695; tr. Francis Pott (1861); Open Hymnal no. 133."
 2194,,"The Strife is O'er, the Battle Done",translator_year,,1861,apply,Hymnary.org: Pott (1861).
-1876,,"Wake, Awake, for Night Is Flying",translator_year,,1858,apply,"Hymnary.org text page: Catherine Winkworth (1858), Lyra Germanica II; Open Hymnal p. 238."
-2269,,We Gather Together,translator,,Theodore Baker,apply,"Hymnary.org text page: tr. Theodore Baker, 1894; Open Hymnal p. 31."
+1876,,"Wake, Awake, for Night Is Flying",translator_year,,1858,apply,"Hymnary.org text page: Catherine Winkworth (1858), Lyra Germanica II; Open Hymnal no. 238."
+2269,,We Gather Together,translator,,Theodore Baker,apply,"Hymnary.org text page: tr. Theodore Baker, 1894; Open Hymnal no. 31."
 2269,,We Gather Together,translator_year,,1894,apply,"Hymnary.org: Baker, 1894."
-2269,,We Gather Together,year,1597,1625,review,"Hymnary.org text page: Anonymous (1625), Valerius's Nederlandtsche Gedenck-clanck, 1626. Open Hymnal p. 31 says c. 1597."
-2238,,When I Survey the Wondrous Cross,author,,Isaac Watts,apply,"Hymnary.org text page: Isaac Watts (1707), Hymns and Spiritual Songs; Open Hymnal p. 106."
+2269,,We Gather Together,year,1597,1625,review,"Hymnary.org text page: Anonymous (1625), Valerius's Nederlandtsche Gedenck-clanck, 1626. Open Hymnal no. 31 says c. 1597."
+2238,,When I Survey the Wondrous Cross,author,,Isaac Watts,apply,"Hymnary.org text page: Isaac Watts (1707), Hymns and Spiritual Songs; Open Hymnal no. 106."
 2238,,When I Survey the Wondrous Cross,year,,1707,apply,Hymnary.org: 1707.
-520,,"Holy Spirit, Ever Dwelling",year,1984,1922,apply,"Hymnary.org: Timothy Rees (1922), Mirfield Mission Hymn-Book (Canterbury Dictionary); Open Hymnal p. 144. NOTE: some British hymnals print a copyright notice; published 1922, it is public domain in the US."
-763,,Like the Golden Sun Ascending,translator_year,1978,1908,apply,Hymnary.org (hymnary.org/hymn/LH1941/207): George T. Rygh (1908); Open Hymnal p. 132. 1978 looks like a reprint year; Rygh died in 1942.
-901,,My Jesus as Thou Wilt,translator_year,1938,1854,apply,Hymnary.org (hymnary.org/hymn/LH1941/420): Jane Borthwick (1854); Open Hymnal p. 277. Borthwick died in 1897.
-1027,,O Holy Blessed Trinity,translator_year,1978,1880,apply,"Hymnary.org (hymnary.org/hymn/ALH1930/143): C. H. L. Schuette (1880), Evangelical Lutheran Hymnal, Columbus; Open Hymnal p. 364. Schuette died in 1926."
-1167,,On My Heart Imprint Thine Image,translator_year,1977,1898,apply,Hymnary.org (hymnary.org/hymn/LH1941/179): Peer O. Strömme (1898); Open Hymnal p. 265. Strømme died in 1921.
-1172,,On What has Now Been Sown,translator,Gracia Grindal,,apply,"Hymnary.org: an English hymn by John Newton (1779), not a translation (Olney Hymns); Open Hymnal p. 35."
+520,,"Holy Spirit, Ever Dwelling",year,1984,1922,apply,"Hymnary.org: Timothy Rees (1922), Mirfield Mission Hymn-Book (Canterbury Dictionary); Open Hymnal no. 144. NOTE: some British hymnals print a copyright notice; published 1922, it is public domain in the US."
+763,,Like the Golden Sun Ascending,translator_year,1978,1908,apply,Hymnary.org (hymnary.org/hymn/LH1941/207): George T. Rygh (1908); Open Hymnal no. 132. 1978 looks like a reprint year; Rygh died in 1942.
+901,,My Jesus as Thou Wilt,translator_year,1938,1854,apply,Hymnary.org (hymnary.org/hymn/LH1941/420): Jane Borthwick (1854); Open Hymnal no. 277. Borthwick died in 1897.
+1027,,O Holy Blessed Trinity,translator_year,1978,1880,apply,"Hymnary.org (hymnary.org/hymn/ALH1930/143): C. H. L. Schuette (1880), Evangelical Lutheran Hymnal, Columbus; Open Hymnal no. 364. Schuette died in 1926."
+1167,,On My Heart Imprint Thine Image,translator_year,1977,1898,apply,Hymnary.org (hymnary.org/hymn/LH1941/179): Peer O. Strömme (1898); Open Hymnal no. 265. Strømme died in 1921.
+1172,,On What has Now Been Sown,translator,Gracia Grindal,,apply,"Hymnary.org: an English hymn by John Newton (1779), not a translation (Olney Hymns); Open Hymnal no. 35."
 1172,,On What has Now Been Sown,translator_year,1978,,apply,English original: no translation year.
-1370,,The Day is Surely Drawing Near,translator_year,1954,1872,apply,Hymnary.org (hymnary.org/hymn/ELHW1908/457): Rev. P. A. Peter (1872); Open Hymnal p. 236.
-1381,,The Gospel Shows the Father's Grace,translator,August Crull,,apply,"Hymnary.org text page: an English hymn by Matthias Loy (1863), public domain; Open Hymnal p. 183. Not a translation."
+1370,,The Day is Surely Drawing Near,translator_year,1954,1872,apply,Hymnary.org (hymnary.org/hymn/ELHW1908/457): Rev. P. A. Peter (1872); Open Hymnal no. 236.
+1381,,The Gospel Shows the Father's Grace,translator,August Crull,,apply,"Hymnary.org text page: an English hymn by Matthias Loy (1863), public domain; Open Hymnal no. 183. Not a translation."
 1381,,The Gospel Shows the Father's Grace,translator_year,1941,,apply,English original: no translation year.
-1172,,On What has Now Been Sown,language,Danish,English,apply,"Hymnary.org: an English hymn by John Newton (1779), Olney Hymns; not a translation. Open Hymnal p. 35."
-1381,,The Gospel Shows the Father's Grace,language,German,English,apply,Hymnary.org text page: an English hymn by Matthias Loy (1863); not a translation. Open Hymnal p. 183.
+1172,,On What has Now Been Sown,language,Danish,English,apply,"Hymnary.org: an English hymn by John Newton (1779), Olney Hymns; not a translation. Open Hymnal no. 35."
+1381,,The Gospel Shows the Father's Grace,language,German,English,apply,Hymnary.org text page: an English hymn by Matthias Loy (1863); not a translation. Open Hymnal no. 183.
 782,,Lord Dismiss Us with Thy Blessing,author_dates,1789-1855,1740-1817,apply,Dates of John Fawcett (people record); the old dates were Josiah Conder's.
-1362,,The Angel Gabriel from Heaven Came,author,Basil Natalis Spalding,Sabine Baring-Gould,apply,"Hymnary.org (LSB 356, CW21 328, Hymnal 1982 265 and others): paraphrased from a Basque carol by Sabine Baring-Gould, 1834-1924. Open Hymnal 2026.11 p. 40 agrees."
+1362,,The Angel Gabriel from Heaven Came,author,Basil Natalis Spalding,Sabine Baring-Gould,apply,"Hymnary.org (LSB 356, CW21 328, Hymnal 1982 265 and others): paraphrased from a Basque carol by Sabine Baring-Gould, 1834-1924. Open Hymnal 2026.11 no. 40 agrees."
 1362,,The Angel Gabriel from Heaven Came,author_dates,1817-1876,1834-1924,apply,"Hymnary.org: Sabine Baring-Gould, 1834-1924."
 1362,,The Angel Gabriel from Heaven Came,year,1865,1922,apply,"Hymnary.org (CH4 285, HGSP 285): text ""© 1922 B. Feldman & Co., Ltd."", now public domain."
-652,,"Jesus Came, the Heavens Adoring",translator,John Mason Neale,,apply,"English original: Hymnary.org and Open Hymnal 2026.11 p. 42 credit Godfrey Thring, 1864, with no translator."
+652,,"Jesus Came, the Heavens Adoring",translator,John Mason Neale,,apply,"English original: Hymnary.org and Open Hymnal 2026.11 no. 42 credit Godfrey Thring, 1864, with no translator."
 652,,"Jesus Came, the Heavens Adoring",translator_year,1866,,apply,English original: no translation year.
-652,,"Jesus Came, the Heavens Adoring",language,Latin,English,apply,English hymn by Godfrey Thring (1864); not a translation. Open Hymnal 2026.11 p. 42.
-392,,Gentle Mary Laid Her Child,author,George MacDonald,Joseph S. Cook,apply,"Hymnary.org text page: Joseph Simpson Cook (1859-1933), written 1919 for a Christian Guardian carol competition. Open Hymnal 2026.11 p. 62: Joseph S. Cook, 1919."
+652,,"Jesus Came, the Heavens Adoring",language,Latin,English,apply,English hymn by Godfrey Thring (1864); not a translation. Open Hymnal 2026.11 no. 42.
+392,,Gentle Mary Laid Her Child,author,George MacDonald,Joseph S. Cook,apply,"Hymnary.org text page: Joseph Simpson Cook (1859-1933), written 1919 for a Christian Guardian carol competition. Open Hymnal 2026.11 no. 62: Joseph S. Cook, 1919."
 392,,Gentle Mary Laid Her Child,author_dates,1824-1905,1859-1933,apply,"Hymnary.org: Joseph Simpson Cook, 1859-1933."
-392,,Gentle Mary Laid Her Child,year,1872,1919,apply,"Hymnary.org text page: written 1919, first published in the Christmas issue of the Christian Guardian (Toronto). Open Hymnal 2026.11 p. 62."
-1273,,Savior When in Dust to Thee,translator,Catherine Winkworth,,apply,"English original: TLH and Open Hymnal 2026.11 p. 104 credit Robert Grant, 1815, with no translator."
+392,,Gentle Mary Laid Her Child,year,1872,1919,apply,"Hymnary.org text page: written 1919, first published in the Christmas issue of the Christian Guardian (Toronto). Open Hymnal 2026.11 no. 62."
+1273,,Savior When in Dust to Thee,translator,Catherine Winkworth,,apply,"English original: TLH and Open Hymnal 2026.11 no. 104 credit Robert Grant, 1815, with no translator."
 1273,,Savior When in Dust to Thee,translator_year,1863,,apply,English original: no translation year.
-1273,,Savior When in Dust to Thee,language,German,English,apply,English hymn by Robert Grant (1815); not a translation. Open Hymnal 2026.11 p. 104.
-1200,,Over Kedron Jesus Treadeth,author,Henry H. Pierson,Thomas H. Kingo,apply,"Hymnary.org, ELH 295: author T. H. Kingo, 1634-1703; translators J. Jeffrey (1880) and M. DeGarmeaux (b. 1958). Open Hymnal 2026.11 p. 114: Thomas Hansen Kingo, 1689."
+1273,,Savior When in Dust to Thee,language,German,English,apply,English hymn by Robert Grant (1815); not a translation. Open Hymnal 2026.11 no. 104.
+1200,,Over Kedron Jesus Treadeth,author,Henry H. Pierson,Thomas H. Kingo,apply,"Hymnary.org, ELH 295: author T. H. Kingo, 1634-1703; translators J. Jeffrey (1880) and M. DeGarmeaux (b. 1958). Open Hymnal 2026.11 no. 114: Thomas Hansen Kingo, 1689."
 1200,,Over Kedron Jesus Treadeth,author_dates,1815-1888,1634-1703,apply,"Hymnary.org, ELH 295: T. H. Kingo, 1634-1703."
-1200,,Over Kedron Jesus Treadeth,year,1850,1689,apply,"Open Hymnal 2026.11 p. 114: Thomas Hansen Kingo, 1689."
+1200,,Over Kedron Jesus Treadeth,year,1850,1689,apply,"Open Hymnal 2026.11 no. 114: Thomas Hansen Kingo, 1689."
 1200,,Over Kedron Jesus Treadeth,translator,,J. Jeffrey and M. DeGarmeaux,apply,"Hymnary.org, ELH 295: translators J. Jeffrey (1880) and M. DeGarmeaux (b. 1958). Translation year left blank: the ELH wording includes a modern hand."
-664,,Jesus in Thy Dying Woes,author,Thomas Pollock,Thomas B. Pollock,apply,"Hymnary.org text page: Thomas Benson Pollock, 1870 (the author_dates already give his 1836-1896; ""Thomas Pollock"" is another person). Open Hymnal 2026.11 p. 118: Thomas B. Pollock, 1870."
-664,,Jesus in Thy Dying Woes,translator,Catherine Winkworth,,apply,"English original: Hymnary.org lists the text as English by Pollock, with no translator. Open Hymnal 2026.11 p. 118."
+664,,Jesus in Thy Dying Woes,author,Thomas Pollock,Thomas B. Pollock,apply,"Hymnary.org text page: Thomas Benson Pollock, 1870 (the author_dates already give his 1836-1896; ""Thomas Pollock"" is another person). Open Hymnal 2026.11 no. 118: Thomas B. Pollock, 1870."
+664,,Jesus in Thy Dying Woes,translator,Catherine Winkworth,,apply,"English original: Hymnary.org lists the text as English by Pollock, with no translator. Open Hymnal 2026.11 no. 118."
 664,,Jesus in Thy Dying Woes,translator_year,1869,,apply,English original: no translation year.
 664,,Jesus in Thy Dying Woes,language,German,English,apply,English hymn by Thomas B. Pollock (1870); not a translation.
-1815,,What Wondrous Love Is This,author,American Folk Hymn,Anonymous,apply,Hymnary.org text page: author Anonymous; American folk hymn. Open Hymnal 2026.11 p. 123: Anonymous before 1811.
-1815,,What Wondrous Love Is This,year,1835,1811,apply,Hymnary.org text page: first published 1811 in Stith Mead's A General Selection and Starke Dupuy's Hymns and Spiritual Songs. Open Hymnal 2026.11 p. 123.
-288,,Day of Wrath,translator,Walter Chalmers Smith,William J. Irons,apply,"Hymnary.org, CW21 485: translator (sts. 1-6) William J. Irons, 1812-1883 (st. 7 by Mark A. Jeske). Open Hymnal 2026.11 p. 233: Translated by William J. Irons, 1848."
-288,,Day of Wrath,translator_year,1867,1848,apply,"Open Hymnal 2026.11 p. 233: Translated by William J. Irons, 1848."
-378,,From All Thy Saints in Warfare,author,Horatius Bonar,Horatio Bolton Nelson,apply,"Hymnary.org, LSB 517: Horatio Bolton Nelson, 1823-1913 (most stanzas). Open Hymnal 2026.11 p. 249: Horatio Nelson, 1864."
+1815,,What Wondrous Love Is This,author,American Folk Hymn,Anonymous,apply,Hymnary.org text page: author Anonymous; American folk hymn. Open Hymnal 2026.11 no. 123: Anonymous before 1811.
+1815,,What Wondrous Love Is This,year,1835,1811,apply,Hymnary.org text page: first published 1811 in Stith Mead's A General Selection and Starke Dupuy's Hymns and Spiritual Songs. Open Hymnal 2026.11 no. 123.
+288,,Day of Wrath,translator,Walter Chalmers Smith,William J. Irons,apply,"Hymnary.org, CW21 485: translator (sts. 1-6) William J. Irons, 1812-1883 (st. 7 by Mark A. Jeske). Open Hymnal 2026.11 no. 233: Translated by William J. Irons, 1848."
+288,,Day of Wrath,translator_year,1867,1848,apply,"Open Hymnal 2026.11 no. 233: Translated by William J. Irons, 1848."
+378,,From All Thy Saints in Warfare,author,Horatius Bonar,Horatio Bolton Nelson,apply,"Hymnary.org, LSB 517: Horatio Bolton Nelson, 1823-1913 (most stanzas). Open Hymnal 2026.11 no. 249: Horatio Nelson, 1864."
 378,,From All Thy Saints in Warfare,author_dates,1808-1889,1823-1913,apply,"Hymnary.org, LSB 517: Horatio Bolton Nelson, 1823-1913."
-1216,,Praise the Lord Ye Heavens Adore Him,author,Foundling Hospital Collection,Foundling Hospital Collection (sts. 1-2); Edward Osler (st. 3),apply,"Hymnary.org (many hymnals, e.g. NEH 437, H1955 3): sts. 1-2 from the Foundling Hospital Collection, 1796; st. 3 Edward Osler (1836). Open Hymnal 2026.11 p. 301 agrees."
-1240,,"Rejoice, O Pilgrim Throng",author,Thomas //Heitland Chesterton,Edward Hayes Plumptre,apply,"Hymnary.org, LSB 813: Edward H. Plumptre, 1821-91 (alt.). Open Hymnal 2026.11 p. 303: Edward H. Plumptre, 1865, alt."
+1216,,Praise the Lord Ye Heavens Adore Him,author,Foundling Hospital Collection,Foundling Hospital Collection (sts. 1-2); Edward Osler (st. 3),apply,"Hymnary.org (many hymnals, e.g. NEH 437, H1955 3): sts. 1-2 from the Foundling Hospital Collection, 1796; st. 3 Edward Osler (1836). Open Hymnal 2026.11 no. 301 agrees."
+1240,,"Rejoice, O Pilgrim Throng",author,Thomas //Heitland Chesterton,Edward Hayes Plumptre,apply,"Hymnary.org, LSB 813: Edward H. Plumptre, 1821-91 (alt.). Open Hymnal 2026.11 no. 303: Edward H. Plumptre, 1865, alt."
 1240,,"Rejoice, O Pilgrim Throng",author_dates,1874-1936,1821-1891,apply,"Hymnary.org, LSB 813: Edward H. Plumptre, 1821-91."
-1240,,"Rejoice, O Pilgrim Throng",year,1906,1865,apply,"Open Hymnal 2026.11 p. 303: Edward H. Plumptre, 1865."
-1401,,The Lord's My Shepherd,author,Isaac Watts,Francis Rous et al. (Scottish Psalter),apply,"Hymnary.org, TLH 436 (LH1941/436): ""The Lord's my Shepherd, I'll not want"", Francis Rous, other authors also; Scottish Psalter 1650. Isaac Watts wrote a different hymn, ""The Lord my Shepherd is"" (TLH 426). Open Hymnal 2026.11 p. 332: Scottish Psalter, 1650."
+1240,,"Rejoice, O Pilgrim Throng",year,1906,1865,apply,"Open Hymnal 2026.11 no. 303: Edward H. Plumptre, 1865."
+1401,,The Lord's My Shepherd,author,Isaac Watts,Francis Rous et al. (Scottish Psalter),apply,"Hymnary.org, TLH 436 (LH1941/436): ""The Lord's my Shepherd, I'll not want"", Francis Rous, other authors also; Scottish Psalter 1650. Isaac Watts wrote a different hymn, ""The Lord my Shepherd is"" (TLH 426). Open Hymnal 2026.11 no. 332: Scottish Psalter, 1650."
 1401,,The Lord's My Shepherd,author_dates,1674-1748,1579-1659,apply,Dates of Francis Rous (people record); the old dates were Isaac Watts's.
-1401,,The Lord's My Shepherd,year,1719,1650,apply,"Hymnary.org, TLH 436 and Open Hymnal 2026.11 p. 332: Scottish Psalter, 1650."
-1403,,"The Lord's My Shepherd, I'll Not Want",author,Isaac Watts,Francis Rous et al. (Scottish Psalter),apply,"Hymnary.org, TLH 436 (LH1941/436): ""The Lord's my Shepherd, I'll not want"", Francis Rous, other authors also; Scottish Psalter 1650. Isaac Watts wrote a different hymn, ""The Lord my Shepherd is"" (TLH 426). Open Hymnal 2026.11 p. 332: Scottish Psalter, 1650."
+1401,,The Lord's My Shepherd,year,1719,1650,apply,"Hymnary.org, TLH 436 and Open Hymnal 2026.11 no. 332: Scottish Psalter, 1650."
+1403,,"The Lord's My Shepherd, I'll Not Want",author,Isaac Watts,Francis Rous et al. (Scottish Psalter),apply,"Hymnary.org, TLH 436 (LH1941/436): ""The Lord's my Shepherd, I'll not want"", Francis Rous, other authors also; Scottish Psalter 1650. Isaac Watts wrote a different hymn, ""The Lord my Shepherd is"" (TLH 426). Open Hymnal 2026.11 no. 332: Scottish Psalter, 1650."
 1403,,"The Lord's My Shepherd, I'll Not Want",author_dates,1674-1748,1579-1659,apply,Dates of Francis Rous (people record); the old dates were Isaac Watts's.
-1403,,"The Lord's My Shepherd, I'll Not Want",year,1719,1650,apply,"Hymnary.org, TLH 436 and Open Hymnal 2026.11 p. 332: Scottish Psalter, 1650."
-15,,A Pilgrim and a Stranger,author,Thomas O. Chisholm,Paul Gerhardt,apply,"Hymnary.org, TLH 586: author Paul Gerhardt (1666, cento), translator Jane Borthwick (1858, alt.); German ""Ich bin ein Gast auf Erden"". Open Hymnal 2026.11 p. 336 agrees."
+1403,,"The Lord's My Shepherd, I'll Not Want",year,1719,1650,apply,"Hymnary.org, TLH 436 and Open Hymnal 2026.11 no. 332: Scottish Psalter, 1650."
+15,,A Pilgrim and a Stranger,author,Thomas O. Chisholm,Paul Gerhardt,apply,"Hymnary.org, TLH 586: author Paul Gerhardt (1666, cento), translator Jane Borthwick (1858, alt.); German ""Ich bin ein Gast auf Erden"". Open Hymnal 2026.11 no. 336 agrees."
 15,,A Pilgrim and a Stranger,author_dates,1866-1960,1607-1676,apply,Dates of Paul Gerhardt (people record); the old dates were Thomas O. Chisholm's.
 15,,A Pilgrim and a Stranger,year,1916,1666,apply,"Hymnary.org, TLH 586: Paul Gerhardt (1666)."
 15,,A Pilgrim and a Stranger,translator,,Jane Borthwick,apply,"Hymnary.org, TLH 586: translator Jane Borthwick (1858, alt.)."
 15,,A Pilgrim and a Stranger,translator_year,,1858,apply,"Hymnary.org, TLH 586: Jane Borthwick (1858)."
 15,,A Pilgrim and a Stranger,language,,German,apply,"Hymnary.org, TLH 586: German original ""Ich bin ein Gast auf Erden""."
 841,,Lord Who at Cana's Wedding-Feast,author_dates,1848-1934,,apply,The old dates were George Ridley Woodward's; Adelaide Thrupp's dates are not given on Hymnary.org.
-71,,Almighty Lord before Thy Throne,translator,Catherine Winkworth,,apply,"English original: TLH 579 and Open Hymnal 2026.11 p. 358 credit Anne Steele, 1756, with no translator."
+71,,Almighty Lord before Thy Throne,translator,Catherine Winkworth,,apply,"English original: TLH 579 and Open Hymnal 2026.11 no. 358 credit Anne Steele, 1756, with no translator."
 71,,Almighty Lord before Thy Throne,translator_year,1863,,apply,English original: no translation year.
 71,,Almighty Lord before Thy Throne,language,German,English,apply,English hymn by Anne Steele (1756); not a translation.
 407,,God Bless Our Native Land,author_dates,1828-1915,,apply,The old dates were Matthias Loy's.
@@ -2098,18 +2098,18 @@
 206,,Christ the Lord is Risen Today; Alleluia,language,,Latin,apply,"Hymnary.org, TLH 191: Latin original ""Victimae paschali""."
 256,,"Come, Holy Ghost, Creator Blest",translator_year,1627,1849,apply,"Hymnary.org, TLH 233: translator Edward Caswall (1849, alt.); Caswall was born in 1814."
 430,,God Who Madest Earth and Heaven,translator_year,,1855,apply,"Hymnary.org, TLH 549: author Heinrich Albert (1644), translator Catherine Winkworth (1855, alt.); German ""Gott des Himmels und der Erden""."
-434,,"God, Who Made the Earth and Heaven",author,Heinrich Albert,"Reginald Heber (st. 1); William Mercer (sts. 2, 4); Richard Whately (st. 3)",apply,"Hymnary.org, LSB 877: st. 1 Reginald Heber, 1783-1826; sts. 2 and 4 William Mercer, 1811-73; st. 3 Richard Whately, 1787-1863; tune AR HYD Y NOS. An English hymn, not Albert's (that is #430, TLH 549). Open Hymnal 2026.11 p. 367 agrees."
+434,,"God, Who Made the Earth and Heaven",author,Heinrich Albert,"Reginald Heber (st. 1); William Mercer (sts. 2, 4); Richard Whately (st. 3)",apply,"Hymnary.org, LSB 877: st. 1 Reginald Heber, 1783-1826; sts. 2 and 4 William Mercer, 1811-73; st. 3 Richard Whately, 1787-1863; tune AR HYD Y NOS. An English hymn, not Albert's (that is #430, TLH 549). Open Hymnal 2026.11 no. 367 agrees."
 434,,"God, Who Made the Earth and Heaven",author_dates,1604-1651,1783-1826,apply,"Dates of Reginald Heber (Hymnary.org, LSB 877); the old dates were Heinrich Albert's."
-434,,"God, Who Made the Earth and Heaven",year,1644,1827,apply,"Open Hymnal 2026.11 p. 367: verse 1, Reginald Heber, 1827."
-281,,Creator of the Stars of Night,translator,John Chandler and others,John Mason Neale,apply,"Hymnary.org, LSB 351: Latin, 5th-10th cent., translator John Mason Neale, 1818-66 (alt.). Open Hymnal 2026.11 p. 38: Translated by John Mason Neale, 1852."
-281,,Creator of the Stars of Night,translator_year,1837,1852,apply,"Open Hymnal 2026.11 p. 38: Translated by John Mason Neale, 1852."
-520,,"Holy Spirit, Ever Dwelling",author,Timothy Dudley-Smith,Timothy Rees,apply,"Hymnary.org: Timothy Rees (1922), Mirfield Mission Hymn-Book. Open Hymnal 2026.11 p. 144: Timothy Rees, 1922. Timothy Dudley-Smith (b. 1926) did not write it."
+434,,"God, Who Made the Earth and Heaven",year,1644,1827,apply,"Open Hymnal 2026.11 no. 367: verse 1, Reginald Heber, 1827."
+281,,Creator of the Stars of Night,translator,John Chandler and others,John Mason Neale,apply,"Hymnary.org, LSB 351: Latin, 5th-10th cent., translator John Mason Neale, 1818-66 (alt.). Open Hymnal 2026.11 no. 38: Translated by John Mason Neale, 1852."
+281,,Creator of the Stars of Night,translator_year,1837,1852,apply,"Open Hymnal 2026.11 no. 38: Translated by John Mason Neale, 1852."
+520,,"Holy Spirit, Ever Dwelling",author,Timothy Dudley-Smith,Timothy Rees,apply,"Hymnary.org: Timothy Rees (1922), Mirfield Mission Hymn-Book. Open Hymnal 2026.11 no. 144: Timothy Rees, 1922. Timothy Dudley-Smith (b. 1926) did not write it."
 520,,"Holy Spirit, Ever Dwelling",author_dates,1926-,,apply,The old dates were Timothy Dudley-Smith's.
-778,,"Look, Ye Saints, the Sight Is Glorious",author,Thomas Kellam,Thomas Kelly,apply,"Hymnary.org, TLH 222: author Thomas Kelly (1809). Open Hymnal 2026.11 p. 136: Thomas Kelly, 1809."
+778,,"Look, Ye Saints, the Sight Is Glorious",author,Thomas Kellam,Thomas Kelly,apply,"Hymnary.org, TLH 222: author Thomas Kelly (1809). Open Hymnal 2026.11 no. 136: Thomas Kelly, 1809."
 778,,"Look, Ye Saints, the Sight Is Glorious",author_dates,1809-1855,1769-1855,apply,Dates of Thomas Kelly (people record #388).
-839,,Lord While for All Mankind We Pray,author,John Hampson,John Reynell Wreford,apply,"Hymnary.org text page and hymnals (e.g. NCH 1916 116, HLMC 1969 520): John Reynell Wreford, 1800-1881 (1837). Open Hymnal 2026.11 p. 360: John Reynell Wreford, 1837."
+839,,Lord While for All Mankind We Pray,author,John Hampson,John Reynell Wreford,apply,"Hymnary.org text page and hymnals (e.g. NCH 1916 116, HLMC 1969 520): John Reynell Wreford, 1800-1881 (1837). Open Hymnal 2026.11 no. 360: John Reynell Wreford, 1837."
 839,,Lord While for All Mankind We Pray,author_dates,1744-1829,1800-1881,apply,"Hymnary.org (HLMC 1969 520, BoP 1918 645b): John R. Wreford, 1800-1881."
-1338,,"Stricken, Smitten, and Afflicted",author,Thomas Polhill,Thomas Kelly,apply,"Hymnary.org, TLH 153: author Thomas Kelly (1804). Open Hymnal 2026.11 p. 120: Thomas Kelly, 1804."
+1338,,"Stricken, Smitten, and Afflicted",author,Thomas Polhill,Thomas Kelly,apply,"Hymnary.org, TLH 153: author Thomas Kelly (1804). Open Hymnal 2026.11 no. 120: Thomas Kelly, 1804."
 1338,,"Stricken, Smitten, and Afflicted",author_dates,1632-1713,1769-1855,apply,Dates of Thomas Kelly (people record #388).
 655,,"Jesus Christ, Our Blessed Savior",author_dates,1557-1622,1369-1415,apply,"Hymnary.org, TLH 311: John Huss, d. 1415. Open Hymnal 2026.11 p. 172: John Hus (1369-1415). The old dates were Martin Behm's."
 1110,,O Thou Love Unbounded,author,Johann Heermann,Johann Jakob Rambach,apply,"Hymnary.org, TLH 1941 no. 42 (hymnary.org/hymn/LH1941/42): author Johann J. Rambach (1735), translator W. Gustave Polack (1940), ""Tr. © 1942, Concordia Publishing House"". TLH's text edition omits it for copyright."
@@ -2155,3 +2155,4 @@
 2041,,I Heard the Voice of Jesus Say,author,,Horatius Bonar,apply,"Hymnary.org, TLH 1941 no. 277 (hymnary.org/hymn/LH1941/277): author Horatius Bonar (1846), tune VOX DILECTI."
 2041,,I Heard the Voice of Jesus Say,author_dates,,1808-1889,apply,Dates of Horatius Bonar (people record).
 2041,,I Heard the Voice of Jesus Say,year,,1846,apply,"Hymnary.org, TLH 1941 no. 277 (hymnary.org/hymn/LH1941/277): author Horatius Bonar (1846), tune VOX DILECTI."
+655,,"Jesus Christ, Our Blessed Savior",author_dates,1557-1622,1369-1415,apply,"Hymnary.org, TLH 311: John Huss, d. 1415. Open Hymnal 2026.11 no. 172: John Hus (1369-1415). The old dates were Martin Behm's."

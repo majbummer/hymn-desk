@@ -33,6 +33,18 @@ public class ImportLyricsModel : PageModel
         return Page();
     }
 
+    public IActionResult OnPostRecite(int sourceId)
+    {
+        try
+        {
+            _admin.Backup();
+            Message = $"Updated the citation and PDF page on {_db.ReciteHymnNumbers(FilePath, sourceId)} hymns.";
+        }
+        catch (Exception ex) { Error = ex.Message; }
+        Load();
+        return Page();
+    }
+
     private void Load()
     {
         try
