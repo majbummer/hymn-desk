@@ -8,7 +8,7 @@
     var curSrc = Model.Sources.FirstOrDefault(x => x.Id == Model.SourceId);
     var pageMatch = System.Text.RegularExpressions.Regex.Match(Model.SourceRef ?? "", @"\d+");
     string? viewer = curSrc != null && !string.IsNullOrEmpty(curSrc.LocalFile)
-        ? $"/admin/lyrics/source-file/{curSrc.Id}" + (pageMatch.Success ? $"#page={int.Parse(pageMatch.Value) + curSrc.PdfPageOffset}" : "")
+        ? $"/admin/lyrics/source-file/{curSrc.Id}" + (Model.PdfPage > 0 ? $"#page={Model.PdfPage}" : pageMatch.Success ? $"#page={int.Parse(pageMatch.Value) + curSrc.PdfPageOffset}" : "")
         : null;
     var importNote = Model.Rows.Select(r => r.ImportNote).FirstOrDefault(n => !string.IsNullOrEmpty(n));
     string why = h.CurrentStatus != "public_domain" ? "the hymn isn't marked public domain"
