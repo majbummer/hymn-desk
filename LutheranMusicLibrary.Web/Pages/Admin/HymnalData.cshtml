@@ -572,19 +572,19 @@ else
     number is changed only while it is still where the file says. After adding hymns, run <strong>Set status</strong> on the
     <a href="/admin/lyrics">words &amp; copyright page</a>.</p>
 @{
-    var taApply = Model.TextAdditions.Where(a => a.Applies).ToList();
-    var ncApply = Model.NumberChanges.Where(c => c.Applies).ToList();
+    var textAddApply = Model.TextAdditions.Where(a => a.Applies).ToList();
+    var numChApply = Model.NumberChanges.Where(c => c.Applies).ToList();
 }
-<div class="note">Hymns to add: <strong>@taApply.Count</strong> (already there: @Model.TextAdditions.Count(a => a.ExistingId > 0)).
-    Number changes: <strong>@ncApply.Count</strong> (already done: @Model.NumberChanges.Count(c => c.Done);
+<div class="note">Hymns to add: <strong>@textAddApply.Count</strong> (already there: @Model.TextAdditions.Count(a => a.ExistingId > 0)).
+    Number changes: <strong>@numChApply.Count</strong> (already done: @Model.NumberChanges.Count(c => c.Done);
     skipped because the record changed: @Model.NumberChanges.Count(c => !c.Applies && !c.Done)).</div>
-@if (taApply.Count > 0)
+@if (textAddApply.Count > 0)
 {
-    <form method="post" asp-page-handler="TextAdditions" class="form-card"><button type="submit" class="btn">Add these @taApply.Count hymns</button></form>
+    <form method="post" asp-page-handler="TextAdditions" class="form-card"><button type="submit" class="btn">Add these @textAddApply.Count hymns</button></form>
 }
-@if (ncApply.Count > 0)
+@if (numChApply.Count > 0)
 {
-    <form method="post" asp-page-handler="NumberChanges" class="form-card"><button type="submit" class="btn">Make these @ncApply.Count number changes</button></form>
+    <form method="post" asp-page-handler="NumberChanges" class="form-card"><button type="submit" class="btn">Make these @numChApply.Count number changes</button></form>
 }
 @if (Model.TextAdditions.Count + Model.NumberChanges.Count > 0)
 {
