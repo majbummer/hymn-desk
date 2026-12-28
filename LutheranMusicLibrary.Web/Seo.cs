@@ -16,6 +16,14 @@ public static class Seo
         return candidates[^1];
     }
 
+    /// <summary>Search engines flag descriptions under about 110 characters; thin pages get a short site line added.</summary>
+    public static string Pad(string s)
+    {
+        s = (s ?? "").Trim();
+        const string tail = " Hymn Desk is a free reference for Lutheran church musicians: hymn texts, tunes, authors and composers.";
+        return s.Length < 110 ? Trim(s + tail, 175) : s;
+    }
+
     /// <summary>Trims to a word boundary at or under max characters.</summary>
     public static string Trim(string s, int max = 155)
     {
