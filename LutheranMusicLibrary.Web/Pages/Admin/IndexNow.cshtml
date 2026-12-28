@@ -1,0 +1,18 @@
+@page "/admin/indexnow"
+@model LutheranMusicLibrary.Web.Pages.Admin.IndexNowModel
+@{ ViewData["Title"] = "Tell Bing about changed pages"; }
+
+<p class="crumbs"><a href="/admin">All tables</a> › IndexNow</p>
+<h1>Tell Bing about changed pages</h1>
+<p class="muted">Sends every address in the sitemap (@Model.UrlCount.ToString("N0") pages) to IndexNow, which Bing and a few other search engines read. Google does not use it. Use it <strong>after</strong> you have uploaded the database and redeployed, so the engines see the new pages.</p>
+<p class="muted">The key file must be live first: <a href="@IndexNow.KeyLocation" target="_blank">@IndexNow.KeyLocation</a> should show the key and nothing else.</p>
+
+@if (Model.Results != null)
+{
+    <div class="ok"><strong>Sent.</strong> 200 or 202 means accepted. 403 means the key file was not found on the live site. 429 means too many requests; wait and try later.</div>
+    <ul>@foreach (var line in Model.Results) { <li>@line</li> }</ul>
+}
+
+<form method="post">
+    <button class="btn" type="submit">Send @Model.UrlCount.ToString("N0") addresses</button>
+</form>
