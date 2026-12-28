@@ -7,13 +7,13 @@
 {
     var item = items[i];
     var e = SourceCatalog.Match(item);
+    var sep = i < items.Count - 1 ? "; " : ".";
     if (e != null)
     {
-        <a href="/sources/@e.Key" class="xref" title="@e.Name: about this source">@item</a>
+        <text><a href="/sources/@e.Key" class="xref" title="@e.Name: about this source">@item</a>@sep</text>
     }
     else
     {
-        @item
+        <text>@item@sep</text>
     }
-    @(i < items.Count - 1 ? "; " : ".")
 }
