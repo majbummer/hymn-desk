@@ -67,7 +67,8 @@ public class IndexModel : PageModel
 
         if (!Allow(Visitor())) { Error = "Too many suggestions just now. Please try again in an hour."; return Page(); }
 
-        var where = FromPath.Length > 0 ? "https://hymndesk.com" + FromPath : "(not given)";
+        // A bare path, not a full address: Microsoft rewrites full links in incoming mail into long safelinks URLs.
+        var where = FromPath.Length > 0 ? FromPath + "   (on hymndesk.com)" : "(not given)";
         var text = new StringBuilder();
         text.AppendLine("Page: " + where);
         text.AppendLine();
