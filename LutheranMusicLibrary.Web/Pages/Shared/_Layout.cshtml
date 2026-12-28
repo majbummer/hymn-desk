@@ -25,7 +25,7 @@
             ?? (string.IsNullOrEmpty(rawTitle) || rawTitle == "Hymn Desk"
                 ? "Hymn Desk – Lutheran Hymn Texts, Tunes & Hymnal Numbers"
                 : rawTitle + " | Hymn Desk");
-        var metaDesc = ViewData["Description"]?.ToString() ?? Seo.DefaultDescription;
+        var metaDesc = Seo.Pad(ViewData["Description"]?.ToString() ?? Seo.DefaultDescription);
         var reqPath = Context.Request.Path.Value ?? "/";
         var canonical = Seo.BaseUrl + (reqPath == "/" ? "/" : reqPath.TrimEnd('/'));
     }
