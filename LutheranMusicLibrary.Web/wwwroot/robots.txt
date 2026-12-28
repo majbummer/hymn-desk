@@ -1,5 +1,9 @@
 User-agent: *
 Allow: /
 Disallow: /admin
+# Filtered and translation variants of pages that already have a clean address.
+Disallow: /bible/*?t=
+Disallow: /hymns?
+Disallow: /topics/hymns?
 
 Sitemap: https://hymndesk.com/sitemap.xml
