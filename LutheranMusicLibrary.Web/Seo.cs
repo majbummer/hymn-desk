@@ -51,10 +51,11 @@ public static class Seo
     {
         var withFirst = !string.IsNullOrWhiteSpace(h.FirstLine) &&
                         !string.Equals(h.FirstLine.Trim(), h.Title.Trim(), StringComparison.OrdinalIgnoreCase);
-        var tail = HasForeignTitle(h) ? "Meaning, Translation, Hymnal Numbers" : "Hymn Text, History, Hymnal Numbers";
+        var tail = HasForeignTitle(h) ? "Lutheran Hymn Meaning & Translation" : "Lutheran Hymn Text, History & Numbers";
         var list = new List<string>();
         if (withFirst) list.Add($"{h.Title} ({h.FirstLine}) – {tail} | {SiteName}");
         list.Add($"{h.Title} – {tail} | {SiteName}");
+        list.Add($"{h.Title} – Lutheran Hymn Text | {SiteName}");
         list.Add($"{h.Title} – Hymn Text & Hymnal Numbers | {SiteName}");
         list.Add($"{h.Title} | {SiteName}");
         return PickTitle(list.ToArray());
