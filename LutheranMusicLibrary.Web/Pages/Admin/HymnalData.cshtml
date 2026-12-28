@@ -566,3 +566,50 @@ else
     </details>
 }
 
+<h2>9. Missing hymns and numbers on the wrong record</h2>
+<p class="muted">From <code>import-data/text_additions.csv</code> (hymns the database lacks) and <code>import-data/hymnal_number_changes.csv</code>
+    (a hymnal number added to, moved on or taken off one record). Every row cites its source. A hymn already there is not added again, and a
+    number is changed only while it is still where the file says. After adding hymns, run <strong>Set status</strong> on the
+    <a href="/admin/lyrics">words &amp; copyright page</a>.</p>
+@{
+    var textAddApply = Model.TextAdditions.Where(a => a.Applies).ToList();
+    var numChApply = Model.NumberChanges.Where(c => c.Applies).ToList();
+}
+<div class="note">Hymns to add: <strong>@textAddApply.Count</strong> (already there: @Model.TextAdditions.Count(a => a.ExistingId > 0)).
+    Number changes: <strong>@numChApply.Count</strong> (already done: @Model.NumberChanges.Count(c => c.Done);
+    skipped because the record changed: @Model.NumberChanges.Count(c => !c.Applies && !c.Done)).</div>
+@if (textAddApply.Count > 0)
+{
+    <form method="post" asp-page-handler="TextAdditions" class="form-card"><button type="submit" class="btn">Add these @textAddApply.Count hymns</button></form>
+}
+@if (numChApply.Count > 0)
+{
+    <form method="post" asp-page-handler="NumberChanges" class="form-card"><button type="submit" class="btn">Make these @numChApply.Count number changes</button></form>
+}
+@if (Model.TextAdditions.Count + Model.NumberChanges.Count > 0)
+{
+    <details>
+        <summary>Show the hymns and number changes</summary>
+        <div class="scroll"><table class="grid">
+            <thead><tr><th>Hymn</th><th>Credit</th><th>Numbers</th><th>State</th><th>Why</th></tr></thead>
+            <tbody>
+            @foreach (var a in Model.TextAdditions)
+            {
+                <tr><td>@a.Title<br /><span class="muted">@a.FirstLine</span></td>
+                    <td>@a.Author @(a.Year?.ToString() ?? "")@if (a.Translator.Length > 0) {<span>; tr. @a.Translator @(a.TranslatorYear?.ToString() ?? "")</span>}@if (a.Tune.Length > 0) {<br /><span class="muted">tune @a.Tune</span>}</td>
+                    <td>@string.Join(", ", a.Numbers.Select(n => n.Code.ToUpperInvariant() + " " + n.Number))</td>
+                    <td>@(a.ExistingId > 0 ? $"already #{a.ExistingId}" : "to add")@foreach (var p in a.Problems) {<br /><span class="null">@p</span>}</td>
+                    <td>@a.Reason</td></tr>
+            }
+            @foreach (var c in Model.NumberChanges)
+            {
+                <tr><td>#@c.TextId @c.Title</td><td></td>
+                    <td>@c.Code.ToUpperInvariant(): @(c.OldNumber.Length > 0 ? c.OldNumber : "none") → @(c.NewNumber.Length > 0 ? c.NewNumber : "none")</td>
+                    <td>@(c.Done ? "done" : c.Applies ? c.Kind : $"skipped (now {(c.Current.Length > 0 ? c.Current : "none")})")</td>
+                    <td>@c.Reason</td></tr>
+            }
+            </tbody>
+        </table></div>
+    </details>
+}
+

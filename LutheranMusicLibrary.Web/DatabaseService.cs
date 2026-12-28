@@ -11,6 +11,7 @@ public partial class DatabaseService
         EnsureChurchYearTables();
         EnsurePeopleHiddenColumn();
         EnsureTextMergeTables();
+        EnsureLyricsTables();
     }
 
     // people.hidden = 1 marks entries that aren't single people (tune sources, "Anonymous", joint credits).

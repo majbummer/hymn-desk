@@ -6,3 +6,7 @@ obj/
 .vs/
 
 admin-backups/
+
+# Copyrighted source books: keep them outside the repo (public on GitHub)
+import-data/lectionary-pdfs/
+import-data/**/*.pdf

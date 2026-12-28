@@ -14,6 +14,7 @@ public class DetailModel : PageModel
     public BackgroundNote? Background { get; set; }
     public HymnTranslations? Translations { get; set; }
     public List<ChurchYearDay> ChurchYear { get; set; } = new();
+    public HymnWords Words { get; set; } = new();
 
     public DetailModel(DatabaseService db) => _db = db;
 
@@ -34,6 +35,9 @@ public class DetailModel : PageModel
         Background = _db.GetBackgroundNote(Hymn.Id);
         Translations = _db.GetHymnTranslations(Hymn.Id);
         ChurchYear = _db.GetChurchYearForHymn(Hymn.Id);
+        Words = _db.GetHymnWords(Hymn.Id);
+        Words.Title = Hymn.Title;
+        Words.HymnalCount = Hymn.HymnalNumbers.Count;
         return Page();
     }
 }

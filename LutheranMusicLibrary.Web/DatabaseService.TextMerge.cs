@@ -12,7 +12,7 @@ public partial class DatabaseService
     // rather than added (so a hymn never ends up with two sets of stanzas or two background notes).
     private static readonly HashSet<string> OnePerHymnTables = new(StringComparer.OrdinalIgnoreCase)
     {
-        "stanzas", "hymn_study_stanzas", "hymn_background_notes", "hymn_study_notes", "hymn_translations", "devotions",
+        "text_lyrics", "hymn_study_stanzas", "hymn_background_notes", "hymn_study_notes", "hymn_translations", "devotions",
     };
 
     private void EnsureTextMergeTables()

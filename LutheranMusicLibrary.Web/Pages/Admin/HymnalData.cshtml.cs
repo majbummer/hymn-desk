@@ -25,6 +25,8 @@ public class HymnalDataModel : PageModel
     public List<TextMergeRow> TextMerges { get; set; } = new();
     public List<TuneFixRow> TuneFixes { get; set; } = new();
     public List<TextVersionRow> TextVersions { get; set; } = new();
+    public List<TextAddition> TextAdditions { get; set; } = new();
+    public List<NumberChange> NumberChanges { get; set; } = new();
     public List<(string From, string To, int Count)> CreditRenames { get; set; } = new();
     public string AuditFile => AuditPath;
     public List<CorrectionRow> Corrections { get; set; } = new();
@@ -44,6 +46,8 @@ public class HymnalDataModel : PageModel
     private string TextMergePath => Data("text_merges.csv");
     private string TuneFixPath => Data("tune_fixes.csv");
     private string TextVersionPath => Data("text_translations.csv");
+    private string TextAdditionPath => Data("text_additions.csv");
+    private string NumberChangePath => Data("hymnal_number_changes.csv");
 
     public void OnGet() => Load();
 
@@ -156,6 +160,18 @@ public class HymnalDataModel : PageModel
         return Page();
     }
 
+    public IActionResult OnPostTextAdditions()
+    {
+        Run(() => Message = $"Added {_db.RunTextAdditions(TextAdditionPath)} hymns. Run Set status on the words & copyright page to give them a status.");
+        return Page();
+    }
+
+    public IActionResult OnPostNumberChanges()
+    {
+        Run(() => Message = $"Added, moved or removed {_db.RunNumberChanges(NumberChangePath)} hymnal numbers.");
+        return Page();
+    }
+
     public IActionResult OnPostYears()
     {
         Run(() => Message = $"Updated the year on {_db.ApplyCorrectionYears(CorrectionsPath)} hymn(s).");
@@ -186,6 +202,8 @@ public class HymnalDataModel : PageModel
         try { TextVersions = _db.PreviewTextVersions(TextVersionPath, TextMergePath); } catch (Exception ex) { Error ??= ex.Message; }
         try { TuneAudit = _db.PreviewTuneAudit(TuneAuditPath); } catch (Exception ex) { Error ??= ex.Message; }
         try { TuneFixes = _db.PreviewTuneFixes(TuneFixPath); } catch (Exception ex) { Error ??= ex.Message; }
+        try { TextAdditions = _db.PreviewTextAdditions(TextAdditionPath); } catch (Exception ex) { Error ??= ex.Message; }
+        try { NumberChanges = _db.PreviewNumberChanges(NumberChangePath); } catch (Exception ex) { Error ??= ex.Message; }
         try { CreditRenames = _db.PreviewCreditRenames(); } catch (Exception ex) { Error ??= ex.Message; }
         try { Roles = _db.PreviewRoleResync(); } catch (Exception ex) { Error ??= ex.Message; }
     }

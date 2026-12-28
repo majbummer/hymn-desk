@@ -60,6 +60,7 @@ public class EditModel : PageModel
             Add("Study notes", "hymn_study_notes", $"f_text_id={id}");
             Add("Background research", "hymn_background_notes", $"f_text_id={id}");
             Add("Study notes by stanza", "hymn_study_stanzas", $"f_text_id={id}");
+            Add("Words (stanzas)", "text_lyrics", $"f_text_id={id}");
         }
         else if (TableName == "tunes")
         {

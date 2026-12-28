@@ -5,6 +5,7 @@
 @if (Model.Detail != null)
 {
     var d = Model.Detail;
+    var tq = string.Equals(d.TranslationCode, "kjv", StringComparison.OrdinalIgnoreCase) ? "" : "?t=" + d.TranslationCode;
 
     <div class="page-header">
         <h1>@d.BookName @d.Chapter</h1>
@@ -14,17 +15,17 @@
     <div class="bible-chapter-nav">
         @if (d.Chapter > 1)
         {
-            <a href="/bible/@d.BookSlug/@(d.Chapter - 1)?t=@d.TranslationCode" class="bible-chapter-prev">← Chapter @(d.Chapter - 1)</a>
+            <a href="/bible/@d.BookSlug/@(d.Chapter - 1)@tq" class="bible-chapter-prev">← Chapter @(d.Chapter - 1)</a>
         }
         <div class="bible-chapter-picker">
             @for (int c = 1; c <= d.ChapterCount; c++)
             {
-                <a href="/bible/@d.BookSlug/@c?t=@d.TranslationCode" class="bible-chapter-num @(c == d.Chapter ? "current" : "")">@c</a>
+                <a href="/bible/@d.BookSlug/@c@tq" class="bible-chapter-num @(c == d.Chapter ? "current" : "")">@c</a>
             }
         </div>
         @if (d.Chapter < d.ChapterCount)
         {
-            <a href="/bible/@d.BookSlug/@(d.Chapter + 1)?t=@d.TranslationCode" class="bible-chapter-next">Chapter @(d.Chapter + 1) →</a>
+            <a href="/bible/@d.BookSlug/@(d.Chapter + 1)@tq" class="bible-chapter-next">Chapter @(d.Chapter + 1) →</a>
         }
     </div>
 
