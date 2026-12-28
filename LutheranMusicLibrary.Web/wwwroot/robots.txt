@@ -1,6 +1,7 @@
 User-agent: *
 Allow: /
 Disallow: /admin
+Disallow: /correct
 # Filtered and translation variants of pages that already have a clean address.
 Disallow: /bible/*?t=
 Disallow: /hymns?

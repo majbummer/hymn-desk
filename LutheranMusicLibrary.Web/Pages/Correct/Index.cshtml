@@ -1,0 +1,51 @@
+@page "/correct"
+@model LutheranMusicLibrary.Web.Pages.Correct.IndexModel
+@{
+    ViewData["Title"] = "Suggest a correction";
+    ViewData["Description"] = "Found a mistake on Hymn Desk? Tell us what is wrong and what it should say, with a source if you have one.";
+    var inputStyle = "width:100%; max-width:640px; padding:8px 10px; border:1px solid var(--rule); background:var(--parchment-panel); font:inherit; box-sizing:border-box;";
+}
+
+<div class="page-header">
+    <h1>Suggest a correction</h1>
+</div>
+
+<div class="homepage-intro" style="text-align:left; max-width:640px;">
+@if (Model.Sent)
+{
+    <p><strong>Thank you.</strong> Your suggestion was sent. Every one is read and checked against sources before anything on the site changes.</p>
+    <p><a href="/">Back to Hymn Desk</a></p>
+}
+else if (!Model.Available)
+{
+    <p>Suggestions are not available right now. Please check back later.</p>
+}
+else
+{
+    <p>Found a mistake? Tell us what is wrong and what it should say. A source (a hymnal, a book, a link) helps a lot, because changes are only made when they can be checked.</p>
+    @if (!string.IsNullOrEmpty(Model.FromPath))
+    {
+        <p style="color:var(--ink-muted);">About the page: <a href="@Model.FromPath">@Model.FromPath</a></p>
+    }
+    @if (Model.Error != null)
+    {
+        <p style="color:#9a1c1c;"><strong>@Model.Error</strong></p>
+    }
+    <form method="post">
+        <input type="hidden" name="page" value="@Model.FromPath" />
+        <p><label for="Wrong"><strong>What is wrong?</strong></label><br />
+           <textarea id="Wrong" name="Wrong" rows="4" maxlength="2000" required style="@inputStyle">@Model.Wrong</textarea></p>
+        <p><label for="Right"><strong>What should it say?</strong></label><br />
+           <textarea id="Right" name="Right" rows="4" maxlength="2000" required style="@inputStyle">@Model.Right</textarea></p>
+        <p><label for="Source"><strong>Source</strong> (optional but helpful)</label><br />
+           <input id="Source" name="Source" type="text" maxlength="500" value="@Model.Source" style="@inputStyle" /></p>
+        <p><label for="Email"><strong>Your email</strong> (optional, only used to reply to you)</label><br />
+           <input id="Email" name="Email" type="email" maxlength="200" value="@Model.Email" style="@inputStyle" /></p>
+        <div style="position:absolute; left:-5000px;" aria-hidden="true">
+            <label for="Website">Leave this empty</label>
+            <input id="Website" name="Website" type="text" tabindex="-1" autocomplete="off" />
+        </div>
+        <p><button type="submit" style="background:var(--oxblood-dark); color:#fff; padding:10px 22px; border:0; font:inherit; cursor:pointer;">Send suggestion</button></p>
+    </form>
+}
+</div>
