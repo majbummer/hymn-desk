@@ -24,8 +24,9 @@ public class TableModel : PageModel
     public string FilterQuery() =>
         string.Concat(Filters.Select(f => $"&f_{Uri.EscapeDataString(f.Key)}={Uri.EscapeDataString(f.Value)}"));
 
-    public IActionResult OnGet(string table, string? q, int page = 1)
+    public IActionResult OnGet(string table, string? q)
     {
+        var page = int.TryParse(Request.Query["page"], out var pg) && pg > 0 ? pg : 1; // a handler parameter named "page" never binds in Razor Pages
         TableName = table;
         Query = q ?? "";
         PageNumber = Math.Max(1, page);

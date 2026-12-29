@@ -11,8 +11,9 @@ public class IndexModel : PageModel
 
     public IndexModel(DatabaseService db) => _db = db;
 
-    public void OnGet(string? q, string? season, string? meter, string? sort, int page = 1)
+    public void OnGet(string? q, string? season, string? meter, string? sort)
     {
+        var page = int.TryParse(Request.Query["page"], out var pg) && pg > 0 ? pg : 1; // a handler parameter named "page" never binds in Razor Pages
         Query = q ?? "";
         Season = season ?? "";
         Meter = meter ?? "";
