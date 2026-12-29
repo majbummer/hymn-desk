@@ -5,7 +5,8 @@ using System.Net.Http.Json;
 public static class IndexNow
 {
     public const string Key = "4a95015dc798906be9cfb2a640aba61c";
-    public const string Endpoint = "https://api.indexnow.org/indexnow";
+    // The shared endpoint first; Bing's own endpoint is the fallback if the shared one refuses.
+    public static readonly string[] Endpoints = { "https://api.indexnow.org/indexnow", "https://www.bing.com/indexnow" };
 
     public static string KeyLocation => Seo.BaseUrl + "/" + Key + ".txt";
 
@@ -19,15 +20,25 @@ public static class IndexNow
         {
             var batch = all.Skip(i).Take(10000).ToList();
             var body = new { host = new Uri(Seo.BaseUrl).Host, key = Key, keyLocation = KeyLocation, urlList = batch };
-            try
+            var done = false;
+            foreach (var endpoint in Endpoints)
             {
-                var resp = await http.PostAsJsonAsync(Endpoint, body);
-                lines.Add($"URLs {i + 1}-{i + batch.Count}: {(int)resp.StatusCode} {resp.ReasonPhrase}");
+                try
+                {
+                    using var req = new HttpRequestMessage(HttpMethod.Post, endpoint) { Content = JsonContent.Create(body) };
+                    req.Headers.UserAgent.ParseAdd("HymnDesk/1.0 (+https://hymndesk.com)");
+                    using var resp = await http.SendAsync(req);
+                    var detail = (await resp.Content.ReadAsStringAsync()).Trim();
+                    if (detail.Length > 160) detail = detail[..160];
+                    lines.Add($"URLs {i + 1}-{i + batch.Count} via {new Uri(endpoint).Host}: {(int)resp.StatusCode} {resp.ReasonPhrase}{(detail.Length > 0 ? " - " + detail : "")}");
+                    if ((int)resp.StatusCode is 200 or 202) { done = true; break; }
+                }
+                catch (Exception ex)
+                {
+                    lines.Add($"URLs {i + 1}-{i + batch.Count} via {new Uri(endpoint).Host}: failed ({ex.Message})");
+                }
             }
-            catch (Exception ex)
-            {
-                lines.Add($"URLs {i + 1}-{i + batch.Count}: failed ({ex.Message})");
-            }
+            if (!done) break; // no point sending the remaining batches if every endpoint refused
         }
         return lines;
     }
