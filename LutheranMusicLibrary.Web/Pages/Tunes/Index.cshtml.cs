@@ -7,8 +7,9 @@ public class IndexModel : PageModel
     public string Query { get; set; } = "";
     public string Sort { get; set; } = "";
     public IndexModel(DatabaseService db) => _db = db;
-    public void OnGet(string? q, string? sort, int page = 1)
+    public void OnGet(string? q, string? sort)
     {
+        var page = int.TryParse(Request.Query["page"], out var pg) && pg > 0 ? pg : 1; // a handler parameter named "page" never binds in Razor Pages
         Query = q ?? "";
         Sort = sort ?? "";
         Result = _db.SearchTunes(Query, Sort, page, 50);

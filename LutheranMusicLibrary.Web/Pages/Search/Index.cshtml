@@ -1,0 +1,73 @@
+@page "/search"
+@model LutheranMusicLibrary.Web.Pages.Search.IndexModel
+@{
+    ViewData["Title"] = string.IsNullOrEmpty(Model.Query) ? "Search" : $"Search: {Model.Query}";
+    ViewData["NoIndex"] = true;
+    var q = Uri.EscapeDataString(Model.Query);
+    var none = Model.Hymns.TotalCount + Model.Tunes.TotalCount + Model.People.TotalCount == 0;
+}
+
+<div class="page-header">
+    <h1>Search</h1>
+    @if (string.IsNullOrEmpty(Model.Query))
+    {
+        <p class="page-subtitle">Type a hymn title, first line, author, tune or person in the box at the top.</p>
+    }
+    else
+    {
+        <p class="page-subtitle">Results for “@Model.Query” in hymns, tunes and people.</p>
+    }
+</div>
+
+@if (!string.IsNullOrEmpty(Model.Query))
+{
+    @if (none)
+    {
+        <p class="muted">Nothing matched “@Model.Query”. Try a shorter word, or a different spelling.</p>
+    }
+
+    @if (Model.Hymns.TotalCount > 0)
+    {
+        <h2>Hymns <span class="muted">(@Model.Hymns.TotalCount.ToString("N0"))</span></h2>
+        <ul>
+            @foreach (var h in Model.Hymns.Items)
+            {
+                <li><a href="/hymns/@h.Slug" class="xref">@h.Title</a>@(string.IsNullOrEmpty(h.Author) ? "" : " · " + h.Author)@(string.IsNullOrEmpty(h.FirstLine) ? "" : " · “" + h.FirstLine + "”")</li>
+            }
+        </ul>
+        @if (Model.Hymns.TotalCount > Model.Hymns.Items.Count)
+        {
+            <p><a href="/hymns?q=@q">See all @Model.Hymns.TotalCount.ToString("N0") hymns →</a></p>
+        }
+    }
+
+    @if (Model.Tunes.TotalCount > 0)
+    {
+        <h2>Tunes <span class="muted">(@Model.Tunes.TotalCount.ToString("N0"))</span></h2>
+        <ul>
+            @foreach (var t in Model.Tunes.Items)
+            {
+                <li><a href="/tunes/@t.Slug" class="xref">@t.TuneName</a>@(string.IsNullOrEmpty(t.Meter) ? "" : " · " + t.Meter)@(t.TextCount > 0 ? " · " + t.TextCount + (t.TextCount == 1 ? " hymn" : " hymns") : "")</li>
+            }
+        </ul>
+        @if (Model.Tunes.TotalCount > Model.Tunes.Items.Count)
+        {
+            <p><a href="/tunes?q=@q">See all @Model.Tunes.TotalCount.ToString("N0") tunes →</a></p>
+        }
+    }
+
+    @if (Model.People.TotalCount > 0)
+    {
+        <h2>People <span class="muted">(@Model.People.TotalCount.ToString("N0"))</span></h2>
+        <ul>
+            @foreach (var p in Model.People.Items)
+            {
+                <li><a href="/people/@p.Slug" class="xref">@p.Name</a>@(string.IsNullOrEmpty(p.Dates) ? "" : " (" + p.Dates + ")")@(string.IsNullOrEmpty(p.Roles) ? "" : " · " + p.Roles)</li>
+            }
+        </ul>
+        @if (Model.People.TotalCount > Model.People.Items.Count)
+        {
+            <p><a href="/people?q=@q">See all @Model.People.TotalCount.ToString("N0") people →</a></p>
+        }
+    }
+}
