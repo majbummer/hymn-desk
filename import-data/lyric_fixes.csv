@@ -157,3 +157,22 @@ no,stanza,old,new,reason
 313,5,heavenly manna,heav’nly manna,page prints heav’n-ly
 336,3,well worn,well-worn,hyphenated for readability
 341,3,Life giving,Life-giving,hyphenated for readability
+344,1,"Lift high the cross, the love of Christ proclaim,\nTill all the world adore His sacred Name. our King victorious,\nChrist the Son of God.","Come, brethren, follow where our Captain trod,\nour King victorious, Christ the Son of God.",extractor merged/garbled lines; rewritten from page
+344,2,The hosts of God in conquering ranks combine.,"Led on their way by this triumphant sign,\nThe hosts of God in conquering ranks combine.",extractor merged/garbled lines; rewritten from page
+344,3,Bears on the brow the seal of Him Who died.,Each new-born servant of the Crucified\nBears on the brow the seal of Him Who died.,extractor merged/garbled lines; rewritten from page
+344,4,and angels veil their faces to revere.,This is the sign which Satan’s legions fear\nand angels veil their faces to revere.,extractor merged/garbled lines; rewritten from page
+344,5,the sons of Adam their lost home regain.,"Saved by this Cross whereon their Lord was slain,\nthe sons of Adam their lost home regain.",extractor merged/garbled lines; rewritten from page
+344,6,"From north and south, from east and west they raise\nin growing unison their songs of praise. Refrain","From north and south, from east and west they raise\nin growing unison their songs of praise.",extractor merged/garbled lines; rewritten from page
+344,7,"O Lord, once lifted on the glorious tree, 10.From farthest regions let their homage bring,\nas thou hast promised, draw the world to thee. Refrain and on his Cross adore their Savior King. Refrain","O Lord, once lifted on the glorious tree,\nas thou hast promised, draw the world to thee.",extractor merged/garbled lines; rewritten from page
+344,8,"So shall our song of triumph ever be: 11.Set up thy throne, that earth’s despair may cease\nPraise to the Crucified for victory. Refrain beneath the shadow of its healing peace. Refrain",So shall our song of triumph ever be:\nPraise to the Crucified for victory.,extractor merged/garbled lines; rewritten from page
+344,9,Let every race and every language tell\nof him who saves our souls from death and hell. Refrain,Let every race and every language tell\nof him who saves our souls from death and hell.,extractor merged/garbled lines; rewritten from page
+349,5,Christ like thing,Christ-like thing,page has hyphen
+350,7,With all it gorgeous pomp,With all its gorgeous pomp,"page misprint ""it"""
+355,6,to-day,today,"no hyphen, for readability"
+355,6,"say,--","say,—",double hyphen to dash
+362,2,miss pent,misspent,split syllable
+362,4,all seeing,all-seeing,hyphenated for readability
+362,6,"All praise to Thee, Who safe has\nAnd hast refreshed me while I slept\nGrant, Lord, when I from death shall\nI may of endless light partake.","All praise to Thee, Who safe hast kept\nAnd hast refreshed me while I slept\nGrant, Lord, when I from death shall wake\nI may of endless light partake.",lines cut off by extractor; rewritten from page
+362,7,where’er Thou\nO never,"where’er Thou art,\nO never",dropped word
+362,10,"\nand will, Wert",\nWert,stray words from neighboring line
+362,11,"might, Praise Him above",Praise Him above,stray word from neighboring line
