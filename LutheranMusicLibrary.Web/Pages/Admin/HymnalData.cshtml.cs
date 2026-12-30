@@ -16,6 +16,7 @@ public class HymnalDataModel : PageModel
     public List<FieldFix> FieldFixes { get; set; } = new();
     public List<AuditRow> Audit { get; set; } = new();
     public List<FileFieldFix> AuthorFixes { get; set; } = new();
+    public List<LyricFix> LyricFixes { get; set; } = new();
     public List<PersonFix> PeopleFixes { get; set; } = new();
     public List<PersonMerge> Merges { get; set; } = new();
     public RoleResync Roles { get; set; } = new();
@@ -38,6 +39,7 @@ public class HymnalDataModel : PageModel
     private string CorrectionsPath => Data("tlh_index_corrections.csv");
     private string AuditPath => Data("hymnal_number_audit.csv");
     private string AuthorFixPath => Data("text_field_fixes.csv");
+    private string LyricFixPath => Data("lyric_fixes.csv");
     private string PeopleFixPath => Data("people_fixes.csv");
     private string MergePath => Data("people_merges.csv");
     private string HiddenPath => Data("people_hidden.csv");
@@ -93,6 +95,12 @@ public class HymnalDataModel : PageModel
             var cleared = _db.ClearEmptyCredits();
             Message = $"Corrected {n} author, date and year fields." + (cleared > 0 ? $" Also cleared {cleared} hymns whose author or translator was an empty string." : "");
         });
+        return Page();
+    }
+
+    public IActionResult OnPostLyricFixes()
+    {
+        Run(() => Message = $"Corrected the words of {_db.RunLyricFixes(LyricFixPath)} stanzas.");
         return Page();
     }
 
@@ -194,6 +202,7 @@ public class HymnalDataModel : PageModel
         try { Corrections = _db.PreviewCorrections(CorrectionsPath); } catch (Exception ex) { Error ??= ex.Message; }
         try { Audit = _db.PreviewAudit(AuditPath); } catch (Exception ex) { Error ??= ex.Message; }
         try { AuthorFixes = _db.PreviewFileFieldFixes(AuthorFixPath); } catch (Exception ex) { Error ??= ex.Message; }
+        try { LyricFixes = _db.PreviewLyricFixes(LyricFixPath); } catch (Exception ex) { Error ??= ex.Message; }
         try { PeopleFixes = _db.PreviewPeopleFixes(PeopleFixPath); } catch (Exception ex) { Error ??= ex.Message; }
         try { Merges = _db.PreviewPeopleMerges(MergePath); } catch (Exception ex) { Error ??= ex.Message; }
         try { HiddenPeople = _db.PreviewHiddenPeople(HiddenPath); } catch (Exception ex) { Error ??= ex.Message; }

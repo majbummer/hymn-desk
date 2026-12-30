@@ -1,0 +1,135 @@
+no,stanza,old,new,reason
+36,2,de liver,deliver,Split syllable
+37,4,be fits,befits,Split syllable
+84,1,ant hems,anthems,Split syllable
+84,3,lull a by,lullaby,Split syllable
+85,3,cost liest,costliest,Split syllable
+88,1,Ant hems,Anthems,Split syllable
+88,2,Ant hems,Anthems,Split syllable
+88,3,Ant hems,Anthems,Split syllable
+111,1,pill ared,pillared,Split syllable
+111,2,exult ant,exultant,Split syllable
+140,1,ard or,ardor,Split syllable
+140,3,short comings,shortcomings,Split syllable
+140,4,out pass,outpass,Split syllable
+224,2,fade less,fadeless,Split syllable
+242,2,win try,wintry,Split syllable
+242,1,father land,fatherland,Split syllable
+242,4,father land,fatherland,Split syllable
+246,4,fore telling,foretelling,Split syllable
+245,1,ant hems,anthems,Split syllable
+112,3,Too see th’aproaching,To see th’approaching,Misprint on the page; Milman’s text
+256,1,son net,sonnet,Split syllable
+296,4,Sun ward,Sunward,Split syllable
+297,1,suff’rerfriendless,suff’rer friendless,Words run together
+298,3,heav’nly- minded,heav’nly-minded,Stray space
+331,3,earth’sfailings,earth’s failings,Words run together
+348,2,thank less,thankless,Split syllable
+353,2,whate’erbetide,whate’er betide,Words run together
+353,2,care worn,care-worn,Hyphen lost
+354,1,Eden’sprimal,Eden’s primal,Words run together
+364,3,heart’sbenighted,heart’s benighted,Words run together
+365,2,up springing,upspringing,Split syllable
+365,2,life giving,life-giving,Hyphen lost
+30,4,be tide,betide,Split syllable
+30,4,be token,betoken,Split syllable
+30,7,recieve,receive,Misprint on the page
+41,3,ir on,iron,Split syllable
+41,4,eye balls,eyeballs,Split syllable
+41,7,hos annas,hosannas,Split syllable
+42,4,Cheeringe’en,Cheering e’en,Words run together
+52,3,lone some,lonesome,Split syllable
+54,6,be tide,betide,Split syllable
+54,7,heavy- hearted,heavy-hearted,Stray space
+71,1,con fine,confine,Split syllable
+71,3,out poured,outpoured,Split syllable
+89,5,Ever lasting,Everlasting,Split syllable
+97,5,pow’rassails,pow’r assails,Words run together
+118,20,temper’s power,tempter’s power,Misprint on the page
+124,3,hellishpow’r,hellish pow’r,Words run together
+124,4,sad den,sadden,Split syllable
+129,7,man sion,mansion,Split syllable
+129,6,Ill sing,I’ll sing,Misprint on the page
+129,1,ever living,ever-living,Hyphen lost
+132,9,death’sgrim,death’s grim,Words run together
+143,5,idol- throne,idol-throne,Stray space
+172,5,sin- oppressed,sin-oppressed,Stray space
+180,4,Pole- star,Pole-star,Stray space
+180,4,sea- lead,sea-lead,Stray space
+180,7,Childhood’spreceptor,Childhood’s preceptor,Words run together
+180,8,Delphos’mystic,Delphos’ mystic,Words run together
+186,2,high born,high-born,Hyphen lost
+196,2,loving reference,loving reverence,Misprint on the page
+204,1,vict’ryrife,vict’ry rife,Words run together
+204,1,cross’strophy,cross’s trophy,Words run together
+204,3,multiformdeceiver’s,multiform deceiver’s,Words run together
+214,1,fanta sy,fantasy,Split syllable
+219,4,secu res,secures,Split syllable
+114,2,death’sdreary,death’s dreary,Words run together
+127,2,Sun’seclipse,Sun’s eclipse,Words run together
+128,2,Sun’seclipse,Sun’s eclipse,Words run together
+131,2,God’sfavor,God’s favor,Words run together
+136,2,pow’renthrone,pow’r enthrone,Words run together
+155,2,error’smaze,error’s maze,Words run together
+156,2,error’smaze,error’s maze,Words run together
+161,2,Christ’sincarnation,Christ’s incarnation,Words run together
+161,3,Confessors’faith,Confessors’ faith,Words run together
+144,2,throughyourpeople’s,through your people’s,Words run together
+176,1,ev’ryEucharist,ev’ry Eucharist,Words run together
+260,1,Heav’nitself,Heav’n itself,Words run together
+275,2,e’erconform,e’er conform,Words run together
+306,3,Tho’stretched,Tho’ stretched,Words run together
+309,6,confessors’might,confessors’ might,Words run together
+319,1,whate’erbetide,whate’er betide,Words run together
+326,2,whate’erbetide,whate’er betide,Words run together
+326,14,man’scontrivance,man’s contrivance,Words run together
+333,7,billow’screst,billow’s crest,Words run together
+339,2,Hell’sgrim,Hell’s grim,Words run together
+340,1,loveliestflow’rs,loveliest flow’rs,Words run together
+97,6,"My walk is heav’nward all the way, All worldly pomp, begone,\nAwait, my soul, the morrow, To heav’n I now press on;\nWhen thou shalt find release for aye For all the world I would not stay,\nFrom all thy sin and sorrow; My walk is heav’nward all the way.","My walk is heav’nward all the way,\nAwait, my soul, the morrow,\nWhen thou shalt find release for aye\nFrom all thy sin and sorrow;\nAll worldly pomp, begone,\nTo heav’n I now press on;\nFor all the world I would not stay,\nMy walk is heav’nward all the way.",Lines were read across the page’s two columns
+196,1,"Now lift up Your people’s head.\nJesus, true and living Bread!","Now lift up Your people’s head.\nAlleluia! Alleluia! Alleluia!\nJesus, true and living Bread!",The page sings Alleluia! three times in every stanza
+196,2,"Lest we fail to know You now.\nThou art here, we ask not how.","Lest we fail to know You now.\nAlleluia! Alleluia! Alleluia!\nThou art here, we ask not how.",The page sings Alleluia! three times in every stanza
+196,3,Branch and Flow’r of Jesse’s stem.\nWe in worship join with them.,Branch and Flow’r of Jesse’s stem.\nAlleluia! Alleluia! Alleluia!\nWe in worship join with them.,The page sings Alleluia! three times in every stanza
+196,4,Shall forevermore remain.\nCleansing souls from every stain.,Shall forevermore remain.\nAlleluia! Alleluia! Alleluia!\nCleansing souls from every stain.,The page sings Alleluia! three times in every stanza
+196,5,"Grace and peace for us to win.\nJesus, true and living Bread!","Grace and peace for us to win.\nAlleluia! Alleluia! Alleluia!\nJesus, true and living Bread!",The page sings Alleluia! three times in every stanza
+40,1,"hail, ""","hail,""",Stray space before the closing quote mark
+40,3,"God, ""","God,""",Stray space before the closing quote mark
+54,1,"born, ""","born,""",Stray space before the closing quote mark
+63,4,"then, ""","then,""",Stray space before the closing quote mark
+65,4,"earth, ""","earth,""",Stray space before the closing quote mark
+98,2,"Son, ""","Son,""",Stray space before the closing quote mark
+99,2,"wounded, ""","wounded,""",Stray space before the closing quote mark
+111,3,"highest! ""","highest!""",Stray space before the closing quote mark
+113,2,"Thine; ""","Thine;""",Stray space before the closing quote mark
+114,3,"Father! ""","Father!""",Stray space before the closing quote mark
+116,3,"food: ""","food:""",Stray space before the closing quote mark
+116,6,"this, ""","this,""",Stray space before the closing quote mark
+117,3,"finished! ""","finished!""",Stray space before the closing quote mark
+128,1,"today! ""","today!""",Stray space before the closing quote mark
+134,2,"heav’n? ""","heav’n?""",Stray space before the closing quote mark
+149,2,"earth! ""","earth!""",Stray space before the closing quote mark
+155,3,"us? ""","us?""",Stray space before the closing quote mark
+156,3,"us? ""","us?""",Stray space before the closing quote mark
+164,8,"receive! ""","receive!""",Stray space before the closing quote mark
+191,3,"atonement! ""","atonement!""",Stray space before the closing quote mark
+191,4,"finished! ""","finished!""",Stray space before the closing quote mark
+201,8,"Father, ""","Father,""",Stray space before the closing quote mark
+205,5,"Come! ""","Come!""",Stray space before the closing quote mark
+223,1,"Nazareth! ""","Nazareth!""",Stray space before the closing quote mark
+223,1,"me! ""","me!""",Stray space before the closing quote mark
+223,2,"peace! ""","peace!""",Stray space before the closing quote mark
+223,2,"thee! ""","thee!""",Stray space before the closing quote mark
+223,3,"hands? ""","hands?""",Stray space before the closing quote mark
+223,4,"me! ""","me!""",Stray space before the closing quote mark
+223,4,"thee! ""","thee!""",Stray space before the closing quote mark
+237,3,"not, ""","not,""",Stray space before the closing quote mark
+249,17,"physician, ""","physician,""",Stray space before the closing quote mark
+292,1,"still, ""","still,""",Stray space before the closing quote mark
+305,12,"Ghost, ""","Ghost,""",Stray space before the closing quote mark
+326,7,"Father! ""","Father!""",Stray space before the closing quote mark
+333,2,"Lord, ""","Lord,""",Stray space before the closing quote mark
+333,2,"awake! ""","awake!""",Stray space before the closing quote mark
+342,1,"away? ""","away?""",Stray space before the closing quote mark
+342,1,"me? ""","me?""",Stray space before the closing quote mark
+342,5,"lambs, ""","lambs,""",Stray space before the closing quote mark
+347,1,"cross, ""","cross,""",Stray space before the closing quote mark

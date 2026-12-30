@@ -26,7 +26,7 @@
 
 <p class="crumbs"><a href="/admin">All tables</a> › hymnal numbers, Scripture and corrections</p>
 <h1>Hymnal numbers, Scripture and corrections</h1>
-<p class="muted">Seven steps, best done in this order. Each one saves a safety copy of the database first. Nothing here removes data except steps 1 and 2, which remove only the numbers listed there.</p>
+<p class="muted">Steps 1–10, best done in this order. Each one saves a safety copy of the database first. Nothing here removes data except steps 1 and 2, which remove only the numbers listed there.</p>
 
 @if (Model.Error != null) { <div class="err">@Model.Error</div> }
 @if (Model.Message != null) { <div class="ok">@Model.Message They go live when you upload the database and redeploy.</div> }
@@ -613,3 +613,53 @@ else
     </details>
 }
 
+
+<h2>10. Word corrections for imported hymns</h2>
+@{
+    var lfApply = Model.LyricFixes.Where(f => f.State == "apply").ToList();
+    var lfDone = Model.LyricFixes.Count(f => f.State == "done");
+    var lfOther = Model.LyricFixes.Where(f => f.State == "changed" || f.State == "missing").ToList();
+}
+<p class="muted">Small fixes found while proofreading the Open Hymnal words against the page: split syllables ("ant hems" → "anthems"),
+    words run together after an apostrophe, stray spaces before closing quote marks, and a few misprints. From
+    <code>import-data/lyric_fixes.csv</code>. A fix applies only while that stanza still holds the old text exactly once, so anything you have
+    already corrected by hand is left alone. A stanza's checked/published status is not changed, so glance at a verified hymn again after it is fixed.</p>
+@if (Model.LyricFixes.Count == 0)
+{
+    <div class="note">No file found at <code>import-data/lyric_fixes.csv</code>.</div>
+}
+else
+{
+    <div class="note">To apply: <strong>@lfApply.Count</strong>. Already done: @lfDone. Not matching (old text not found, or no such stanza): @lfOther.Count.</div>
+    @if (lfApply.Count > 0)
+    {
+        <form method="post" asp-page-handler="LyricFixes" class="form-card"><button type="submit" class="btn">Apply these @lfApply.Count word corrections</button></form>
+    }
+    <details>
+        <summary>Show the @lfApply.Count corrections</summary>
+        <div class="scroll"><table class="grid">
+            <thead><tr><th>No.</th><th>Hymn</th><th>St.</th><th>Now</th><th>Corrected</th></tr></thead>
+            <tbody>
+            @foreach (var f in lfApply)
+            {
+                <tr><td>@f.No</td><td><a href="/admin/lyrics/@f.TextId">#@f.TextId</a> @f.Title</td><td>@f.Stanza</td><td>@f.Old.Replace("\n", " / ")</td><td>@f.New.Replace("\n", " / ")</td></tr>
+            }
+            </tbody>
+        </table></div>
+    </details>
+    @if (lfOther.Count > 0)
+    {
+        <details>
+            <summary>Show the @lfOther.Count that don't match</summary>
+            <div class="scroll"><table class="grid">
+                <thead><tr><th>No.</th><th>St.</th><th>Why</th><th>Old text</th></tr></thead>
+                <tbody>
+                @foreach (var f in lfOther)
+                {
+                    <tr><td>@f.No</td><td>@f.Stanza</td><td>@(f.State == "missing" ? "no such stanza (not imported)" : "old text not found; edited since?")</td><td>@f.Old.Replace("\n", " / ")</td></tr>
+                }
+                </tbody>
+            </table></div>
+        </details>
+    }
+}
