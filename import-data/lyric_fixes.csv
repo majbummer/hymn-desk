@@ -242,3 +242,20 @@ no,stanza,old,new,reason
 233,8,"King of ma jest y tre men do us, Who dost free sal","King of majesty tremendous,\nWho dost free salvation send us,\nFount of pity, then befriend us.",extractor merged/dropped lines; rewritten from page
 233,9,"Think, good Jesus, my salvation Caused Thy wondrous","Think, good Jesus, my salvation\nCaused Thy wondrous incarnation;\nLeave me not to reprobation!",extractor merged/dropped lines; rewritten from page
 233,10,"Faint and wear y Thou hast sought me, On the cross of","Faint and weary Thou hast sought me,\nOn the cross of suffering bought me;\nShall such grace be vainly brought me?",extractor merged/dropped lines; rewritten from page
+245,1,snow clad,snow-clad,hyphenated for readability
+245,1,ant hems,anthems,split syllable
+247,1,\nFaith of our,,"belongs to the refrain; refrain row must begin ""Faith of our fathers"""
+249,1,"From all Thy saints in warfare,\nfor all Thy saints at rest\nWho wear the spotless raiment,\nwho raise the ceaseless song;\nFor these, passed on before us,\nSavior, we Thee adore,\nAnd, walking in their footsteps,\nwould serve Thee more and more.","From all Thy saints in warfare, for all Thy saints at rest\nTo Thee, O blessed Jesus, all praises be addressed.\nThou, Lord, didst win the battle that they might conquerors be;\nTheir crowns of living glory are lit with rays from Thee.",extractor swapped st. 1 and st. 19 text; rewritten from page
+249,2,"2-18.\nInsert appropriate verse And God the Holy Spirit, eternal Three in One;\nTill all the ransomed number fall down before the throne,\nAnd honor, pow’r, and glory ascribe to God alone.","Praise, Lord, for Thine apostle,\nThe first to welcome Thee,\nThe first to lead his brother\nThe very Christ to see.\nWith hearts for Thee made ready,\nWatch we throughout the year,\nForward to lead our brethren\nTo own Thine advent near.","page notes (""2-18. Insert appropriate verse"") replaced the real stanza; rewritten from page"
+249,15,all seeing,all-seeing,hyphenated for readability
+249,19,"Apostles, prophets, martyrs, and all the sacred throng,","Apostles, prophets, martyrs, and all the sacred throng,\nWho wear the spotless raiment, who raise the ceaseless song;\nFor these, passed on before us, Savior, we Thee adore,\nAnd, walking in their footsteps, would serve Thee more and more.",extractor swapped st. 1 and st. 19 text; rewritten from page
+249,20,"∆ Then praise we God the Father, and praise we God the Son,","∆ Then praise we God the Father, and praise we God the Son,\nAnd God the Holy Spirit, eternal Three in One;\nTill all the ransomed number fall down before the throne,\nAnd honor, pow’r, and glory ascribe to God alone.",last three lines were on st. 2; rewritten from page
+252,4,long?’And,long?’ And,run-together
+265,1,"On my heart imprint Thine image,\nBlessed Jesus,\nKing of Grace","On my heart imprint Thine image,\nBlessed Jesus, King of Grace,\nThat life’s riches, cares, and pleasures,\nHave no pow’r to Thee efface;\nThis the superscription be:\nJesus crucified for me,\nIs my life, my hope’s foundation,\nAnd my glory and salvation.",page has one 8-line stanza; extractor split it into four. Delete stanza rows 2-4 by hand
+266,3,"3,\nTrusting",Trusting,stray number
+300,1,"(Doxology; see also ’Awake,\nMy Soul,\nAnd With The Sun’) ∆ Praise God, from Whom all blessings flow;\nPraise Him, all creatures here below;","∆ Praise God, from Whom all blessings flow;\nPraise Him, all creatures here below;\nPraise Him above, ye heav’nly host;\nPraise Father, Son, and Holy Ghost.",page subtitle leaked in and the last 2 lines were split to st. 2. Delete stanza row 2 by hand
+303,6,a isle,aisle,split syllable
+307,1,life gate,life-gate,hyphenated for readability
+329,1,\nOn Christ the solid,,"belongs to the refrain; refrain row must begin ""On Christ the solid"""
+330,4,men:’All,men:’ All,run-together
+330,7,ever rolling,ever-rolling,hyphenated for readability
