@@ -176,3 +176,25 @@ no,stanza,old,new,reason
 362,7,where’er Thou\nO never,"where’er Thou art,\nO never",dropped word
 362,10,"\nand will, Wert",\nWert,stray words from neighboring line
 362,11,"might, Praise Him above",Praise Him above,stray word from neighboring line
+40,2,ho nor,honor,split syllable
+49,5,in car nation,incarnation,split syllable
+49,8,pro curing,procuring,split syllable
+49,8,secu ring,securing,split syllable
+53,2,ant hems,anthems,split syllable
+66,4,arch angels,archangels,split syllable
+67,3,love- song,love-song,stray space after hyphen
+67,5,prophet- bards,prophet-bards,stray space after hyphen
+67,5,ever circling,ever-circling,hyphenated for readability
+69,1,\nOn this day God,,"belongs to the refrain; refrain row must begin ""On this day God"""
+69,2,love liest,loveliest,split syllable
+73,1,"\nO come, let us a",,"belongs to the refrain; refrain row must be the full ""O come, let us adore Him"" x3 + ""Christ the Lord."""
+73,5,star led,star-led,hyphenated for readability
+76,1,dream less,dreamless,split syllable
+77,2,sub lime,sublime,split syllable
+78,4,holy night Wondrous,"holy night, Wondrous",comma added for readability
+100,1,bid dest,biddest,split syllable
+110,1,"Refrain All glory, laud and honor,\nTo Thee,\nRedeemer,\nKing,\nTo Whom the lips of children Made sweet hos annas ring.\nVerse To Refrain Who in the Lord’s Name comest,\nThe King and Blessed One.","Thou art the King of Israel,\nThou David’s royal Son,\nWho in the Lord’s Name comest,\nThe King and Blessèd One.",extractor dropped/merged lines; rewritten from page
+110,2,And mortal men and all things Created make reply.,"The company of angels\nAre praising Thee on high,\nAnd mortal men and all things\nCreated make reply.",extractor dropped/merged lines; rewritten from page
+110,3,Our prayer and praise and ant hems Before Thee we present.,The people of the Hebrews\nWith palms before Thee went;\nOur prayer and praise and anthems\nBefore Thee we present.,extractor dropped/merged lines; rewritten from page
+110,4,"To Thee, now high exalted,\nOur melody we raise.","To Thee, before Thy passion,\nThey sang their hymns of praise;\nTo Thee, now high exalted,\nOur melody we raise.",extractor dropped/merged lines; rewritten from page
+110,5,"Who in all good delightest,\nThou good and gracious King.","Thou didst accept their praises;\nAccept the prayers we bring,\nWho in all good delightest,\nThou good and gracious King.",extractor dropped/merged lines; rewritten from page
