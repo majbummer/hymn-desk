@@ -43,7 +43,11 @@ public partial class DatabaseService
             f.LyricId = r.GetInt32(0); f.TextId = r.GetInt32(1); f.Content = r.GetString(2); f.Title = r.GetString(3);
             var content = f.Content.Replace("\r\n", "\n");
             var count = CountOf(content, f.Old);
-            f.State = count == 1 ? "apply"
+            // A fix whose new text contains its old text (it adds lines) still finds the old text after it has been
+            // applied, so it would apply again on every click. Treat it as done once the new text is in the stanza.
+            var grows = f.New.Contains(f.Old, StringComparison.Ordinal);
+            f.State = grows && content.Contains(f.New, StringComparison.Ordinal) ? "done"
+                    : count == 1 ? "apply"
                     : count == 0 && content.Contains(f.New, StringComparison.Ordinal) ? "done"
                     : "changed";
             list.Add(f);
@@ -73,6 +77,7 @@ public partial class DatabaseService
             g.Parameters.AddWithValue("$id", f.LyricId);
             var content = ((g.ExecuteScalar() as string) ?? "").Replace("\r\n", "\n");
             if (CountOf(content, f.Old) != 1) continue;
+            if (f.New.Contains(f.Old, StringComparison.Ordinal) && content.Contains(f.New, StringComparison.Ordinal)) continue;
             var u = conn.CreateCommand();
             u.Transaction = tx;
             u.CommandText = "UPDATE text_lyrics SET content = $c WHERE id = $id";
