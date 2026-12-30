@@ -1,5 +1,3 @@
-namespace LutheranMusicLibrary.Web;
-
 // Word corrections for hymn stanzas already imported (import-data/lyric_fixes.csv).
 // Columns: no (Open Hymnal hymn number), stanza, old, new, reason. In "old" and "new", \n means a line break.
 // A row applies only while that stanza still contains the old text exactly once, so a stanza you have already
