@@ -259,3 +259,17 @@ no,stanza,old,new,reason
 329,1,\nOn Christ the solid,,"belongs to the refrain; refrain row must begin ""On Christ the solid"""
 330,4,men:’All,men:’ All,run-together
 330,7,ever rolling,ever-rolling,hyphenated for readability
+98,2,"Son, ""","Son,""",stray space before closing quote
+98,3,con forms,conforms,split syllable
+98,3,bed dest,beddest,split syllable
+98,5,Beacon light,Beacon-light,hyphenated per page
+98,5,con sign,consign,split syllable
+98,5,bor row,borrow,split syllable
+119,1,scorn fully,scornfully,split syllable
+119,6,out live,outlive,split syllable
+142,2,a lone,alone,split syllable
+142,3,postsest,possest,OCR misread
+149,1,"Isaiah, mighty seer, in days of old The Lord of all in Spirit did behold ""Holy is God, the Lord of Sabaoth!\nHoly is God, the Lord of Sabaoth!","Isaiah, mighty seer, in days of old\nThe Lord of all in Spirit did behold\nHigh on a lofty throne, in splendor bright,\nWith flowing train that filled the Temple quite.\nAbove the throne were stately seraphim,\nSix wings had they, these messengers of Him.\nWith twain they veiled their faces, as was meet,\nWith twain in reverent awe they hid their feet,\nAnd with the other twain aloft they soared,\nOne to the other called and praised the Lord:\n“Holy is God, the Lord of Sabaoth!\nHoly is God, the Lord of Sabaoth!\nHoly is God, the Lord of Sabaoth!\nBehold, His glory filleth all the earth!”\nThe beams and lintels trembled at the cry,\nAnd clouds of smoke enwrapped the throne on high.",page has one stanza; extractor split and scrambled it. Delete stanza rows 2-5 by hand
+152,4,remain eth,remaineth,split syllable
+216,1,Redeem er,Redeemer,split syllable
+216,3,in bred,inbred,split syllable
