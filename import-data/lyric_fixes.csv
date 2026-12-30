@@ -133,3 +133,24 @@ no,stanza,old,new,reason
 342,1,"me? ""","me?""",Stray space before the closing quote mark
 342,5,"lambs, ""","lambs,""",Stray space before the closing quote mark
 347,1,"cross, ""","cross,""",Stray space before the closing quote mark
+240,5,tear less,tearless,split syllable
+240,5,man sion,mansion,split syllable
+240,6,passion less,passionless,split syllable
+240,9,man sion,mansion,split syllable
+240,12,secu rest,securest,split syllable
+250,2,Confess or,Confessor,split syllable
+262,2,change less,changeless,split syllable
+282,1,bid dest,biddest,split syllable
+302,2,ordain eth,ordaineth,split syllable
+305,3,thro’Jesus’,thro’ Jesus’,run-together after apostrophe
+305,4,up borne,upborne,split syllable
+305,5,Tho’nature’s,Tho’ nature’s,run-together after apostrophe
+305,5,thro’the,thro’ the,run-together after apostrophe
+310,1,far off hymn,far-off hymn,page has hyphen
+313,6,up raises,upraises,split syllable
+316,4,loving- kindness,loving-kindness,stray space after hyphen
+326,3,value less,valueless,split syllable
+326,4,awe- full,awe-full,stray space after hyphen
+326,7,dispel leth,dispelleth,split syllable
+326,10,sad dens,saddens,split syllable
+336,3,toils o me journey,toilsome journey,"garbled by extractor; page reads ""toilsome journey"""
