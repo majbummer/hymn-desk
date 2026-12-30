@@ -141,7 +141,7 @@ no,stanza,old,new,reason
 250,2,Confess or,Confessor,split syllable
 262,2,change less,changeless,split syllable
 282,1,bid dest,biddest,split syllable
-302,2,ordain eth,ordaineth,split syllable
+302,2,ordain eth,ordaineth.,split syllable; end punctuation added
 305,3,thro’Jesus’,thro’ Jesus’,run-together after apostrophe
 305,4,up borne,upborne,split syllable
 305,5,Tho’nature’s,Tho’ nature’s,run-together after apostrophe
@@ -154,3 +154,4 @@ no,stanza,old,new,reason
 326,7,dispel leth,dispelleth,split syllable
 326,10,sad dens,saddens,split syllable
 336,3,toils o me journey,toilsome journey,"garbled by extractor; page reads ""toilsome journey"""
+313,5,heavenly manna,heav’nly manna,page prints heav’n-ly
