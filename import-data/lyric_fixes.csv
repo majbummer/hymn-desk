@@ -172,7 +172,7 @@ no,stanza,old,new,reason
 355,6,"say,--","say,—",double hyphen to dash
 362,2,miss pent,misspent,split syllable
 362,4,all seeing,all-seeing,hyphenated for readability
-362,6,"All praise to Thee, Who safe has\nAnd hast refreshed me while I slept\nGrant, Lord, when I from death shall\nI may of endless light partake.","All praise to Thee, Who safe hast kept\nAnd hast refreshed me while I slept\nGrant, Lord, when I from death shall wake\nI may of endless light partake.",lines cut off by extractor; rewritten from page
+362,6,"All praise to Thee, Who safe has\nAnd hast refreshed me while I slept\nGrant, Lord, when I from death shall\nI may of endless light partake.","All praise to Thee, Who safe hast kept,\nAnd hast refreshed me while I slept.\nGrant, Lord, when I from death shall wake,\nI may of endless light partake.",lines cut off by extractor; rewritten from page; punctuation per Ken
 362,7,where’er Thou\nO never,"where’er Thou art,\nO never",dropped word
 362,10,"\nand will, Wert",\nWert,stray words from neighboring line
 362,11,"might, Praise Him above",Praise Him above,stray word from neighboring line
