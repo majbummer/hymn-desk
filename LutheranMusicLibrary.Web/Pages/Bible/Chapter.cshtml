@@ -1,6 +1,10 @@
 @page "/bible/{book}/{chapter:int}"
 @model LutheranMusicLibrary.Web.Pages.Bible.ChapterModel
-@{ ViewData["Title"] = Model.Detail == null ? "Bible Lookup" : $"{Model.Detail.BookName} {Model.Detail.Chapter}"; }
+@{
+    ViewData["Title"] = Model.Detail == null ? "Bible Lookup" : $"{Model.Detail.BookName} {Model.Detail.Chapter}";
+    // A chapter no hymn cites is only the Bible text, which search engines see everywhere else. Keep it for readers, out of the index.
+    if (Model.Detail != null && Model.ScriptureHymns.Count == 0) { ViewData["NoIndex"] = true; }
+}
 
 @if (Model.Detail != null)
 {

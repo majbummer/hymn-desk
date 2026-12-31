@@ -1353,15 +1353,22 @@ public partial class DatabaseService
         cs.CommandText = "SELECT id FROM confessional_sections";
         using (var r = cs.ExecuteReader()) { while (r.Read()) urls.Add($"/confessions/section/{r.GetInt32(0)}"); }
 
+        // Only chapters that at least one hymn cites. The rest are just the Bible text, so they are marked noindex and left out.
+        var cited = new HashSet<(int Book, int Chapter)>();
+        var cc = conn.CreateCommand();
+        cc.CommandText = "SELECT DISTINCT book_number, chapter FROM hymn_scripture";
+        try { using var cr = cc.ExecuteReader(); while (cr.Read()) cited.Add((cr.GetInt32(0), cr.GetInt32(1))); } catch { }
+
         var bb = conn.CreateCommand();
-        bb.CommandText = "SELECT name, chapter_count FROM bible_books";
+        bb.CommandText = "SELECT name, chapter_count, book_number FROM bible_books";
         using (var r = bb.ExecuteReader())
         {
             while (r.Read())
             {
                 var slug = Slugify(r.GetString(0));
                 var chapters = r.GetInt32(1);
-                for (int c = 1; c <= chapters; c++) urls.Add($"/bible/{slug}/{c}");
+                var book = r.GetInt32(2);
+                for (int c = 1; c <= chapters; c++) if (cited.Contains((book, c))) urls.Add($"/bible/{slug}/{c}");
             }
         }
 
